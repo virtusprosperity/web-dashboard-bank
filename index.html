@@ -137,7 +137,7 @@
   .ldrdot{width:8px;height:8px;border-radius:50%;display:inline-block;}
   .ldrdot.g1{background:#4F6F52;} .ldrdot.g2{background:#B5A88F;} .ldrdot.g3{background:#8C3B3B;}
   .ldrtable td.up{color:#4F6F52;} .ldrtable td.dn{color:#8C3B3B;}
-  .ldrtable td.over{color:#8C3B3B;font-weight:600;}
+  .ldrtable td.over{color:#8C3B3B;font-weight:600;} .ldrtable td.warn{color:var(--gold-deep);font-weight:600;}
   .ldrbar{position:relative;height:18px;width:190px;}
   .ldrbar .trk{position:absolute;left:0;right:0;top:8px;height:2px;background:var(--line);border-radius:2px;}
   .ldrbar .cap{position:absolute;top:2px;width:0;height:14px;border-left:1px dashed var(--muted);}
@@ -147,6 +147,8 @@
   .ldrbar .m.o{background:#fff;border:1.5px solid var(--muted);}
   .ldrleg{display:flex;flex-wrap:wrap;gap:14px;font-family:var(--mono);font-size:10.5px;color:var(--muted);margin:10px 2px 0;align-items:center;}
   .ldrleg i{display:inline-block;vertical-align:middle;margin-right:5px;}
+  .ldrnote{margin:12px 2px 0;padding:10px 12px;border-left:2px solid var(--gold);background:var(--panel2);font-size:12px;line-height:1.55;color:var(--ink);}
+  .ldrnote div+div{margin-top:5px;}
   @media(max-width:640px){ .ldrsum{grid-template-columns:repeat(2,minmax(0,1fr));}
     .ctrl{max-width:100%;min-width:0;} #modeSeg{max-width:100%;overflow-x:auto;} #modeSeg button{flex:0 0 auto;white-space:nowrap;} }
   /* seasonality mode */
@@ -319,15 +321,22 @@
         </div>
 
         <!-- LDR TT50 controls -->
-        <div class="ctrl mctl mode-ldr hide">
+        <div class="ctrl mctl mode-ldr hide" id="ldrSrcWrap">
+          <span class="lbl">Nguồn số liệu</span>
+          <div class="seg sm" id="ldrSrc">
+            <button data-s="pub" class="on" title="Số công bố trong báo cáo TCBS Research (05/10/2026), dữ liệu 30/6/2026, BCTC riêng lẻ">TCBS · 30/6/2026</button>
+            <button data-s="est" title="Dashboard tự ước tính từ BCTC hợp nhất FiinPro, cho mọi quý">Ước tính theo quý</button>
+          </div>
+        </div>
+        <div class="ctrl mctl mode-ldr hide" id="ldrPeriodWrap">
           <span class="lbl">Kỳ</span>
           <div class="rng"><select id="ldrPeriod"></select></div>
         </div>
-        <div class="ctrl mctl mode-ldr hide">
-          <span class="lbl">GTCG trong mẫu số TT50</span>
+        <div class="ctrl mctl mode-ldr hide" id="ldrGtcgWrap">
+          <span class="lbl">Chứng chỉ tiền gửi (TT50)</span>
           <div class="seg sm" id="ldrGtcg">
-            <button data-g="all" class="on" title="Giữ toàn bộ giấy tờ có giá đã phát hành (BCTC không tách được phần đủ điều kiện Vốn cấp 2)">Toàn bộ GTCG</button>
-            <button data-g="t2" title="Chỉ tính GTCG tối đa bằng Vốn cấp 2 — cách đọc chặt nhất của TT50">Tối đa Vốn cấp 2</button>
+            <button data-g="all" class="on" title="Coi CCTG như tiền gửi, giữ toàn bộ GTCG — cách TCBS dùng khi chờ NHNN hướng dẫn">Tính là tiền gửi</button>
+            <button data-g="t2" title="CCTG không được tính, chỉ còn trái phiếu tối đa bằng Vốn cấp 2 — kịch bản VFS cảnh báo">Không tính</button>
           </div>
         </div>
         <div class="ctrl mctl mode-ldr hide">
@@ -335,7 +344,7 @@
           <div class="seg sm" id="ldrSort">
             <button data-s="group" class="on">Theo nhóm</button>
             <button data-s="ldr50">LDR TT50</button>
-            <button data-s="room">Dư địa tăng thêm</button>
+            <button data-s="room">Dư địa so với TT22</button>
           </div>
         </div>
 
@@ -429,7 +438,7 @@ const state={
   valView:'bank', valBank:null, valMetric:'PB', valBands:true, valIndStat:'mean', valHi:'',
   rkMetric:null, rkN:5, cmpSort:'none',
   seasonView:'bank', seasonBank:null, seasonFrom:null, seasonTo:null,
-  ldrPeriod:null, ldrGtcg:'all', ldrSort:'group'
+  ldrSrc:'pub', ldrPeriod:null, ldrGtcg:'all', ldrSort:'group'
 };
 
 /* ---------- formatting ---------- */
@@ -713,6 +722,7 @@ function renderCompare(){
     let ci=0;
     banks.forEach(b=>{
       mets.forEach(m=>{
+        if(!getVal(b,m.id)) return;   // bank has no series for this metric (e.g. VPB on bank-only LDR estimates): draw nothing rather than a zero line
         const name = mets.length>1 ? `${b} · ${m.label}` : b;
         const color = mets.length>1 ? seriesColor(ci) : BANK_COLOR[b];
         series.push(makeSeries(name,color,m,ps.map(p=>round(val(b,m.id,p))),onRight(m.unit),stacked?b:null,state.type==='combo'?m.unit:null));
@@ -735,7 +745,7 @@ function renderCompare(){
     if(state.cmpSort==='desc'){ const m0=mets[0]; bankList.sort((a,b)=>val(b,m0.id,at)-val(a,m0.id,at)); }
     xData=bankList;
     mets.forEach((m,i)=>{
-      const s=makeSeries(m.label, seriesColor(i), m, bankList.map(b=>round(val(b,m.id,at))), onRight(m.unit), stacked?'g':null, state.type==='combo'?m.unit:null);
+      const s=makeSeries(m.label, seriesColor(i), m, bankList.map(b=>getVal(b,m.id)?round(val(b,m.id,at)):null), onRight(m.unit), stacked?'g':null, state.type==='combo'?m.unit:null);
       const avg=industryAvg(m.id,at);
       if(avg!=null){
         s.markLine={
@@ -1291,41 +1301,55 @@ function buildValControls(){
 const LDR_ID = {
   tt22: 'RATIO|8. LDR theo quy định / LDR theo TT22 (ước tính)',
   all:  'RATIO|8. LDR theo quy định / LDR theo TT50 (ước tính)',
-  t2:   'RATIO|8. LDR theo quy định / LDR theo TT50 – GTCG chỉ tính tới Vốn cấp 2 (ước tính)',
+  t2:   'RATIO|8. LDR theo quy định / LDR theo TT50 – kịch bản CCTG không tính là tiền gửi (ước tính)',
   lev:  'RATIO|1. An toàn vốn / Tỷ lệ VCSH/ Tổng Tài sản'
 };
 const LDR_CAP22 = 85, LDR_CAP50 = 95;          // regulatory ceilings (%)
-const LDR_DELTA = 2, LDR_TIGHT = 10;           // grouping thresholds (pp of loans)
-const LDR_GROUPS = [
-  {k:'g1', name:'Hưởng lợi', desc:`dư địa tăng tín dụng theo TT50 rộng hơn TT22 ít nhất ${LDR_DELTA} điểm %`},
-  {k:'g2', name:'Trung tính', desc:`thay đổi dư địa dưới ${LDR_DELTA} điểm %, hoặc dư địa hẹp lại nhưng vẫn còn ≥ ${LDR_TIGHT}% dư nợ`},
-  {k:'g3', name:'Bất lợi', desc:`dư địa hẹp lại ít nhất ${LDR_DELTA} điểm % và chỉ còn dưới ${LDR_TIGHT}% dư nợ`}
-];
+// published view: TCBS groups (2028 milestones). estimate view: no LCR/NSFR, so group on LDR TT50 alone with the same LDR cut-offs.
+const LDR_GROUPS = {
+  pub: [
+    {k:'g1', name:'Hưởng lợi',   desc:'LCR ≥ 60%, NSFR ≥ 100%, LDR TT50 ≤ 90%'},
+    {k:'g2', name:'Trung tính',  desc:'LCR 50–60% hoặc LDR TT50 90–95%'},
+    {k:'g3', name:'Chịu áp lực', desc:'LCR < 50% hoặc LDR TT50 > 95%'}
+  ],
+  est: [
+    {k:'g1', name:'Dư địa an toàn', desc:'LDR TT50 ≤ 90%'},
+    {k:'g2', name:'Sát trần',       desc:'LDR TT50 90–95%'},
+    {k:'g3', name:'Vượt trần',      desc:'LDR TT50 > 95%'}
+  ]
+};
+const LDR_PUB_KEY = {'Hưởng lợi':'g1','Trung tính':'g2','Chịu áp lực':'g3'};
 function ldrQ(b, id, p){ const d=DB.data[b]&&DB.data[b][id]; const v=d&&d.q?d.q[p]:null; return v==null?null:v; }
 function ldrPeriods(){ return DB.periods.quarters.filter(p=>DB.meta.banks.some(b=>ldrQ(b,LDR_ID.tt22,p)!=null)); }
 function ldrRoom(cap, ldr){ return ldr==null||ldr<=0 ? null : (cap/ldr-1)*100; }   // extra lending possible, % of current loans
-function ldrGroup(r){
-  if(r.dRoom>=LDR_DELTA) return 'g1';
-  if(r.dRoom<=-LDR_DELTA && r.room50<LDR_TIGHT) return 'g3';
-  return 'g2';
+function ldrSyncControls(){
+  const est=state.ldrSrc==='est';
+  $$('#ldrSrc button').forEach(x=>x.classList.toggle('on',x.dataset.s===state.ldrSrc));
+  if(state.mode==='ldr'){ $('#ldrPeriodWrap').classList.toggle('hide',!est); $('#ldrGtcgWrap').classList.toggle('hide',!est); }
 }
 function buildLdrControls(){
   const ps=ldrPeriods();
-  if(!ps.length){ $$('.mode-ldr').forEach(e=>e.remove()); $('#modeSeg button[data-mode="ldr"]')?.remove(); return; }
-  state.ldrPeriod=ps[ps.length-1];
+  if(!ps.length && !DB.ldr_published){ $$('.mode-ldr').forEach(e=>e.remove()); $('#modeSeg button[data-mode="ldr"]')?.remove(); return; }
+  if(!DB.ldr_published){ state.ldrSrc='est'; $('#ldrSrcWrap').remove(); }
+  if(!ps.length){ state.ldrSrc='pub'; $('#ldrSrcWrap')?.remove(); }
+  state.ldrPeriod=ps.length?ps[ps.length-1]:null;
   $('#ldrPeriod').innerHTML=ps.slice().reverse().map(p=>`<option>${p}</option>`).join('');
-  $('#ldrPeriod').value=state.ldrPeriod;
+  if(state.ldrPeriod) $('#ldrPeriod').value=state.ldrPeriod;
   $('#ldrPeriod').onchange=e=>{ state.ldrPeriod=e.target.value; renderLdr(); };
+  $$('#ldrSrc button').forEach(b=>b.onclick=()=>{ state.ldrSrc=b.dataset.s; ldrSyncControls(); renderLdr(); });
   $$('#ldrGtcg button').forEach(b=>b.onclick=()=>{ state.ldrGtcg=b.dataset.g; $$('#ldrGtcg button').forEach(x=>x.classList.toggle('on',x===b)); renderLdr(); });
   $$('#ldrSort button').forEach(b=>b.onclick=()=>{ state.ldrSort=b.dataset.s; $$('#ldrSort button').forEach(x=>x.classList.toggle('on',x===b)); renderLdr(); });
 }
-function ldrRows(p){
-  const id50=LDR_ID[state.ldrGtcg];
+function ldrFinish(r){ r.room22=ldrRoom(LDR_CAP22,r.l22); r.room50=ldrRoom(LDR_CAP50,r.l50); r.dRoom=r.room50-r.room22; return r; }
+function ldrRows(){
+  if(state.ldrSrc==='pub'){
+    return DB.ldr_published.rows.map(([b,g,l22,l50,lcr,nsfr,lev])=>ldrFinish({b,g:LDR_PUB_KEY[g]||'g2',l22,l50,lcr,nsfr,lev}));
+  }
+  const p=state.ldrPeriod, id50=LDR_ID[state.ldrGtcg];
   return DB.meta.banks.map(b=>{
     const l22=ldrQ(b,LDR_ID.tt22,p), l50=ldrQ(b,id50,p);
     if(l22==null||l50==null) return null;
-    const r={b, l22, l50, lev:ldrQ(b,LDR_ID.lev,p), room22:ldrRoom(LDR_CAP22,l22), room50:ldrRoom(LDR_CAP50,l50)};
-    r.dRoom=r.room50-r.room22; r.g=ldrGroup(r); return r;
+    return ldrFinish({b, l22, l50, lev:ldrQ(b,LDR_ID.lev,p), g: l50>LDR_CAP50?'g3': l50>90?'g2':'g1'});
   }).filter(Boolean);
 }
 function ldrNum(v,d=1){ return v==null||isNaN(v)?'–':(v<0?'−':'')+Math.abs(v).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d}); }
@@ -1339,59 +1363,87 @@ function ldrBar(r){
     +`<div class="ln" style="left:${Math.min(a,c)}%;width:${Math.abs(c-a)}%;background:${col};opacity:.45"></div>`
     +`<div class="m o" style="left:${a}%"></div><div class="m" style="left:${c}%;background:${col}"></div></div>`;
 }
+// estimate view: banks left out of the consolidated estimate + LDR the banks themselves reported for this quarter
+function ldrEstNotes(){
+  const P=DB.ldr_published||{}, ex=P.excluded||{}, disc=((P.disclosed||{}).rows||[]).filter(r=>r.p===state.ldrPeriod);
+  let h='';
+  Object.keys(ex).forEach(b=>{
+    const d=disc.find(r=>r.b===b);
+    h+=`<div><b>${b} không có trong bảng ước tính.</b> ${ex[b]}`
+      +(d?` ${b} tự công bố LDR theo quy định ${state.ldrPeriod}: <b>${ldrNum(d.v)}%</b> (<a href="${d.url}" target="_blank" rel="noopener" style="color:inherit">${d.src}</a>).`:'')+`</div>`;
+  });
+  const others=disc.filter(r=>!ex[r.b]);
+  if(others.length) h+=`<div>Số ngân hàng tự công bố (TT22, riêng lẻ) để đối chiếu, ${state.ldrPeriod}: `
+    +others.map(r=>`${r.b} <b>${ldrNum(r.v)}%</b> (<a href="${r.url}" target="_blank" rel="noopener" style="color:inherit">${r.src}</a>)`).join(' · ')+'.</div>';
+  return h?`<div class="ldrnote">${h}</div>`:'';
+}
 function renderLdr(){
-  const p=state.ldrPeriod, rows=ldrRows(p);
+  ldrSyncControls();
+  const pub=state.ldrSrc==='pub', G=LDR_GROUPS[state.ldrSrc], rows=ldrRows();
   if(!rows.length){ $('#ldrWrap').innerHTML='<div class="loading">Không có số liệu cho kỳ này</div>'; return; }
   const gi={g1:0,g2:1,g3:2};
-  const sorters={
-    group:(a,b)=>gi[a.g]-gi[b.g] || b.dRoom-a.dRoom,
-    ldr50:(a,b)=>b.l50-a.l50,
-    room:(a,b)=>b.dRoom-a.dRoom
-  };
+  const sorters={ group:(a,b)=>gi[a.g]-gi[b.g] || a.l50-b.l50, ldr50:(a,b)=>b.l50-a.l50, room:(a,b)=>b.dRoom-a.dRoom };
   rows.sort(sorters[state.ldrSort]);
   const mean=k=>{ const v=rows.map(r=>r[k]).filter(x=>x!=null); return v.length?v.reduce((s,x)=>s+x,0)/v.length:null; };
-  const cnt=g=>rows.filter(r=>r.g===g).length;
+  const up=rows.filter(r=>r.dRoom>0).length;
+  const ncol=pub?10:9;
 
-  const tiles=LDR_GROUPS.map(G=>`<div class="t"><div class="k"><span class="ldrdot ${G.k}"></span>${G.name}</div>`
-      +`<div class="n">${cnt(G.k)}<span style="font-size:12px;color:var(--muted);font-weight:400"> / ${rows.length} NH</span></div>`
-      +`<div class="s">${rows.filter(r=>r.g===G.k).map(r=>r.b).join(' · ')||'—'}</div></div>`).join('')
-    +`<div class="t"><div class="k">LDR trung bình ngành</div><div class="n">${ldrNum(mean('l22'))}% → ${ldrNum(mean('l50'))}%</div>`
-    +`<div class="s">trần ${LDR_CAP22}% → ${LDR_CAP50}% · ${rows.filter(r=>r.l50>LDR_CAP50).length} NH vượt trần TT50</div></div>`;
+  const tiles=G.map(g=>`<div class="t"><div class="k"><span class="ldrdot ${g.k}"></span>${g.name}</div>`
+      +`<div class="n">${rows.filter(r=>r.g===g.k).length}<span style="font-size:12px;color:var(--muted);font-weight:400"> / ${rows.length} NH</span></div>`
+      +`<div class="s">${rows.filter(r=>r.g===g.k).map(r=>r.b).join(' · ')||'—'}</div></div>`).join('')
+    +`<div class="t"><div class="k">LDR trung bình</div><div class="n">${ldrNum(mean('l22'))}% → ${ldrNum(mean('l50'))}%</div>`
+    +`<div class="s">trần ${LDR_CAP22}% → ${LDR_CAP50}% · dư địa cho vay tăng ở ${up} NH, giảm ở ${rows.length-up} NH</div></div>`;
 
+  const sub=t=>`<br><span style="font-weight:400;letter-spacing:0;text-transform:none">${t}</span>`;
   const head=`<tr><th class="l">Ngân hàng</th><th class="l">Nhóm</th><th>LDR TT22<br>(%)</th><th>LDR TT50<br>(%)</th><th>Thay đổi<br>(điểm %)</th>`
-    +`<th class="c">TT22 → TT50<br><span style="font-weight:400;letter-spacing:0;text-transform:none">vạch: trần 85% · 95%</span></th>`
-    +`<th>Dư địa tín dụng<br>TT22 (% dư nợ)</th><th>Dư địa tín dụng<br>TT50 (% dư nợ)</th><th>Dư địa<br>tăng thêm (điểm %)</th><th>VCSH/<br>Tổng TS (%)</th></tr>`;
-  const line=r=>`<tr><td class="l bk"><span style="background:${BANK_COLOR[r.b]}">${r.b}</span></td>`
-    +`<td class="l"><span class="ldrtag ${r.g}">${LDR_GROUPS[gi[r.g]].name}</span></td>`
-    +`<td${r.l22>LDR_CAP22?' class="over"':''}>${ldrNum(r.l22)}</td><td${r.l50>LDR_CAP50?' class="over"':''}>${ldrNum(r.l50)}</td>`
+    +`<th class="c">TT22 → TT50${sub('vạch: trần 85% · 95%')}</th><th>Dư địa cho vay<br>so với TT22${sub('điểm % dư nợ')}</th>`
+    +(pub? `<th>LCR<br>(%)</th><th>NSFR<br>(%)</th><th>LEV<br>(%)</th>`
+         : `<th>Dư địa cho vay<br>TT50 (% dư nợ)</th><th>VCSH/<br>Tổng TS (%)</th>`)+`</tr>`;
+  const cls=(c)=>c?` class="${c}"`:'';
+  const line=r=>`<tr><td class="l bk"><span style="background:${BANK_COLOR[r.b]||'#8C8276'}">${r.b}</span></td>`
+    +`<td class="l"><span class="ldrtag ${r.g}">${G[gi[r.g]].name}</span></td>`
+    +`<td${cls(r.l22>LDR_CAP22&&'over')}>${ldrNum(r.l22)}</td><td${cls(r.l50>LDR_CAP50&&'over')}>${ldrNum(r.l50)}</td>`
     +`<td>${ldrSigned(r.l50-r.l22)}</td><td class="c">${ldrBar(r)}</td>`
-    +`<td>${ldrNum(r.room22)}</td><td>${ldrNum(r.room50)}</td>`
-    +`<td class="${r.dRoom>=LDR_DELTA?'up':r.dRoom<=-LDR_DELTA?'dn':''}">${ldrSigned(r.dRoom)}</td><td>${ldrNum(r.lev)}</td></tr>`;
+    +`<td${cls(r.dRoom>0?'up':r.dRoom<0?'dn':'')}>${ldrSigned(r.dRoom)}</td>`
+    +(pub? `<td${cls(r.lcr<50?'over':r.lcr<60?'warn':'')}>${ldrNum(r.lcr)}</td><td${cls(r.nsfr<100?'over':'')}>${ldrNum(r.nsfr)}</td><td>${ldrNum(r.lev)}</td>`
+         : `<td>${ldrNum(r.room50)}</td><td>${ldrNum(r.lev)}</td>`)+`</tr>`;
   let body='';
   if(state.ldrSort==='group'){
-    LDR_GROUPS.forEach(G=>{ const rs=rows.filter(r=>r.g===G.k); if(!rs.length) return;
-      body+=`<tr class="gsep"><td colspan="10"><span class="ldrdot ${G.k}" style="margin-right:7px"></span>${G.name} · ${rs.length} ngân hàng <span style="font-family:var(--mono);font-weight:400;color:var(--muted);font-size:10.5px;margin-left:6px">${G.desc}</span></td></tr>`;
+    G.forEach(g=>{ const rs=rows.filter(r=>r.g===g.k); if(!rs.length) return;
+      body+=`<tr class="gsep"><td colspan="${ncol}"><span class="ldrdot ${g.k}" style="margin-right:7px"></span>${g.name} · ${rs.length} ngân hàng <span style="font-family:var(--mono);font-weight:400;color:var(--muted);font-size:10.5px;margin-left:6px">${g.desc}</span></td></tr>`;
       body+=rs.map(line).join(''); });
   } else body=rows.map(line).join('');
   body+=`<tr class="avg"><td class="l" colspan="2">Trung bình ${rows.length} NH</td><td>${ldrNum(mean('l22'))}</td><td>${ldrNum(mean('l50'))}</td>`
-    +`<td>${ldrSigned(mean('l50')-mean('l22'))}</td><td></td><td>${ldrNum(mean('room22'))}</td><td>${ldrNum(mean('room50'))}</td>`
-    +`<td>${ldrSigned(mean('dRoom'))}</td><td>${ldrNum(mean('lev'))}</td></tr>`;
+    +`<td>${ldrSigned(mean('l50')-mean('l22'))}</td><td></td><td>${ldrSigned(mean('dRoom'))}</td>`
+    +(pub? `<td>${ldrNum(mean('lcr'))}</td><td>${ldrNum(mean('nsfr'))}</td><td>${ldrNum(mean('lev'))}</td>` : `<td>${ldrNum(mean('room50'))}</td><td>${ldrNum(mean('lev'))}</td>`)+`</tr>`;
 
   $('#ldrWrap').innerHTML=`<div class="ldrsum">${tiles}</div><div class="ldrscroll"><table class="ldrtable"><thead>${head}</thead><tbody>${body}</tbody></table></div>`
     +`<div class="ldrleg"><span><i class="ldrdot" style="background:#fff;border:1.5px solid var(--muted);box-sizing:border-box"></i>LDR theo TT22</span>`
     +`<span><i class="ldrdot g1"></i>LDR theo TT50 (màu theo nhóm)</span><span><i style="width:0;height:11px;border-left:1px dashed var(--muted)"></i>trần TT22 85%</span>`
-    +`<span><i style="width:0;height:11px;border-left:1.5px solid var(--gold)"></i>trần TT50 95%</span><span style="color:#8C3B3B;font-weight:600">đỏ đậm = vượt trần</span></div>`;
+    +`<span><i style="width:0;height:11px;border-left:1.5px solid var(--gold)"></i>trần TT50 95%</span><span style="color:#8C3B3B;font-weight:600">đỏ đậm = vượt trần / dưới ngưỡng 2028</span></div>`;
+  if(!pub) $('#ldrWrap').innerHTML+=ldrEstNotes();
 
   $('#ctit').textContent='LDR theo TT50 · ai hưởng lợi, ai không';
-  $('#csub').textContent=`${p} · ${rows.length} ngân hàng · GTCG trong mẫu số TT50: ${state.ldrGtcg==='all'?'toàn bộ':'tối đa bằng Vốn cấp 2'}`;
-  $('#foot').innerHTML='<b>Cách tính (ước tính từ BCTC hợp nhất, theo bảng so sánh của MBS Research).</b> '
-    +'TT22: cho vay KH / (tiền gửi KH + tiền gửi của TCTD khác + toàn bộ GTCG phát hành). '
-    +'TT50: cho vay KH / (tiền gửi KH + vốn liên ngân hàng ròng nếu dương + GTCG + vốn tài trợ, ủy thác nhận + VCSH điều chỉnh − trái phiếu doanh nghiệp nắm giữ). '
-    +'VCSH điều chỉnh = VCSH − TSCĐ − góp vốn, đầu tư dài hạn − (lãi, phí phải thu − phải trả) nếu dương. '
-    +'Dư địa tín dụng = trần ÷ LDR − 1, tức dư nợ còn tăng thêm được bao nhiêu % nếu nguồn vốn giữ nguyên. '
-    +'BCTC không tách được tiền gửi KBNN (50%/20%), vay nước ngoài, ủy thác cho vay và phần GTCG đủ điều kiện Vốn cấp 2, nên số liệu là ước tính, có thể lệch so với LDR ngân hàng báo cáo NHNN (cơ sở riêng lẻ). '
-    +'Số hợp nhất của VPB gồm cả FE Credit nên LDR cao hơn hẳn số riêng lẻ. Dư địa âm = đang vượt trần. '
-    +'LCR, NSFR không có trong dữ liệu FiinPro. Nguồn: FiinPro, NHNN, MBS Research.';
+  const room='Dư địa cho vay so với TT22 = 95 ÷ LDR TT50 − 85 ÷ LDR TT22: dương nghĩa là với cùng nguồn vốn, ngân hàng được cho vay thêm nhiều hơn theo TT50. ';
+  if(pub){
+    const P=DB.ldr_published;
+    $('#csub').textContent=`TCBS Research · số liệu ${P.date} · BCTC riêng lẻ · ${rows.length} ngân hàng`;
+    $('#foot').innerHTML=`<b>Nguồn: <a href="${P.url}" target="_blank" rel="noopener" style="color:inherit">${P.source}</a>.</b> `
+      +`${P.basis}. Phân nhóm theo mốc 1/10/2028 của TCBS: ${P.criteria} `
+      +'TCBS tính tiền gửi KBNN có kỳ hạn ở 20% cho cả hai công thức, coi chứng chỉ tiền gửi là tiền gửi trong lúc chờ NHNN hướng dẫn, và lưu ý sai số từng ngân hàng có thể 10–20 điểm %, nên đọc như thứ hạng. '
+      +room+'NVB đang tái cơ cấu, chỉ để tham khảo. SGB không có trong dữ liệu dashboard; VBB không có trong báo cáo TCBS. '
+      +'Lộ trình: TT50 hiệu lực 1/12/2026, các ngân hàng vẫn dùng LDR TT22 (trần 85%) đến khi áp dụng LCR/NSFR, chậm nhất 1/10/2028; ngân hàng đạt 100% cả LCR và NSFR được miễn trần LDR.';
+  } else {
+    $('#csub').textContent=`${state.ldrPeriod} · ước tính từ BCTC hợp nhất · chứng chỉ tiền gửi ${state.ldrGtcg==='all'?'tính':'không tính'} là tiền gửi`;
+    $('#foot').innerHTML='<b>Cách tính (ước tính từ BCTC hợp nhất FiinPro, theo quy tắc trong bảng so sánh của MBS và phương pháp TCBS).</b> '
+      +'TT22: cho vay KH / (tiền gửi KH + tiền gửi của TCTD khác + toàn bộ GTCG). '
+      +'TT50: cho vay KH / (tiền gửi KH + liên ngân hàng ròng nếu dương + GTCG + vốn tài trợ, ủy thác nhận + VCSH điều chỉnh − trái phiếu doanh nghiệp nắm giữ). '
+      +'VCSH điều chỉnh = VCSH − nguyên giá TSCĐ − góp vốn, đầu tư dài hạn − (lãi, phí phải thu − phải trả) nếu dương. '
+      +'Kịch bản "không tính CCTG": chỉ giữ trái phiếu tối đa bằng Vốn cấp 2. '+room
+      +'Đối chiếu với TCBS tại 30/6/2026 (24 NH): LDR TT50 lệch trung bình khoảng 2,6 điểm % (18/24 NH lệch ≤ 3 điểm), LDR TT22 lệch khoảng 2,7 điểm và thường cao hơn, vì TT22 trừ phần cho vay bằng vốn vay nước ngoài mà BCTC không tách được. Lệch lớn ở OCB, NVB, BAB, TPB, TCB, VIB, MBB. '
+      +'BCTC không tách được tiền gửi KBNN (20% đến 31/7/2026, 50% theo TT22 từ 1/8/2026), vay nước ngoài, ủy thác cho vay và loại GTCG. '
+      +'Nhóm ở chế độ này chỉ dựa vào LDR TT50 vì không có LCR, NSFR. Nguồn: FiinPro, NHNN, MBS Research, TCBS Research.';
+  }
   $('#stats').innerHTML='';
 }
 
