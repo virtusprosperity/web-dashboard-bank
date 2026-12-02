@@ -117,6 +117,38 @@
   @media(max-width:640px){ .ovgrid{grid-template-columns:1fr;} .ovchart{height:210px;} }
 
   .hide{display:none!important;}
+  /* LDR TT50 mode */
+  .ldrsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 14px;}
+  .ldrsum .t{border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;background:var(--panel2);}
+  .ldrsum .t .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px;}
+  .ldrsum .t .n{font-family:var(--mono);font-size:20px;font-weight:600;margin-top:5px;color:var(--ink);}
+  .ldrsum .t .s{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.4;}
+  .ldrscroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);}
+  .ldrtable{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px;min-width:900px;}
+  .ldrtable th{background:var(--panel2);font-weight:600;font-size:9.5px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;padding:8px 8px;border-bottom:1px solid var(--line-strong);text-align:right;line-height:1.35;vertical-align:bottom;}
+  .ldrtable th.l,.ldrtable td.l{text-align:left;}
+  .ldrtable th.c,.ldrtable td.c{text-align:center;}
+  .ldrtable td{padding:6px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .ldrtable tr.gsep td{background:#fff;border-top:1px solid var(--line-strong);font-family:var(--sans);font-size:11px;font-weight:600;color:var(--ink);text-align:left;padding:9px 8px 5px;}
+  .ldrtable tr.avg td{background:var(--panel2);font-weight:600;border-top:1px solid var(--line-strong);}
+  .ldrtable .bk span{display:inline-block;color:#fff;font-size:10.5px;border-radius:4px;padding:2px 6px;font-weight:600;letter-spacing:.02em;min-width:30px;text-align:center;}
+  .ldrtag{display:inline-block;font-family:var(--sans);font-size:11px;font-weight:600;border-radius:999px;padding:2px 9px;line-height:1.5;}
+  .ldrtag.g1{background:#E3EBDF;color:#3D5A40;} .ldrtag.g2{background:#EFE9DC;color:#6E6250;} .ldrtag.g3{background:#F2E1DE;color:#7A3232;}
+  .ldrdot{width:8px;height:8px;border-radius:50%;display:inline-block;}
+  .ldrdot.g1{background:#4F6F52;} .ldrdot.g2{background:#B5A88F;} .ldrdot.g3{background:#8C3B3B;}
+  .ldrtable td.up{color:#4F6F52;} .ldrtable td.dn{color:#8C3B3B;}
+  .ldrtable td.over{color:#8C3B3B;font-weight:600;}
+  .ldrbar{position:relative;height:18px;width:190px;}
+  .ldrbar .trk{position:absolute;left:0;right:0;top:8px;height:2px;background:var(--line);border-radius:2px;}
+  .ldrbar .cap{position:absolute;top:2px;width:0;height:14px;border-left:1px dashed var(--muted);}
+  .ldrbar .cap.c95{border-left:1.5px solid var(--gold);}
+  .ldrbar .ln{position:absolute;top:8px;height:2px;}
+  .ldrbar .m{position:absolute;top:4px;width:10px;height:10px;margin-left:-5px;border-radius:50%;box-sizing:border-box;}
+  .ldrbar .m.o{background:#fff;border:1.5px solid var(--muted);}
+  .ldrleg{display:flex;flex-wrap:wrap;gap:14px;font-family:var(--mono);font-size:10.5px;color:var(--muted);margin:10px 2px 0;align-items:center;}
+  .ldrleg i{display:inline-block;vertical-align:middle;margin-right:5px;}
+  @media(max-width:640px){ .ldrsum{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .ctrl{max-width:100%;min-width:0;} #modeSeg{max-width:100%;overflow-x:auto;} #modeSeg button{flex:0 0 auto;white-space:nowrap;} }
   /* seasonality mode */
   .seasonsec{font-family:var(--serif);font-size:15px;font-weight:600;margin:20px 0 8px;color:var(--ink);}
   .seasonsec:first-child{margin-top:0;}
@@ -176,6 +208,7 @@
             <button data-mode="rank">Xếp hạng</button>
             <button data-mode="val">Định giá</button>
             <button data-mode="season">Mùa vụ</button>
+            <button data-mode="ldr">LDR TT50</button>
           </div>
         </div>
 
@@ -285,6 +318,27 @@
           </div>
         </div>
 
+        <!-- LDR TT50 controls -->
+        <div class="ctrl mctl mode-ldr hide">
+          <span class="lbl">Kỳ</span>
+          <div class="rng"><select id="ldrPeriod"></select></div>
+        </div>
+        <div class="ctrl mctl mode-ldr hide">
+          <span class="lbl">GTCG trong mẫu số TT50</span>
+          <div class="seg sm" id="ldrGtcg">
+            <button data-g="all" class="on" title="Giữ toàn bộ giấy tờ có giá đã phát hành (BCTC không tách được phần đủ điều kiện Vốn cấp 2)">Toàn bộ GTCG</button>
+            <button data-g="t2" title="Chỉ tính GTCG tối đa bằng Vốn cấp 2 — cách đọc chặt nhất của TT50">Tối đa Vốn cấp 2</button>
+          </div>
+        </div>
+        <div class="ctrl mctl mode-ldr hide">
+          <span class="lbl">Sắp xếp</span>
+          <div class="seg sm" id="ldrSort">
+            <button data-s="group" class="on">Theo nhóm</button>
+            <button data-s="ldr50">LDR TT50</button>
+            <button data-s="room">Dư địa tăng thêm</button>
+          </div>
+        </div>
+
         <!-- compare: sort when x-axis = bank -->
         <div class="ctrl mctl mode-compare hide" id="cmpSortWrap">
           <span class="lbl">Sắp xếp</span>
@@ -351,6 +405,7 @@
       <div id="chart"></div>
       <div id="rankWrap" class="hide"></div>
       <div id="seasonWrap" class="hide"></div>
+      <div id="ldrWrap" class="hide"></div>
       <div class="foot" id="foot"></div>
     </div>
 
@@ -373,7 +428,8 @@ const state={
   bkBank:null, bkGroup:null, bkView:'abs',
   valView:'bank', valBank:null, valMetric:'PB', valBands:true, valIndStat:'mean', valHi:'',
   rkMetric:null, rkN:5, cmpSort:'none',
-  seasonView:'bank', seasonBank:null, seasonFrom:null, seasonTo:null
+  seasonView:'bank', seasonBank:null, seasonFrom:null, seasonTo:null,
+  ldrPeriod:null, ldrGtcg:'all', ldrSort:'group'
 };
 
 /* ---------- formatting ---------- */
@@ -625,6 +681,7 @@ function render(){
   else if(state.mode==='val') renderVal();
   else if(state.mode==='rank') renderRank();
   else if(state.mode==='season') ensureSeason(renderSeason);
+  else if(state.mode==='ldr') renderLdr();
   else renderBreak();
 }
 
@@ -1230,6 +1287,114 @@ function buildValControls(){
   $('#valHi').onchange=e=>{ state.valHi=e.target.value; renderVal(); };
 }
 
+/* ================= LDR TT50 MODULE ================= */
+const LDR_ID = {
+  tt22: 'RATIO|8. LDR theo quy định / LDR theo TT22 (ước tính)',
+  all:  'RATIO|8. LDR theo quy định / LDR theo TT50 (ước tính)',
+  t2:   'RATIO|8. LDR theo quy định / LDR theo TT50 – GTCG chỉ tính tới Vốn cấp 2 (ước tính)',
+  lev:  'RATIO|1. An toàn vốn / Tỷ lệ VCSH/ Tổng Tài sản'
+};
+const LDR_CAP22 = 85, LDR_CAP50 = 95;          // regulatory ceilings (%)
+const LDR_DELTA = 2, LDR_TIGHT = 10;           // grouping thresholds (pp of loans)
+const LDR_GROUPS = [
+  {k:'g1', name:'Hưởng lợi', desc:`dư địa tăng tín dụng theo TT50 rộng hơn TT22 ít nhất ${LDR_DELTA} điểm %`},
+  {k:'g2', name:'Trung tính', desc:`thay đổi dư địa dưới ${LDR_DELTA} điểm %, hoặc dư địa hẹp lại nhưng vẫn còn ≥ ${LDR_TIGHT}% dư nợ`},
+  {k:'g3', name:'Bất lợi', desc:`dư địa hẹp lại ít nhất ${LDR_DELTA} điểm % và chỉ còn dưới ${LDR_TIGHT}% dư nợ`}
+];
+function ldrQ(b, id, p){ const d=DB.data[b]&&DB.data[b][id]; const v=d&&d.q?d.q[p]:null; return v==null?null:v; }
+function ldrPeriods(){ return DB.periods.quarters.filter(p=>DB.meta.banks.some(b=>ldrQ(b,LDR_ID.tt22,p)!=null)); }
+function ldrRoom(cap, ldr){ return ldr==null||ldr<=0 ? null : (cap/ldr-1)*100; }   // extra lending possible, % of current loans
+function ldrGroup(r){
+  if(r.dRoom>=LDR_DELTA) return 'g1';
+  if(r.dRoom<=-LDR_DELTA && r.room50<LDR_TIGHT) return 'g3';
+  return 'g2';
+}
+function buildLdrControls(){
+  const ps=ldrPeriods();
+  if(!ps.length){ $$('.mode-ldr').forEach(e=>e.remove()); $('#modeSeg button[data-mode="ldr"]')?.remove(); return; }
+  state.ldrPeriod=ps[ps.length-1];
+  $('#ldrPeriod').innerHTML=ps.slice().reverse().map(p=>`<option>${p}</option>`).join('');
+  $('#ldrPeriod').value=state.ldrPeriod;
+  $('#ldrPeriod').onchange=e=>{ state.ldrPeriod=e.target.value; renderLdr(); };
+  $$('#ldrGtcg button').forEach(b=>b.onclick=()=>{ state.ldrGtcg=b.dataset.g; $$('#ldrGtcg button').forEach(x=>x.classList.toggle('on',x===b)); renderLdr(); });
+  $$('#ldrSort button').forEach(b=>b.onclick=()=>{ state.ldrSort=b.dataset.s; $$('#ldrSort button').forEach(x=>x.classList.toggle('on',x===b)); renderLdr(); });
+}
+function ldrRows(p){
+  const id50=LDR_ID[state.ldrGtcg];
+  return DB.meta.banks.map(b=>{
+    const l22=ldrQ(b,LDR_ID.tt22,p), l50=ldrQ(b,id50,p);
+    if(l22==null||l50==null) return null;
+    const r={b, l22, l50, lev:ldrQ(b,LDR_ID.lev,p), room22:ldrRoom(LDR_CAP22,l22), room50:ldrRoom(LDR_CAP50,l50)};
+    r.dRoom=r.room50-r.room22; r.g=ldrGroup(r); return r;
+  }).filter(Boolean);
+}
+function ldrNum(v,d=1){ return v==null||isNaN(v)?'–':(v<0?'−':'')+Math.abs(v).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+function ldrSigned(v,d=1){ return v==null||isNaN(v)?'–':(v>0?'+':v<0?'−':'')+ldrNum(Math.abs(v),d); }
+function ldrBar(r){
+  const lo=40, hi=115, x=v=>Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100));
+  const col={g1:'#4F6F52',g2:'#9C8F78',g3:'#8C3B3B'}[r.g];
+  const a=x(r.l22), c=x(r.l50);
+  return `<div class="ldrbar" title="TT22 ${ldrNum(r.l22)}% → TT50 ${ldrNum(r.l50)}%"><div class="trk"></div>`
+    +`<div class="cap" style="left:${x(LDR_CAP22)}%"></div><div class="cap c95" style="left:${x(LDR_CAP50)}%"></div>`
+    +`<div class="ln" style="left:${Math.min(a,c)}%;width:${Math.abs(c-a)}%;background:${col};opacity:.45"></div>`
+    +`<div class="m o" style="left:${a}%"></div><div class="m" style="left:${c}%;background:${col}"></div></div>`;
+}
+function renderLdr(){
+  const p=state.ldrPeriod, rows=ldrRows(p);
+  if(!rows.length){ $('#ldrWrap').innerHTML='<div class="loading">Không có số liệu cho kỳ này</div>'; return; }
+  const gi={g1:0,g2:1,g3:2};
+  const sorters={
+    group:(a,b)=>gi[a.g]-gi[b.g] || b.dRoom-a.dRoom,
+    ldr50:(a,b)=>b.l50-a.l50,
+    room:(a,b)=>b.dRoom-a.dRoom
+  };
+  rows.sort(sorters[state.ldrSort]);
+  const mean=k=>{ const v=rows.map(r=>r[k]).filter(x=>x!=null); return v.length?v.reduce((s,x)=>s+x,0)/v.length:null; };
+  const cnt=g=>rows.filter(r=>r.g===g).length;
+
+  const tiles=LDR_GROUPS.map(G=>`<div class="t"><div class="k"><span class="ldrdot ${G.k}"></span>${G.name}</div>`
+      +`<div class="n">${cnt(G.k)}<span style="font-size:12px;color:var(--muted);font-weight:400"> / ${rows.length} NH</span></div>`
+      +`<div class="s">${rows.filter(r=>r.g===G.k).map(r=>r.b).join(' · ')||'—'}</div></div>`).join('')
+    +`<div class="t"><div class="k">LDR trung bình ngành</div><div class="n">${ldrNum(mean('l22'))}% → ${ldrNum(mean('l50'))}%</div>`
+    +`<div class="s">trần ${LDR_CAP22}% → ${LDR_CAP50}% · ${rows.filter(r=>r.l50>LDR_CAP50).length} NH vượt trần TT50</div></div>`;
+
+  const head=`<tr><th class="l">Ngân hàng</th><th class="l">Nhóm</th><th>LDR TT22<br>(%)</th><th>LDR TT50<br>(%)</th><th>Thay đổi<br>(điểm %)</th>`
+    +`<th class="c">TT22 → TT50<br><span style="font-weight:400;letter-spacing:0;text-transform:none">vạch: trần 85% · 95%</span></th>`
+    +`<th>Dư địa tín dụng<br>TT22 (% dư nợ)</th><th>Dư địa tín dụng<br>TT50 (% dư nợ)</th><th>Dư địa<br>tăng thêm (điểm %)</th><th>VCSH/<br>Tổng TS (%)</th></tr>`;
+  const line=r=>`<tr><td class="l bk"><span style="background:${BANK_COLOR[r.b]}">${r.b}</span></td>`
+    +`<td class="l"><span class="ldrtag ${r.g}">${LDR_GROUPS[gi[r.g]].name}</span></td>`
+    +`<td${r.l22>LDR_CAP22?' class="over"':''}>${ldrNum(r.l22)}</td><td${r.l50>LDR_CAP50?' class="over"':''}>${ldrNum(r.l50)}</td>`
+    +`<td>${ldrSigned(r.l50-r.l22)}</td><td class="c">${ldrBar(r)}</td>`
+    +`<td>${ldrNum(r.room22)}</td><td>${ldrNum(r.room50)}</td>`
+    +`<td class="${r.dRoom>=LDR_DELTA?'up':r.dRoom<=-LDR_DELTA?'dn':''}">${ldrSigned(r.dRoom)}</td><td>${ldrNum(r.lev)}</td></tr>`;
+  let body='';
+  if(state.ldrSort==='group'){
+    LDR_GROUPS.forEach(G=>{ const rs=rows.filter(r=>r.g===G.k); if(!rs.length) return;
+      body+=`<tr class="gsep"><td colspan="10"><span class="ldrdot ${G.k}" style="margin-right:7px"></span>${G.name} · ${rs.length} ngân hàng <span style="font-family:var(--mono);font-weight:400;color:var(--muted);font-size:10.5px;margin-left:6px">${G.desc}</span></td></tr>`;
+      body+=rs.map(line).join(''); });
+  } else body=rows.map(line).join('');
+  body+=`<tr class="avg"><td class="l" colspan="2">Trung bình ${rows.length} NH</td><td>${ldrNum(mean('l22'))}</td><td>${ldrNum(mean('l50'))}</td>`
+    +`<td>${ldrSigned(mean('l50')-mean('l22'))}</td><td></td><td>${ldrNum(mean('room22'))}</td><td>${ldrNum(mean('room50'))}</td>`
+    +`<td>${ldrSigned(mean('dRoom'))}</td><td>${ldrNum(mean('lev'))}</td></tr>`;
+
+  $('#ldrWrap').innerHTML=`<div class="ldrsum">${tiles}</div><div class="ldrscroll"><table class="ldrtable"><thead>${head}</thead><tbody>${body}</tbody></table></div>`
+    +`<div class="ldrleg"><span><i class="ldrdot" style="background:#fff;border:1.5px solid var(--muted);box-sizing:border-box"></i>LDR theo TT22</span>`
+    +`<span><i class="ldrdot g1"></i>LDR theo TT50 (màu theo nhóm)</span><span><i style="width:0;height:11px;border-left:1px dashed var(--muted)"></i>trần TT22 85%</span>`
+    +`<span><i style="width:0;height:11px;border-left:1.5px solid var(--gold)"></i>trần TT50 95%</span><span style="color:#8C3B3B;font-weight:600">đỏ đậm = vượt trần</span></div>`;
+
+  $('#ctit').textContent='LDR theo TT50 · ai hưởng lợi, ai không';
+  $('#csub').textContent=`${p} · ${rows.length} ngân hàng · GTCG trong mẫu số TT50: ${state.ldrGtcg==='all'?'toàn bộ':'tối đa bằng Vốn cấp 2'}`;
+  $('#foot').innerHTML='<b>Cách tính (ước tính từ BCTC hợp nhất, theo bảng so sánh của MBS Research).</b> '
+    +'TT22: cho vay KH / (tiền gửi KH + tiền gửi của TCTD khác + toàn bộ GTCG phát hành). '
+    +'TT50: cho vay KH / (tiền gửi KH + vốn liên ngân hàng ròng nếu dương + GTCG + vốn tài trợ, ủy thác nhận + VCSH điều chỉnh − trái phiếu doanh nghiệp nắm giữ). '
+    +'VCSH điều chỉnh = VCSH − TSCĐ − góp vốn, đầu tư dài hạn − (lãi, phí phải thu − phải trả) nếu dương. '
+    +'Dư địa tín dụng = trần ÷ LDR − 1, tức dư nợ còn tăng thêm được bao nhiêu % nếu nguồn vốn giữ nguyên. '
+    +'BCTC không tách được tiền gửi KBNN (50%/20%), vay nước ngoài, ủy thác cho vay và phần GTCG đủ điều kiện Vốn cấp 2, nên số liệu là ước tính, có thể lệch so với LDR ngân hàng báo cáo NHNN (cơ sở riêng lẻ). '
+    +'Số hợp nhất của VPB gồm cả FE Credit nên LDR cao hơn hẳn số riêng lẻ. Dư địa âm = đang vượt trần. '
+    +'LCR, NSFR không có trong dữ liệu FiinPro. Nguồn: FiinPro, NHNN, MBS Research.';
+  $('#stats').innerHTML='';
+}
+
 /* ---------- wiring ---------- */
 function setMode(m){
   state.mode=m;
@@ -1238,14 +1403,16 @@ function setMode(m){
   $('#ovWrap').classList.toggle('hide', m!=='ov');
   $('#mainCard').classList.toggle('hide', m==='ov');
   $('#stats').classList.toggle('hide', m==='ov');
-  $('#exportBtn').classList.toggle('hide', m==='ov'||m==='rank'||m==='season');
-  // rank & season modes swap the chart for an HTML table
-  $('#chart').classList.toggle('hide', m==='rank'||m==='season');
+  $('#exportBtn').classList.toggle('hide', m==='ov'||m==='rank'||m==='season'||m==='ldr');
+  // rank, season & ldr modes swap the chart for an HTML table
+  $('#chart').classList.toggle('hide', m==='rank'||m==='season'||m==='ldr');
   $('#rankWrap').classList.toggle('hide', m!=='rank');
   $('#seasonWrap').classList.toggle('hide', m!=='season');
-  // year/quarter range controls don't apply to the daily valuation series or the monthly seasonality series
-  $('#granWrap').classList.toggle('hide', m==='val'||m==='season');
-  $('#rngWrap').classList.toggle('hide', m==='val'||m==='season');
+  $('#ldrWrap').classList.toggle('hide', m!=='ldr');
+  $('#chips').classList.toggle('hide', m==='ldr');   // bank/metric chips don't drive the LDR table
+  // year/quarter range controls don't apply to the daily valuation series, the monthly seasonality series or the LDR snapshot
+  $('#granWrap').classList.toggle('hide', m==='val'||m==='season'||m==='ldr');
+  $('#rngWrap').classList.toggle('hide', m==='val'||m==='season'||m==='ldr');
   if(m==='break'){ // limit chart types
     $$('#typeSeg button').forEach(b=>b.classList.toggle('hide',!['stack','area','line'].includes(b.dataset.t)));
     if(!['stack','area','line'].includes(state.type)) setType('stack');
@@ -1262,7 +1429,7 @@ function init(){
   $('#cover').innerHTML=`${DB.meta.banks.length} ngân hàng · ${DB.metrics.length} chỉ tiêu · năm ${DB.periods.years[0]}–${DB.periods.years.at(-1)} · quý ${DB.periods.quarters[0]}–${DB.periods.quarters.at(-1)}`;
   $('#boot').classList.add('hide'); $('#app').classList.remove('hide');
   chart=echarts.init($('#chart'));
-  buildBankPanel(); buildMetricPanel(); buildBreakdownControls(); buildValControls(); buildRankControls(); buildSeasonControls(); buildOverview(); fillRange();
+  buildBankPanel(); buildMetricPanel(); buildBreakdownControls(); buildValControls(); buildRankControls(); buildSeasonControls(); buildLdrControls(); buildOverview(); fillRange();
 
   // default selection for a useful first view
   ['VCB','BID','CTG','TCB','MBB','VPB','ACB'].forEach(b=>{ if(DB.meta.banks.includes(b)){ state.banks.push(b); const cb=$(`#bankPanel input[value="${b}"]`); if(cb)cb.checked=true; } });
