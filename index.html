@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Virtus Prosperity · Phân tích ngành thép</title>
+<title>Virtus Prosperity · Phân tích ngành ngân hàng</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,6 @@
     --bg:#F4F0E9; --panel:#FFFFFF; --panel2:#FCFAF5; --ink:#211C16; --muted:#8C8276;
     --line:#E8E2D6; --line-strong:#D8CFBE; --radius:8px;
     --gold:#9B7B47; --gold-soft:#B89A66; --gold-deep:#7C6035; --accent:#9B7B47;
-    --up:#4F6F52; --dn:#8C3B3B;
     --mono:'IBM Plex Mono',ui-monospace,monospace;
     --sans:'IBM Plex Sans',system-ui,sans-serif;
     --serif:'EB Garamond',Georgia,serif;
@@ -24,6 +23,7 @@
   body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;}
   button{font-family:var(--sans);cursor:pointer;}
 
+  /* header / brand */
   header{padding:0;background:var(--panel);border-bottom:1px solid var(--line);position:relative;}
   header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--gold) 0%,var(--gold-soft) 40%,transparent 82%);}
   .headrow{display:flex;align-items:center;gap:20px;padding:16px 26px;flex-wrap:wrap;}
@@ -32,43 +32,42 @@
   .titleblock{flex:1 1 340px;min-width:260px;}
   .eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 6px;}
   header h1{margin:0;font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.005em;color:var(--ink);line-height:1.12;}
-  .cover{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:7px;letter-spacing:.02em;line-height:1.5;}
+  .cover{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:7px;letter-spacing:.02em;}
   .hbtn{font-family:var(--mono);font-size:12px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);padding:9px 14px;border-radius:7px;letter-spacing:.02em;transition:.15s;flex:0 0 auto;}
   .hbtn:hover{border-color:var(--gold);color:var(--gold-deep);}
 
   .wrap{padding:18px 26px 48px;max-width:1320px;margin:0 auto;}
 
+  /* control bar */
   .bar{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:18px;box-shadow:0 1px 2px rgba(33,28,22,.03);}
   .row{display:flex;flex-wrap:wrap;gap:15px 20px;align-items:flex-end;}
-  .row+.row,.row+.mctl,.mctl>.row+.row{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);}
   .ctrl{display:flex;flex-direction:column;gap:7px;}
   .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
 
+  /* segmented */
   .seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:7px;overflow:hidden;background:#fff;}
   .seg button{border:0;background:#fff;padding:8px 13px;font-size:13px;color:var(--muted);border-right:1px solid var(--line);transition:.12s;}
   .seg button:last-child{border-right:0;}
   .seg button:hover{color:var(--ink);background:var(--panel2);}
   .seg button.on{background:var(--ink);color:#F4F0E9;font-weight:500;}
   .seg button.on:hover{background:var(--ink);}
-  .seg button:disabled{color:#C9C0B1;cursor:not-allowed;background:#fff;}
   .seg.sm button{padding:7px 11px;font-size:12px;font-family:var(--mono);}
-  #modeSeg{flex-wrap:wrap;}
-  #modeSeg .sepb{border-left:2px solid var(--line-strong);}
 
+  /* dropdown picker */
   .pick{position:relative;}
   .pick>.trig{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);background:#fff;border-radius:7px;padding:9px 13px;font-size:13px;min-width:195px;justify-content:space-between;transition:.12s;}
   .pick>.trig:hover{border-color:var(--gold);}
   .trig .cnt{font-family:var(--mono);font-size:11px;color:#fff;background:var(--gold);border-radius:20px;padding:1px 7px;}
-  .panel{position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:380px;max-width:86vw;background:#fff;border:1px solid var(--line-strong);border-radius:9px;box-shadow:0 16px 40px rgba(33,28,22,.16);display:none;overflow:hidden;}
+  .panel{position:absolute;z-index:40;top:calc(100% + 6px);left:0;width:370px;max-width:86vw;background:#fff;border:1px solid var(--line-strong);border-radius:9px;box-shadow:0 16px 40px rgba(33,28,22,.16);display:none;overflow:hidden;}
   .panel.open{display:block;}
   .panel .srch{padding:11px;border-bottom:1px solid var(--line);}
   .panel .srch input{width:100%;border:1px solid var(--line-strong);border-radius:6px;padding:9px 11px;font-family:var(--sans);font-size:13px;}
   .panel .srch input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(155,123,71,.12);}
-  .panel .list{max-height:380px;overflow-y:auto;}
+  .panel .list{max-height:368px;overflow-y:auto;}
   .panel .ptools{display:flex;gap:12px;padding:9px 13px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11px;}
   .panel .ptools a{color:var(--gold-deep);cursor:pointer;text-decoration:none;}
   .panel .ptools a:hover{text-decoration:underline;}
-  .sec-h{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);background:var(--panel2);padding:8px 13px;border-top:1px solid var(--line);position:sticky;top:0;cursor:pointer;display:flex;justify-content:space-between;}
+  .sec-h{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-deep);background:var(--panel2);padding:8px 13px;position:sticky;top:0;cursor:pointer;display:flex;justify-content:space-between;border-top:1px solid var(--line);}
   .opt{display:flex;align-items:center;gap:9px;padding:6px 13px;font-size:13px;cursor:pointer;}
   .opt:hover{background:var(--panel2);}
   .opt input{accent-color:var(--gold);width:15px;height:15px;flex:0 0 auto;}
@@ -76,37 +75,31 @@
   .opt .dot{width:9px;height:9px;border-radius:2px;flex:0 0 auto;}
   .opt .u{font-family:var(--mono);font-size:10px;color:var(--muted);margin-left:auto;flex:0 0 auto;}
 
+  /* chips */
   .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px;}
-  .chips:empty{display:none;}
   .chip{display:inline-flex;align-items:center;gap:7px;background:var(--panel2);border:1px solid var(--line-strong);border-radius:20px;padding:4px 6px 4px 11px;font-size:12px;font-family:var(--mono);}
   .chip .dot{width:9px;height:9px;border-radius:2px;}
   .chip .x{border:0;background:none;color:var(--muted);font-size:15px;line-height:1;padding:0 2px;cursor:pointer;}
   .chip .x:hover{color:var(--gold-deep);}
 
-  .sel,.rng select{font-family:var(--mono);font-size:12px;border:1px solid var(--line-strong);border-radius:6px;padding:8px 9px;background:#fff;color:var(--ink);}
-  .sel{min-width:150px;}
-  .sel:focus,.rng select:focus{outline:none;border-color:var(--gold);}
+  /* range */
   .rng{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--muted);}
+  .rng select{font-family:var(--mono);font-size:12px;border:1px solid var(--line-strong);border-radius:6px;padding:8px 9px;background:#fff;color:var(--ink);}
+  .rng select:focus{outline:none;border-color:var(--gold);}
 
+  /* chart card */
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 10px;box-shadow:0 1px 2px rgba(33,28,22,.03);position:relative;}
-  .card+.card{margin-top:16px;}
   .card::before{content:"";position:absolute;top:0;left:0;width:46px;height:2px;background:var(--gold);border-radius:0 0 2px 0;}
   .ctit{font-family:var(--serif);font-size:21px;font-weight:600;margin:0;letter-spacing:.005em;}
   .csub{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:5px;letter-spacing:.02em;}
   #chart{width:100%;height:486px;margin-top:8px;}
-  .chart{width:100%;height:470px;margin-top:8px;}
-  .chart.sm{height:330px;}
   .foot{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:6px;padding-top:11px;line-height:1.55;}
-  .foot b{color:var(--ink);font-weight:600;}
-  .warn{margin:12px 0 4px;padding:9px 12px;border-left:2px solid var(--dn);background:#FBF3F1;font-size:12px;line-height:1.55;color:var(--ink);}
 
-  .stats{display:flex;flex-wrap:wrap;gap:11px;margin-top:14px;}
-  .st{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:160px;flex:1 1 160px;box-shadow:0 1px 2px rgba(33,28,22,.03);}
-  .st .h{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.3;}
+  .stats{display:flex;flex-wrap:wrap;gap:11px;margin-top:16px;}
+  .st{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:152px;flex:1 1 152px;box-shadow:0 1px 2px rgba(33,28,22,.03);}
+  .st .h{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11px;color:var(--muted);}
   .st .v{font-family:var(--mono);font-size:19px;font-weight:600;margin-top:6px;color:var(--ink);}
-  .st .v small{font-size:11px;font-weight:400;color:var(--muted);margin-left:3px;}
-  .st .d{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5;}
-  .up{color:var(--up)!important;} .dn{color:var(--dn)!important;}
+  .st .d{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:3px;}
 
   /* overview grid */
   .ovmeta{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.02em;margin:2px 2px 12px;}
@@ -120,12 +113,47 @@
   .ovbtns button{border:1px solid var(--line-strong);background:#fff;color:var(--muted);border-radius:6px;font-size:12px;line-height:1;padding:5px 7px;font-family:var(--mono);transition:.12s;}
   .ovbtns button:hover{border-color:var(--gold);color:var(--gold-deep);}
   .ovchart{width:100%;height:236px;margin-top:6px;}
-  .ovfoot{font-size:11.5px;color:var(--muted);margin-top:14px;font-family:var(--mono);letter-spacing:.02em;line-height:1.6;}
+  .ovfoot{font-size:11.5px;color:var(--muted);margin-top:14px;font-family:var(--mono);letter-spacing:.02em;}
+  @media(max-width:640px){ .ovgrid{grid-template-columns:1fr;} .ovchart{height:210px;} }
 
-  /* seasonality */
+  .hide{display:none!important;}
+  /* LDR TT50 mode */
+  .ldrsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 14px;}
+  .ldrsum .t{border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;background:var(--panel2);}
+  .ldrsum .t .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px;}
+  .ldrsum .t .n{font-family:var(--mono);font-size:20px;font-weight:600;margin-top:5px;color:var(--ink);}
+  .ldrsum .t .s{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:2px;line-height:1.4;}
+  .ldrscroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);}
+  .ldrtable{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px;min-width:900px;}
+  .ldrtable th{background:var(--panel2);font-weight:600;font-size:9.5px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;padding:8px 8px;border-bottom:1px solid var(--line-strong);text-align:right;line-height:1.35;vertical-align:bottom;}
+  .ldrtable th.l,.ldrtable td.l{text-align:left;}
+  .ldrtable th.c,.ldrtable td.c{text-align:center;}
+  .ldrtable td{padding:6px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .ldrtable tr.gsep td{background:#fff;border-top:1px solid var(--line-strong);font-family:var(--sans);font-size:11px;font-weight:600;color:var(--ink);text-align:left;padding:9px 8px 5px;}
+  .ldrtable tr.avg td{background:var(--panel2);font-weight:600;border-top:1px solid var(--line-strong);}
+  .ldrtable .bk span{display:inline-block;color:#fff;font-size:10.5px;border-radius:4px;padding:2px 6px;font-weight:600;letter-spacing:.02em;min-width:30px;text-align:center;}
+  .ldrtag{display:inline-block;font-family:var(--sans);font-size:11px;font-weight:600;border-radius:999px;padding:2px 9px;line-height:1.5;}
+  .ldrtag.g1{background:#E3EBDF;color:#3D5A40;} .ldrtag.g2{background:#EFE9DC;color:#6E6250;} .ldrtag.g3{background:#F2E1DE;color:#7A3232;}
+  .ldrdot{width:8px;height:8px;border-radius:50%;display:inline-block;}
+  .ldrdot.g1{background:#4F6F52;} .ldrdot.g2{background:#B5A88F;} .ldrdot.g3{background:#8C3B3B;}
+  .ldrtable td.up{color:#4F6F52;} .ldrtable td.dn{color:#8C3B3B;}
+  .ldrtable td.over{color:#8C3B3B;font-weight:600;} .ldrtable td.warn{color:var(--gold-deep);font-weight:600;}
+  .ldrbar{position:relative;height:18px;width:190px;}
+  .ldrbar .trk{position:absolute;left:0;right:0;top:8px;height:2px;background:var(--line);border-radius:2px;}
+  .ldrbar .cap{position:absolute;top:2px;width:0;height:14px;border-left:1px dashed var(--muted);}
+  .ldrbar .cap.c95{border-left:1.5px solid var(--gold);}
+  .ldrbar .ln{position:absolute;top:8px;height:2px;}
+  .ldrbar .m{position:absolute;top:4px;width:10px;height:10px;margin-left:-5px;border-radius:50%;box-sizing:border-box;}
+  .ldrbar .m.o{background:#fff;border:1.5px solid var(--muted);}
+  .ldrleg{display:flex;flex-wrap:wrap;gap:14px;font-family:var(--mono);font-size:10.5px;color:var(--muted);margin:10px 2px 0;align-items:center;}
+  .ldrleg i{display:inline-block;vertical-align:middle;margin-right:5px;}
+  .ldrnote{margin:12px 2px 0;padding:10px 12px;border-left:2px solid var(--gold);background:var(--panel2);font-size:12px;line-height:1.55;color:var(--ink);}
+  .ldrnote div+div{margin-top:5px;}
+  @media(max-width:640px){ .ldrsum{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .ctrl{max-width:100%;min-width:0;} #modeSeg{max-width:100%;overflow-x:auto;} #modeSeg button{flex:0 0 auto;white-space:nowrap;} }
+  /* seasonality mode */
   .seasonsec{font-family:var(--serif);font-size:15px;font-weight:600;margin:20px 0 8px;color:var(--ink);}
   .seasonsec:first-child{margin-top:0;}
-  #seasonWrap{margin-top:16px;}
   .seasonwrap-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);}
   .seasontable{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11.5px;}
   .seasontable th,.seasontable td{padding:6px 7px;text-align:center;border:1px solid var(--line);white-space:nowrap;}
@@ -133,7 +161,7 @@
   .seasontable td.syr{font-family:var(--sans);font-weight:600;text-align:left;background:var(--panel2);color:var(--ink);}
   .seasontable td.savg{font-weight:600;background:var(--panel2)!important;}
   .seasontable tr.sB td,.seasontable tr.sC td{font-weight:600;}
-  /* ranking */
+  /* ranking mode */
   .rkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:12px;margin-top:10px;padding-bottom:8px;}
   .rkcol{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;}
   .rkcol h4{margin:0;font-family:var(--mono);font-size:11px;letter-spacing:.08em;background:var(--panel2);border-bottom:1px solid var(--line);padding:8px 10px;color:var(--gold-deep);text-transform:uppercase;display:flex;justify-content:space-between;}
@@ -148,53 +176,8 @@
   .rk-c{width:36px;font-family:var(--mono);font-size:10.5px;text-align:right;}
   .rk-c.up{color:#4F6F52;} .rk-c.dn{color:#8C3B3B;} .rk-c.eq{color:var(--muted);}
   .rktot td{background:var(--panel2);font-weight:600;font-family:var(--mono);font-size:11.5px;}
-
-  /* bảng tương quan giá */
-  .tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);margin-top:12px;}
-  .ctable{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px;min-width:760px;}
-  .ctable th{background:var(--panel2);font-weight:600;font-size:9.5px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;padding:8px 9px;border-bottom:1px solid var(--line-strong);text-align:right;line-height:1.35;vertical-align:bottom;}
-  .ctable th.l,.ctable td.l{text-align:left;}
-  .ctable td{padding:7px 9px;border-top:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;}
-  .ctable td.l{font-family:var(--sans);font-size:12.5px;}
-  .ctable td .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px;vertical-align:middle;}
-  .ctable tr.grp td{background:#fff;border-top:1px solid var(--line-strong);font-family:var(--sans);font-size:11px;font-weight:600;color:var(--gold-deep);text-align:left;padding:9px 9px 5px;letter-spacing:.04em;text-transform:uppercase;}
-
-  #priceCtl{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);}
-  #chainCtl{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);}
-  #chainSeg button{white-space:nowrap;}
-  .cdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;}
-  .seg button.on .cdot{box-shadow:0 0 0 1.5px #F4F0E9;}
-  .vccard{padding-bottom:16px;}
-  .cardhead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;}
-  .cardact{display:flex;gap:8px;align-items:center;flex:0 0 auto;}
-  .minibtn{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);padding:6px 11px;border-radius:6px;text-decoration:none;cursor:pointer;transition:.15s;}
-  .minibtn:hover{border-color:var(--gold);color:var(--gold-deep);}
-  .vbadge{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:5px;background:#E9EEF5;color:#1F3864;}
-  .vbadge.alt{background:#F1ECE2;color:var(--gold-deep);}
-  .vcsvg{margin-top:16px;overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:#fff;padding:10px 6px;}
-  .vcsvg svg{min-width:980px;}
-  .vcnote{font-size:12px;color:var(--muted);margin:12px 2px 0;line-height:1.55;}
-  .pgh{font-family:var(--serif);font-size:18px;font-weight:600;margin:22px 0 0;padding-left:11px;border-left:3px solid var(--co);display:flex;align-items:baseline;gap:9px;}
-  .pgh span{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:400;}
-  .pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:14px 0 6px;}
-  @media (max-width:900px){ .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;} }
-  @media (max-width:520px){ .pgrid{grid-template-columns:1fr;} }
-  .pcard{display:flex;flex-direction:column;background:#fff;border-radius:6px;overflow:hidden;text-decoration:none;box-shadow:0 1px 3px rgba(33,28,22,.08),0 4px 14px rgba(33,28,22,.07);transition:transform .15s,box-shadow .15s;}
-  .pcard:hover{transform:translateY(-2px);box-shadow:0 2px 6px rgba(33,28,22,.10),0 10px 24px rgba(33,28,22,.12);}
-  .pimg{position:relative;aspect-ratio:3/2;background:#F2F2F2;overflow:hidden;}
-  .pimg img{width:100%;height:100%;display:block;}
-  .pimg.contain img{object-fit:contain;padding:14px;}
-  .pimg.cover img{object-fit:cover;}
-  .pimg .ph{display:none;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-family:var(--display);font-size:26px;color:var(--co);opacity:.75;}
-  .pimg .ph small{font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:.02em;}
-  .pimg.noimg img{display:none;} .pimg.noimg .ph{display:flex;}
-  .pname{padding:13px 12px 15px;text-align:center;font-size:15px;font-weight:600;color:var(--co);line-height:1.35;}
-  .brandchips .chip{padding:5px 12px;}
-  .hide{display:none!important;}
   .loading{padding:64px 20px;text-align:center;color:var(--muted);font-family:var(--mono);line-height:1.7;}
-  @media(max-width:640px){ .wrap{padding:14px;} #chart,.chart{height:380px;} header h1{font-size:21px;} .headrow{padding:14px 16px;gap:14px;} .logo{height:60px;} .divider{display:none;}
-    .ovgrid{grid-template-columns:1fr;} .ovchart{height:210px;}
-    .ctrl{max-width:100%;min-width:0;} #modeSeg,#chainSeg{max-width:100%;overflow-x:auto;flex-wrap:nowrap;} #modeSeg button,#chainSeg button{flex:0 0 auto;white-space:nowrap;} }
+  @media(max-width:640px){ .wrap{padding:14px;} #chart{height:380px;} header h1{font-size:21px;} .headrow{padding:14px 16px;gap:14px;} .logo{height:60px;} .divider{display:none;} }
 </style>
 </head>
 <body>
@@ -204,7 +187,7 @@
     <div class="divider"></div>
     <div class="titleblock">
       <p class="eyebrow">Research &amp; Insight · FiinPro</p>
-      <h1>Phân tích ngành thép Việt Nam</h1>
+      <h1>Phân tích ngành ngân hàng Việt Nam</h1>
       <div class="cover" id="cover">Đang tải dữ liệu…</div>
     </div>
     <button class="hbtn" id="exportBtn">↓ Xuất ảnh PNG</button>
@@ -212,9 +195,10 @@
 </header>
 
 <div class="wrap">
-  <div id="boot" class="loading">Đang tải <b>thep_data.json</b>…<br><span style="font-size:11px">Nếu mở trực tiếp bằng file:// trình duyệt sẽ chặn — hãy chạy qua GitHub Pages hoặc một local server.</span></div>
+  <div id="boot" class="loading">Đang tải <b>bank_data.json</b>…<br><span style="font-size:11px">Nếu mở trực tiếp bằng file:// trình duyệt sẽ chặn — hãy chạy qua GitHub Pages hoặc một local server.</span></div>
 
   <div id="app" class="hide">
+    <!-- CONTROL BAR -->
     <div class="bar">
       <div class="row">
         <div class="ctrl">
@@ -222,30 +206,23 @@
           <div class="seg" id="modeSeg">
             <button data-mode="ov" class="on">Tổng quan</button>
             <button data-mode="compare">So sánh</button>
+            <button data-mode="break">Phân rã cấu phần</button>
             <button data-mode="rank">Xếp hạng</button>
             <button data-mode="val">Định giá</button>
             <button data-mode="season">Mùa vụ</button>
-            <button data-mode="price" class="sepb">Giá thép</button>
-            <button data-mode="break" disabled title="Cần file BCTC (cân đối kế toán, KQKD, lưu chuyển tiền tệ)">Phân rã cấu phần</button>
-            <button data-mode="xd" disabled title="Sẽ dựng ở bước sau">Thép xây dựng</button>
-            <button data-mode="can" disabled title="Sẽ dựng ở bước sau">Thép cán</button>
-            <button data-mode="ong" disabled title="Sẽ dựng ở bước sau">Thép ống</button>
-            <button data-mode="tonma" disabled title="Sẽ dựng ở bước sau">Tôn mạ</button>
-            <button data-mode="chain" class="sepb">Chuỗi giá trị</button>
+            <button data-mode="ldr">LDR TT50</button>
           </div>
         </div>
-      </div>
 
-      <!-- ===== điều khiển phần tài chính / định giá / mùa vụ (giống dashboard bank) ===== -->
-      <div class="row" id="finRow">
+        <!-- overview + compare: bank picker -->
         <div class="ctrl mctl mode-ov mode-compare">
-          <span class="lbl">Doanh nghiệp</span>
-          <div class="pick" id="coPick">
-            <button class="trig">Chọn doanh nghiệp <span class="cnt" id="coCnt">0</span></button>
-            <div class="panel" id="coPanel"></div>
+          <span class="lbl">Ngân hàng</span>
+          <div class="pick" id="bankPick">
+            <button class="trig">Chọn ngân hàng <span class="cnt" id="bankCnt">0</span></button>
+            <div class="panel" id="bankPanel"></div>
           </div>
         </div>
-        <div class="ctrl mctl mode-compare hide">
+        <div class="ctrl mctl mode-compare">
           <span class="lbl">Chỉ tiêu</span>
           <div class="pick" id="metPick">
             <button class="trig">Chọn chỉ tiêu <span class="cnt" id="metCnt">0</span></button>
@@ -253,24 +230,41 @@
           </div>
         </div>
 
-        <!-- định giá -->
+        <!-- breakdown controls -->
+        <div class="ctrl mctl mode-break hide">
+          <span class="lbl">Ngân hàng</span>
+          <select id="bkBank" class="rng"></select>
+        </div>
+        <div class="ctrl mctl mode-break hide">
+          <span class="lbl">Nhóm phân rã</span>
+          <select id="bkGroup" class="rng" style="min-width:280px"></select>
+        </div>
+        <div class="ctrl mctl mode-break hide">
+          <span class="lbl">Hiển thị</span>
+          <div class="seg sm" id="bkView">
+            <button data-v="abs" class="on">Giá trị</button>
+            <button data-v="share">Tỷ trọng %</button>
+          </div>
+        </div>
+
+        <!-- valuation controls -->
         <div class="ctrl mctl mode-val hide">
           <span class="lbl">Xem theo</span>
           <div class="seg sm" id="valView">
-            <button data-vv="co" class="on">Từng doanh nghiệp</button>
+            <button data-vv="bank" class="on">Từng ngân hàng</button>
             <button data-vv="ind">Toàn ngành</button>
           </div>
         </div>
-        <div class="ctrl mctl mode-val hide" id="valCoWrap">
-          <span class="lbl">Doanh nghiệp</span>
-          <div class="rng"><select id="valCo"></select></div>
+        <div class="ctrl mctl mode-val hide" id="valBankWrap">
+          <span class="lbl">Ngân hàng</span>
+          <select id="valBank" class="rng"></select>
         </div>
         <div class="ctrl mctl mode-val hide">
           <span class="lbl">Chỉ số định giá</span>
           <div class="seg sm" id="valMetric">
             <button data-vm="PB" class="on">P/B</button>
             <button data-vm="PE_basic">P/E cơ bản</button>
-            <button data-vm="EV_EBITDA">EV/EBITDA</button>
+            <button data-vm="PE_diluted">P/E pha loãng</button>
           </div>
         </div>
         <div class="ctrl mctl mode-val hide" id="valBandsWrap">
@@ -289,13 +283,13 @@
         </div>
         <div class="ctrl mctl mode-val hide" id="valHiWrap">
           <span class="lbl">Làm nổi bật</span>
-          <div class="rng"><select id="valHi"></select></div>
+          <select id="valHi" class="rng"></select>
         </div>
 
-        <!-- xếp hạng -->
+        <!-- ranking controls -->
         <div class="ctrl mctl mode-rank hide">
           <span class="lbl">Chỉ tiêu xếp hạng</span>
-          <div class="rng"><select id="rkMetric" style="min-width:290px"></select></div>
+          <select id="rkMetric" class="rng" style="min-width:290px"></select>
         </div>
         <div class="ctrl mctl mode-rank hide">
           <span class="lbl">Số kỳ hiển thị</span>
@@ -307,17 +301,17 @@
           </div>
         </div>
 
-        <!-- mùa vụ -->
+        <!-- seasonality controls -->
         <div class="ctrl mctl mode-season hide">
           <span class="lbl">Xem theo</span>
           <div class="seg sm" id="seasonView">
-            <button data-sv="co" class="on">Từng doanh nghiệp</button>
+            <button data-sv="bank" class="on">Từng ngân hàng</button>
             <button data-sv="ind">Toàn ngành</button>
           </div>
         </div>
-        <div class="ctrl mctl mode-season hide" id="seasonCoWrap">
-          <span class="lbl">Doanh nghiệp</span>
-          <div class="rng"><select id="seasonCo"></select></div>
+        <div class="ctrl mctl mode-season hide" id="seasonBankWrap">
+          <span class="lbl">Ngân hàng</span>
+          <select id="seasonBank" class="rng"></select>
         </div>
         <div class="ctrl mctl mode-season hide">
           <span class="lbl">Khoảng năm (Phần B &amp; C)</span>
@@ -326,7 +320,35 @@
           </div>
         </div>
 
-        <!-- so sánh -->
+        <!-- LDR TT50 controls -->
+        <div class="ctrl mctl mode-ldr hide" id="ldrSrcWrap">
+          <span class="lbl">Nguồn số liệu</span>
+          <div class="seg sm" id="ldrSrc">
+            <button data-s="pub" class="on" title="Số công bố trong báo cáo TCBS Research (05/10/2026), dữ liệu 30/6/2026, BCTC riêng lẻ">TCBS · 30/6/2026</button>
+            <button data-s="est" title="Dashboard tự ước tính từ BCTC hợp nhất FiinPro, cho mọi quý">Ước tính theo quý</button>
+          </div>
+        </div>
+        <div class="ctrl mctl mode-ldr hide" id="ldrPeriodWrap">
+          <span class="lbl">Kỳ</span>
+          <div class="rng"><select id="ldrPeriod"></select></div>
+        </div>
+        <div class="ctrl mctl mode-ldr hide" id="ldrGtcgWrap">
+          <span class="lbl">Chứng chỉ tiền gửi (TT50)</span>
+          <div class="seg sm" id="ldrGtcg">
+            <button data-g="all" class="on" title="Coi CCTG như tiền gửi, giữ toàn bộ GTCG — cách TCBS dùng khi chờ NHNN hướng dẫn">Tính là tiền gửi</button>
+            <button data-g="t2" title="CCTG không được tính, chỉ còn trái phiếu tối đa bằng Vốn cấp 2 — kịch bản VFS cảnh báo">Không tính</button>
+          </div>
+        </div>
+        <div class="ctrl mctl mode-ldr hide">
+          <span class="lbl">Sắp xếp</span>
+          <div class="seg sm" id="ldrSort">
+            <button data-s="group" class="on">Theo nhóm</button>
+            <button data-s="ldr50">LDR TT50</button>
+            <button data-s="room">Dư địa so với TT22</button>
+          </div>
+        </div>
+
+        <!-- compare: sort when x-axis = bank -->
         <div class="ctrl mctl mode-compare hide" id="cmpSortWrap">
           <span class="lbl">Sắp xếp</span>
           <div class="seg sm" id="cmpSort">
@@ -334,21 +356,23 @@
             <button data-s="desc">Giảm dần</button>
           </div>
         </div>
-        <div class="ctrl mctl mode-compare hide">
+
+        <div class="ctrl mctl mode-compare mode-break">
           <span class="lbl">Loại biểu đồ</span>
           <div class="seg sm" id="typeSeg">
-            <button data-t="group">Cột nhóm</button>
+            <button data-t="group" class="on">Cột nhóm</button>
             <button data-t="stack">Cột chồng</button>
-            <button data-t="line" class="on">Đường</button>
+            <button data-t="line">Đường</button>
             <button data-t="area">Vùng</button>
             <button data-t="combo">Kết hợp</button>
           </div>
         </div>
-        <div class="ctrl mctl mode-compare hide">
+
+        <div class="ctrl mctl mode-compare">
           <span class="lbl">Trục hoành</span>
           <div class="seg sm" id="xSeg">
             <button data-x="time" class="on">Thời gian</button>
-            <button data-x="co">Doanh nghiệp</button>
+            <button data-x="bank">Ngân hàng</button>
           </div>
         </div>
 
@@ -359,528 +383,65 @@
             <button data-g="q">Quý</button>
           </div>
         </div>
+
         <div class="ctrl" id="rngWrap">
           <span class="lbl" id="rngLbl">Khoảng thời gian</span>
           <div class="rng">
             <select id="rngFrom"></select><span>→</span><select id="rngTo"></select>
           </div>
         </div>
-        <div class="ctrl mctl mode-compare hide" id="atWrap">
+
+        <div class="ctrl mctl mode-compare" id="atWrap">
           <span class="lbl">Kỳ hiển thị</span>
           <div class="rng"><select id="atSel"></select></div>
         </div>
       </div>
+
       <div class="chips" id="chips"></div>
-
-      <!-- ===== điều khiển tab chuỗi giá trị ===== -->
-      <div class="mctl mode-chain hide" id="chainCtl">
-        <div class="ctrl">
-          <span class="lbl">Phạm vi</span>
-          <div class="seg" id="chainSeg"></div>
-        </div>
-      </div>
-
-      <!-- ===== điều khiển tab giá thép ===== -->
-      <div class="mctl mode-price hide" id="priceCtl">
-        <div class="row">
-          <div class="ctrl">
-            <span class="lbl">Xem</span>
-            <div class="seg" id="pviewSeg">
-              <button data-v="vn" class="on">Trong nước</button>
-              <button data-v="world">Thế giới</button>
-              <button data-v="corr">Tương quan VN – Thế giới</button>
-            </div>
-          </div>
-        </div>
-        <div class="row pctl pv-vn">
-          <div class="ctrl">
-            <span class="lbl">Nguồn</span>
-            <div class="seg sm" id="vnSrcSeg">
-              <button data-v="daily" class="on">Theo ngày</button>
-              <button data-v="fm">FiinPro · tháng</button>
-              <button data-v="fy">FiinPro · năm</button>
-            </div>
-          </div>
-          <div class="ctrl">
-            <span class="lbl">Sản phẩm</span>
-            <select id="vnProd" class="sel" style="min-width:250px"></select>
-          </div>
-          <div class="ctrl" id="vnShowWrap">
-            <span class="lbl">Hiển thị</span>
-            <div class="seg sm" id="vnShowSeg">
-              <button data-v="avg" class="on">Bình quân</button>
-              <button data-v="prod">Từng nhà sản xuất</button>
-            </div>
-          </div>
-          <div class="ctrl" id="vnFreqWrap">
-            <span class="lbl">Tần suất</span>
-            <div class="seg sm" id="vnFreqSeg">
-              <button data-v="d" class="on">Ngày</button>
-              <button data-v="m">Tháng</button>
-            </div>
-          </div>
-        </div>
-        <div class="row pctl pv-world hide">
-          <div class="ctrl">
-            <span class="lbl">Chuỗi giá thế giới</span>
-            <div class="pick" id="wPick">
-              <button class="trig">Chọn chuỗi giá <span class="cnt" id="wCnt">0</span></button>
-              <div class="panel"></div>
-            </div>
-          </div>
-          <div class="ctrl">
-            <span class="lbl">Hiển thị</span>
-            <div class="seg sm" id="wViewSeg">
-              <button data-v="raw" class="on">Giá gốc</button>
-              <button data-v="idx">Chỉ số (kỳ đầu = 100)</button>
-            </div>
-          </div>
-          <div class="ctrl">
-            <span class="lbl">Tần suất</span>
-            <div class="seg sm" id="wFreqSeg">
-              <button data-v="d" class="on">Ngày</button>
-              <button data-v="m">Tháng</button>
-            </div>
-          </div>
-        </div>
-        <div class="chips pctl pv-world hide" id="wChips"></div>
-        <div class="row pctl pv-corr hide">
-          <div class="ctrl">
-            <span class="lbl">Giá Việt Nam (bình quân tháng)</span>
-            <select id="cVn" class="sel" style="min-width:250px"></select>
-          </div>
-          <div class="ctrl">
-            <span class="lbl">So với giá thế giới</span>
-            <div class="pick" id="cPick">
-              <button class="trig">Chọn chuỗi giá <span class="cnt" id="cCnt">0</span></button>
-              <div class="panel"></div>
-            </div>
-          </div>
-          <div class="ctrl">
-            <span class="lbl">Giai đoạn</span>
-            <div class="rng"><select id="cFrom" class="sel" style="min-width:110px"></select> → <select id="cTo" class="sel" style="min-width:110px"></select></div>
-          </div>
-        </div>
-        <div class="chips pctl pv-corr hide" id="cChips"></div>
-      </div>
     </div>
 
-    <!-- ===== TỔNG QUAN ===== -->
+    <!-- OVERVIEW GRID -->
     <div id="ovWrap" class="hide">
       <div class="ovmeta" id="ovMeta"></div>
       <div class="ovgrid" id="ovGrid"></div>
-      <div class="ovfoot" id="ovFoot"></div>
+      <div class="ovfoot">Đường bị ngắt quãng = kỳ không có số liệu trong nguồn. Đường nét đứt đen = trung bình ngành (toàn bộ 26 ngân hàng). Nguồn: FiinPro.</div>
     </div>
 
-    <!-- ===== SO SÁNH / XẾP HẠNG / ĐỊNH GIÁ / MÙA VỤ ===== -->
+    <!-- CHART -->
     <div class="card" id="mainCard">
       <h2 class="ctit" id="ctit">—</h2>
       <div class="csub" id="csub"></div>
       <div id="chart"></div>
       <div id="rankWrap" class="hide"></div>
       <div id="seasonWrap" class="hide"></div>
+      <div id="ldrWrap" class="hide"></div>
       <div class="foot" id="foot"></div>
     </div>
+
     <div class="stats" id="stats"></div>
-
-    <!-- ===== CHUỖI GIÁ TRỊ ===== -->
-    <div id="chainWrap" class="hide"></div>
-
-    <!-- ===== GIÁ THÉP ===== -->
-    <div id="priceWrap" class="hide">
-      <section class="pv pv-vn">
-        <div class="card">
-          <h2 class="ctit" id="vnTit"></h2>
-          <div class="csub" id="vnSub"></div>
-          <div id="chVN" class="chart"></div>
-          <div class="stats" id="vnStats"></div>
-          <div id="vnWarn"></div>
-          <div class="foot" id="vnFoot"></div>
-        </div>
-      </section>
-      <section class="pv pv-world hide">
-        <div class="card">
-          <h2 class="ctit">Giá thép &amp; nguyên liệu thế giới</h2>
-          <div class="csub" id="wSub"></div>
-          <div id="chW" class="chart"></div>
-          <div class="stats" id="wStats"></div>
-          <div class="foot" id="wFoot"></div>
-        </div>
-      </section>
-      <section class="pv pv-corr hide">
-        <div class="card">
-          <h2 class="ctit">Diễn biến tương đối: giá Việt Nam và thế giới</h2>
-          <div class="csub" id="cSub"></div>
-          <div id="chC" class="chart"></div>
-          <div id="cWarn"></div>
-        </div>
-        <div class="card">
-          <h2 class="ctit">Hệ số tương quan</h2>
-          <div class="csub" id="cTabSub"></div>
-          <div class="tscroll"><table class="ctable" id="cTable"></table></div>
-          <div class="foot">
-            <b>Cách đọc.</b> Hệ số tương quan (r) chạy từ −1 đến +1; càng gần +1 thì hai giá càng đi cùng chiều.
-            <b>Theo mức giá</b>: so sánh trực tiếp mức giá từng tháng. Con số này thường cao vì hai giá cùng có xu hướng tăng hoặc giảm dài hạn, nên dễ "tương quan giả".
-            <b>Theo biến động tháng</b>: so sánh % thay đổi giá tháng này so với tháng trước. Đây là thước đo khắt khe hơn: hai giá có thật sự lên xuống cùng nhịp hay không.
-            <b>Độ trễ</b>: thử dịch giá thế giới đi trước 0–6 tháng để xem giá Việt Nam có phản ứng chậm hơn không. Độ trễ 2 nghĩa là giá thế giới tháng t khớp nhất với giá Việt Nam tháng t+2.
-            Giá Việt Nam tính bằng đồng, giá thế giới bằng CNY hoặc USD, chưa quy đổi tỷ giá.
-          </div>
-        </div>
-        <div class="card">
-          <h2 class="ctit">Tương quan trượt 12 tháng</h2>
-          <div class="csub">Theo biến động tháng, cùng kỳ (độ trễ 0) · mỗi điểm dùng 12 tháng gần nhất</div>
-          <div id="chR" class="chart sm"></div>
-        </div>
-      </section>
-    </div>
   </div>
 </div>
 
-
 <script>
 const PALETTE = ['#9B7B47','#3C5A6E','#8C3B3B','#4F6F52','#B08A4F','#5A4A6A','#2F6F73','#8A5A3C',
-                 '#41607F','#7C4B5C','#3F5E4B','#6B4F3A','#94703F','#4A5468','#7A3F4A','#566B3C'];
-const INK='#211C16', GOLD='#9B7B47';
+                 '#41607F','#7C4B5C','#3F5E4B','#6B4F3A','#94703F','#4A5468','#7A3F4A','#566B3C',
+                 '#476B82','#615070','#86523F','#3E6660','#A07A4A','#7B5340','#445F73','#5C5C6E','#8A7238','#63494F'];
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-let DB, P, FDB, VDB, SDB, chart;
-const charts={};          // biểu đồ tab giá
-const W_COLOR={};         // màu chuỗi giá thế giới
-const CO_COLOR={}, M_BY_ID={};
+let DB, M_BY_ID={}, BANK_COLOR={}, chart;
+
 const state={
   mode:'ov',
-  // tài chính (port từ dashboard bank)
-  cos:[], metrics:[], type:'line', xaxis:'time', gran:'y', from:0, to:0, at:0,
+  banks:[], metrics:[],
+  type:'group', xaxis:'time', gran:'y',
+  from:0, to:0, at:0,
+  bkBank:null, bkGroup:null, bkView:'abs',
+  valView:'bank', valBank:null, valMetric:'PB', valBands:true, valIndStat:'mean', valHi:'',
   rkMetric:null, rkN:5, cmpSort:'none',
-  valView:'co', valCo:null, valMetric:'PB', valBands:true, valIndStat:'mean', valHi:'',
-  seasonView:'co', seasonCo:null, seasonFrom:null, seasonTo:null,
-  // giá thép
-  pview:'vn',
-  vnSrc:'daily', vnProd:'cb300_d10', fpProd:'CB300-V/SD295', vnShow:'avg', vnFreq:'d',
-  wSel:['w_rebar_cn','w_hrc_cn','w_ore_cn','w_coke_cn'], wView:'raw', wFreq:'d',
-  cVn:'vn_cb300_d10_avg', cSel:['w_rebar_cn','w_hrc_cn','w_ore_cn','w_coke_cn','w_scrap_lme'], cFrom:null, cTo:null
+  seasonView:'bank', seasonBank:null, seasonFrom:null, seasonTo:null,
+  ldrSrc:'pub', ldrPeriod:null, ldrGtcg:'all', ldrSort:'group'
 };
 
-/* ---------- định dạng ---------- */
-function fmtNum(v,d=0){ return v==null||isNaN(v)?'–':Number(v).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d}); }
-function fmtPrice(v,unit){ return fmtNum(v, unit==='USD/tấn'?1:0); }
-function fmtPct(v,d=1){ if(v==null||isNaN(v)) return '–'; const s=v>0?'+':(v<0?'−':''); return s+fmtNum(Math.abs(v),d)+'%'; }
-function clsPct(v){ return v==null||isNaN(v)||Math.abs(v)<1e-9?'':(v>0?'up':'dn'); }
-function fmtR(v){ return v==null||isNaN(v)?'–':(v<0?'−':'')+Math.abs(v).toFixed(2); }
-function fmtDay(iso){ const [y,m,d]=iso.split('-'); return `${d}/${m}/${y}`; }
-function fmtMon(iso){ const [y,m]=iso.split('-'); return `T${+m}/${y}`; }
-function addMonths(ym,k){ let [y,m]=ym.split('-').map(Number); m+=k; while(m<=0){m+=12;y--;} while(m>12){m-=12;y++;} return `${y}-${String(m).padStart(2,'0')}`; }
-function shortUnit(u){ return u; }
-
-/* ---------- truy xuất chuỗi ---------- */
-function pairs(blk, key, freq){
-  if(freq==='m'){ const a=blk.monthly.data[key]; return blk.monthly.months.map((m,i)=>[m+'-01',a[i]]).filter(p=>p[1]!=null); }
-  const a=blk.daily.data[key]; return blk.daily.dates.map((d,i)=>[d,a[i]]).filter(p=>p[1]!=null);
-}
-function monthMap(blk,key){ const m=new Map(); const a=blk.monthly.data[key]; blk.monthly.months.forEach((mo,i)=>{ if(a[i]!=null) m.set(mo,a[i]); }); return m; }
-function valueAtOrBefore(pts, iso){ // pts sorted [[iso,v]]
-  let lo=0, hi=pts.length-1, ans=null;
-  while(lo<=hi){ const mid=(lo+hi)>>1; if(pts[mid][0]<=iso){ ans=pts[mid]; lo=mid+1; } else hi=mid-1; }
-  return ans;
-}
-function isoShift(iso, days){ const d=new Date(iso+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+days); return d.toISOString().slice(0,10); }
-function changes(pts){
-  if(!pts.length) return {};
-  const last=pts[pts.length-1];
-  const ch=(ref)=> ref&&ref[1]? (last[1]/ref[1]-1)*100 : null;
-  const y0=last[0].slice(0,4);
-  return { last, m1:ch(valueAtOrBefore(pts, isoShift(last[0],-30))),
-           ytd:ch(valueAtOrBefore(pts, `${+y0-1}-12-31`)), yoy:ch(valueAtOrBefore(pts, isoShift(last[0],-365))) };
-}
-
-/* ---------- khung biểu đồ ---------- */
-function getChart(id){ const el=document.getElementById(id); if(!charts[id]) charts[id]=echarts.init(el); charts[id].resize(); return charts[id]; }
-const AX_TXT={fontFamily:'IBM Plex Mono',fontSize:11,color:'#8C8276'};
-function zoomCfg(){ return [{type:'inside'},{type:'slider',height:20,bottom:36,borderColor:'#D8CFBE',
-  fillerColor:'rgba(155,123,71,.12)', handleStyle:{color:'#9B7B47'}, moveHandleStyle:{color:'#9B7B47'},
-  textStyle:{fontFamily:'IBM Plex Mono',fontSize:10,color:'#8C8276'},
-  dataBackground:{lineStyle:{color:'#D8CFBE'},areaStyle:{color:'#EFE9DD'}},
-  selectedDataBackground:{lineStyle:{color:'#B89A66'},areaStyle:{color:'#E6D9BF'}}}]; }
-function yAx(name, fmt, right){
-  return {type:'value', scale:true, name, position:right?'right':'left',
-    nameTextStyle:{fontFamily:'IBM Plex Mono',fontSize:10,color:'#8C8276'},
-    splitLine:{show:!right, lineStyle:{color:'#EFE9DD'}}, axisLabel:{...AX_TXT, formatter:fmt}};
-}
-function tooltip(headFmt, rowFmt){
-  return {trigger:'axis', backgroundColor:'#211C16', borderColor:'#211C16', confine:true,
-    textStyle:{color:'#fff',fontFamily:'IBM Plex Mono',fontSize:12},
-    formatter:params=>{
-      const ps=params.filter(p=>{ const v=Array.isArray(p.value)?p.value[1]:p.value; return v!=null&&!isNaN(v); });
-      if(!ps.length) return '';
-      let s=`<div style="font-weight:600;margin-bottom:4px">${headFmt(ps[0])}</div>`;
-      ps.forEach(p=>{ s+=`<div style="display:flex;justify-content:space-between;gap:16px"><span>${p.marker}${p.seriesName}</span><b>${rowFmt(p)}</b></div>`; });
-      return s;
-    }};
-}
-function lineS(name, data, color, width, extra){
-  return Object.assign({name, type:'line', data, showSymbol:false, symbol:'circle', symbolSize:5, connectNulls:true,
-    lineStyle:{color, width:width||2}, itemStyle:{color}, emphasis:{focus:'series'}}, extra||{});
-}
-function timeOpt(series, yAxis, freq, rowFmt, legend=true){
-  return {
-    textStyle:{fontFamily:'IBM Plex Sans'},
-    tooltip: tooltip(p=> freq==='m'?fmtMon(p.value[0]):fmtDay(p.value[0]), rowFmt),
-    legend: legend?{type:'scroll', bottom:2, icon:'roundRect', textStyle:{fontFamily:'IBM Plex Mono',fontSize:11}, pageIconColor:'#9B7B47', data:series.map(s=>s.name)}:{show:false},
-    grid:{left:64, right: yAxis.length>1?64:26, top:28, bottom:78},
-    xAxis:{type:'time', axisLabel:AX_TXT, axisLine:{lineStyle:{color:'#D8CFBE'}}, axisTick:{show:false}},
-    yAxis, dataZoom: zoomCfg(), series
-  };
-}
-function stCard(head, v, unit, rows, color){
-  return `<div class="st"><div class="h">${color?`<span style="width:9px;height:9px;border-radius:2px;background:${color};flex:0 0 auto"></span>`:''}${head}</div>
-    <div class="v">${v}${unit?`<small>${unit}</small>`:''}</div><div class="d">${rows}</div></div>`;
-}
-function chgRows(c){
-  return `1 tháng <b class="${clsPct(c.m1)}">${fmtPct(c.m1)}</b> · Từ đầu năm <b class="${clsPct(c.ytd)}">${fmtPct(c.ytd)}</b><br>Cùng kỳ năm trước <b class="${clsPct(c.yoy)}">${fmtPct(c.yoy)}</b>`;
-}
-
-/* ================= TRONG NƯỚC ================= */
-function fiinBlk(){ return state.vnSrc==='fm'? P.fiin.monthly : P.fiin.yearly; }
-function fillVnProd(){
-  const sel=$('#vnProd');
-  if(state.vnSrc==='daily'){
-    sel.innerHTML = `<optgroup label="Thép xây dựng">${P.vn.products.filter(p=>p.unit==='đ/kg').map(p=>`<option value="${p.key}">${p.label}</option>`).join('')}</optgroup>`+
-                    `<optgroup label="Tôn mạ">${P.vn.products.filter(p=>p.unit!=='đ/kg').map(p=>`<option value="${p.key}">${p.label}</option>`).join('')}</optgroup>`;
-    sel.value=state.vnProd;
-  } else {
-    const blk=fiinBlk();
-    sel.innerHTML = blk.products.map(p=>`<option value="${p.label}">${p.label}</option>`).join('');
-    if(!blk.products.some(p=>p.label===state.fpProd)) state.fpProd=blk.products[0].label;
-    sel.value=state.fpProd;
-  }
-}
-function renderVN(){
-  const ch=getChart('chVN');
-  const daily = state.vnSrc==='daily';
-  $('#vnFreqWrap').classList.toggle('hide', !daily);
-  let warn='';
-  if(daily){
-    const prod=P.vn.products.find(p=>p.key===state.vnProd);
-    const hasProd = prod.producers.length>0;
-    $('#vnShowWrap').classList.toggle('hide', !hasProd);
-    const freq=state.vnFreq, unit=prod.unit;
-    const series=[];
-    if(hasProd && state.vnShow==='prod'){
-      prod.producers.forEach((k,i)=> series.push(lineS(P.vn.series[k].label, pairs(P.vn,k,freq), PALETTE[(i+1)%PALETTE.length], 1.4)));
-      series.push(lineS('Bình quân', pairs(P.vn,prod.avg,freq), INK, 2.8, {z:5}));
-    } else {
-      series.push(lineS(hasProd?'Bình quân 8 nhà sản xuất':prod.label, pairs(P.vn,prod.avg,freq), GOLD, 2.2, {areaStyle:{color:'rgba(155,123,71,.08)'}}));
-    }
-    ch.setOption(timeOpt(series, [yAx(unit, v=>fmtNum(v))], freq, p=>fmtNum(p.value[1])+' '+unit), true);
-    $('#vnTit').textContent = prod.label;
-    const pts=pairs(P.vn,prod.avg,'d');
-    $('#vnSub').textContent = `${hasProd?'Bình quân 8 nhà sản xuất · ':''}${unit} · ${freq==='m'?'bình quân tháng':'theo ngày'} · ${fmtDay(pts[0][0])} – ${fmtDay(pts[pts.length-1][0])}`;
-    // thẻ số liệu
-    const c=changes(pts);
-    let cards = stCard(`Giá gần nhất · ${fmtDay(c.last[0])}`, fmtNum(c.last[1]), unit, chgRows(c), hasProd&&state.vnShow==='prod'?INK:GOLD);
-    if(hasProd){
-      const lastVals = prod.producers.map(k=>{ const pp=pairs(P.vn,k,'d'); return pp.length?{k,v:pp[pp.length-1][1]}:null; }).filter(Boolean).sort((a,b)=>a.v-b.v);
-      if(lastVals.length){
-        const lo=lastVals[0], hi=lastVals[lastVals.length-1];
-        cards += stCard('Chênh lệch giữa các nhà sản xuất', fmtNum(hi.v-lo.v), unit,
-          `Cao nhất: ${P.vn.series[hi.k].label} (${fmtNum(hi.v)})<br>Thấp nhất: ${P.vn.series[lo.k].label} (${fmtNum(lo.v)})`);
-      }
-      warn = `<div class="warn"><b>Lưu ý dữ liệu:</b> giá theo ngày của cả 8 nhà sản xuất không đổi từ <b>${fmtDay(P.vn.last_change)}</b> đến cuối file. Giá thép thường được điều chỉnh vài tuần một lần, nên khả năng nguồn đã ngừng cập nhật. Cần kiểm tra lại trước khi dùng số liệu từ tháng 8/2026 trở đi.</div>`;
-    }
-    $('#vnStats').innerHTML=cards;
-    $('#vnFoot').innerHTML = `Nguồn: ${P.vn.source}. Giá bán niêm yết của nhà sản xuất. Bình quân ngành = trung bình cộng các nhà sản xuất có giá trong ngày. Bình quân tháng = trung bình các ngày trong tháng.`;
-  } else {
-    $('#vnShowWrap').classList.remove('hide');
-    const blk=fiinBlk(), prod=blk.products.find(p=>p.label===state.fpProd);
-    const cats = blk.periods.map(p=> state.vnSrc==='fm'? fmtMon(p): p);
-    const series=[];
-    const mk=(name,data,color,w,z)=>({name,type:'line',data,connectNulls:false,symbol:'circle',symbolSize:w>2?7:5,lineStyle:{color,width:w},itemStyle:{color},z:z||2,emphasis:{focus:'series'}});
-    if(state.vnShow==='prod'){
-      prod.producers.forEach((p,i)=> series.push(mk(p.label+(p.ticker?` (${p.ticker})`:''), p.data, PALETTE[(i+1)%PALETTE.length], 1.5)));
-      series.push(mk('Bình quân', prod.avg, INK, 2.8, 5));
-    } else series.push(Object.assign(mk('Bình quân '+prod.label, prod.avg, GOLD, 2.4), {areaStyle:{color:'rgba(155,123,71,.08)'}}));
-    ch.setOption({
-      textStyle:{fontFamily:'IBM Plex Sans'},
-      tooltip: tooltip(p=>p.axisValue, p=>fmtNum(p.value)+' đ/kg'),
-      legend:{type:'scroll', bottom:2, icon:'roundRect', textStyle:{fontFamily:'IBM Plex Mono',fontSize:11}, pageIconColor:'#9B7B47'},
-      grid:{left:64,right:26,top:28,bottom:50},
-      xAxis:{type:'category', data:cats, axisLabel:AX_TXT, axisLine:{lineStyle:{color:'#D8CFBE'}}, axisTick:{show:false}},
-      yAxis:[yAx('đ/kg', v=>fmtNum(v))], series
-    }, true);
-    $('#vnTit').textContent = prod.label;
-    $('#vnSub').textContent = `FiinPro X · đ/kg · ${state.vnSrc==='fm'?'theo tháng':'bình quân năm'} · ${cats[0]} – ${cats[cats.length-1]}`;
-    const idx=[...prod.avg.keys()].filter(i=>prod.avg[i]!=null);
-    const li=idx[idx.length-1], pi=idx[idx.length-2];
-    const chg = pi!=null? (prod.avg[li]/prod.avg[pi]-1)*100 : null;
-    const first=idx[0], chg0 = (prod.avg[li]/prod.avg[first]-1)*100;
-    let cards = stCard(`Bình quân · ${cats[li]}`, fmtNum(prod.avg[li]), 'đ/kg',
-      `So với ${cats[pi]} <b class="${clsPct(chg)}">${fmtPct(chg)}</b><br>So với ${cats[first]} <b class="${clsPct(chg0)}">${fmtPct(chg0)}</b>`, GOLD);
-    const lastP = prod.producers.filter(p=>p.data[li]!=null).sort((a,b)=>a.data[li]-b.data[li]);
-    if(lastP.length>1){
-      const lo=lastP[0], hi=lastP[lastP.length-1];
-      cards += stCard(`Chênh lệch giữa các nhà sản xuất · ${cats[li]}`, fmtNum(hi.data[li]-lo.data[li]), 'đ/kg', `Cao nhất: ${hi.label} (${fmtNum(hi.data[li])})<br>Thấp nhất: ${lo.label} (${fmtNum(lo.data[li])})`);
-    }
-    $('#vnStats').innerHTML=cards;
-    $('#vnFoot').innerHTML = state.vnSrc==='fm'
-      ? `Nguồn: ${P.fiin.source}, theo tháng. FiinPro X hiện chỉ xuất được từ ${cats[0]} nên chuỗi tháng còn ngắn; muốn xem dài hạn hãy chuyển sang nguồn "Theo ngày" hoặc "FiinPro · năm". Hai nguồn FiinPro và theo ngày không cùng cơ sở giá, không nên ghép thành một chuỗi.`
-      : `Nguồn: ${P.fiin.source}, giá bình quân năm. Năm ${cats[cats.length-1]} là bình quân từ đầu năm đến kỳ trích xuất.`;
-  }
-  $('#vnWarn').innerHTML=warn;
-}
-
-/* ================= BỘ CHỌN CHUỖI THẾ GIỚI ================= */
-function buildPicker(rootSel, stateKey, onChange){
-  const root=$(rootSel), panel=root.querySelector('.panel');
-  const S=P.world.series;
-  let html=`<div class="ptools"><a data-act="all">Chọn tất cả</a><a data-act="none">Bỏ chọn</a></div><div class="list">`;
-  P.world.groups.forEach(g=>{
-    html+=`<div class="sec-h">${g}</div>`;
-    Object.keys(S).filter(k=>S[k].group===g).forEach(k=>{
-      html+=`<label class="opt"><input type="checkbox" value="${k}"><span class="dot" style="background:${W_COLOR[k]}"></span><span class="nm">${S[k].label}</span><span class="u">${S[k].unit}</span></label>`;
-    });
-  });
-  panel.innerHTML=html+'</div>';
-  const sync=()=>{ panel.querySelectorAll('input').forEach(cb=>cb.checked=state[stateKey].includes(cb.value)); };
-  sync();
-  root.querySelector('.trig').addEventListener('click',e=>{ e.stopPropagation(); $$('.panel.open').forEach(p=>{ if(p!==panel) p.classList.remove('open'); }); panel.classList.toggle('open'); });
-  panel.addEventListener('click',e=>e.stopPropagation());
-  panel.querySelectorAll('input').forEach(cb=>cb.addEventListener('change',()=>{
-    const order=Object.keys(S);
-    state[stateKey]=order.filter(k=> k===cb.value ? cb.checked : state[stateKey].includes(k));
-    onChange();
-  }));
-  panel.querySelector('[data-act=all]').addEventListener('click',()=>{ state[stateKey]=Object.keys(S); sync(); onChange(); });
-  panel.querySelector('[data-act=none]').addEventListener('click',()=>{ state[stateKey]=[]; sync(); onChange(); });
-  return sync;
-}
-function renderChips(boxSel, cntSel, stateKey, sync, onChange){
-  const S=P.world.series;
-  $(cntSel).textContent=state[stateKey].length;
-  $(boxSel).innerHTML = state[stateKey].map(k=>`<span class="chip"><span class="dot" style="background:${W_COLOR[k]}"></span>${S[k].label}<button class="x" data-k="${k}">×</button></span>`).join('');
-  $(boxSel).querySelectorAll('.x').forEach(b=>b.addEventListener('click',()=>{ state[stateKey]=state[stateKey].filter(k=>k!==b.dataset.k); sync(); onChange(); }));
-}
-
-/* ================= THẾ GIỚI ================= */
-let wSync;
-function renderWorld(){
-  renderChips('#wChips','#wCnt','wSel', wSync, renderWorld);
-  const ch=getChart('chW'), S=P.world.series, keys=state.wSel, freq=state.wFreq;
-  if(!keys.length){ ch.clear(); $('#wStats').innerHTML=''; $('#wSub').textContent='Chưa chọn chuỗi giá nào'; $('#wFoot').innerHTML=''; return; }
-  const data={}; keys.forEach(k=>data[k]=pairs(P.world,k,freq));
-  let series=[], yAxis, sub;
-  if(state.wView==='idx'){
-    // kỳ gốc: kỳ đầu tiên mà mọi chuỗi đã chọn đều có số
-    const start = keys.map(k=>data[k][0][0]).sort().pop();
-    keys.forEach(k=>{ const b=valueAtOrBefore(data[k], start) || data[k].find(p=>p[0]>=start); const base=b[1];
-      series.push(lineS(S[k].label, data[k].filter(p=>p[0]>=start).map(p=>[p[0], Math.round(p[1]/base*1000)/10]), W_COLOR[k], 1.8)); });
-    yAxis=[yAx('Chỉ số', v=>fmtNum(v))];
-    series.forEach(s=>s.markLine={silent:true,symbol:'none',lineStyle:{color:'#B5A88F',type:'dashed'},label:{show:false},data:[{yAxis:100}]});
-    series.slice(1).forEach(s=>delete s.markLine);
-    sub=`Chỉ số, ${freq==='m'?fmtMon(start):fmtDay(start)} = 100 · ${freq==='m'?'bình quân tháng':'theo ngày'}`;
-    ch.setOption(timeOpt(series, yAxis, freq, p=>fmtNum(p.value[1],1)), true);
-  } else {
-    const units=[...new Set(keys.map(k=>S[k].unit))];
-    const dual=units.length>1;
-    keys.forEach(k=>{ const right = dual && S[k].unit==='USD/tấn';
-      series.push(lineS(S[k].label+(dual?` (${S[k].unit})`:''), data[k], W_COLOR[k], 1.8, {yAxisIndex:right?1:0})); });
-    yAxis = dual ? [yAx('CNY/tấn', v=>fmtNum(v)), yAx('USD/tấn', v=>fmtNum(v), true)] : [yAx(units[0], v=>fmtNum(v))];
-    sub = `${dual?'Trục trái CNY/tấn · trục phải USD/tấn':units[0]} · ${freq==='m'?'bình quân tháng':'theo ngày'}`;
-    ch.setOption(timeOpt(series, yAxis, freq, p=>{ const k=keys[p.seriesIndex]; return fmtPrice(p.value[1],S[k].unit)+' '+S[k].unit; }), true);
-  }
-  $('#wSub').textContent=sub;
-  $('#wStats').innerHTML = keys.map(k=>{ const c=changes(pairs(P.world,k,'d')); return stCard(`${S[k].label} · ${fmtDay(c.last[0])}`, fmtPrice(c.last[1],S[k].unit), S[k].unit, chgRows(c), W_COLOR[k]); }).join('');
-  const srcs=[...new Set(keys.map(k=>S[k].src))].join(', ');
-  $('#wFoot').innerHTML = `Nguồn: ${srcs} (qua file Giá hàng hóa v2). Giá Trung Quốc tính bằng CNY/tấn, giá LME (Anh) bằng USD/tấn. Ngày lễ có giá bằng 0 trong file được coi là thiếu số liệu.`;
-}
-
-/* ================= TƯƠNG QUAN ================= */
-let cSync;
-function corrOf(pairsArr){
-  const n=pairsArr.length; if(n<3) return {r:null,n};
-  let sx=0,sy=0; pairsArr.forEach(([x,y])=>{sx+=x;sy+=y;}); const mx=sx/n, my=sy/n;
-  let cxy=0,cxx=0,cyy=0; pairsArr.forEach(([x,y])=>{ cxy+=(x-mx)*(y-my); cxx+=(x-mx)**2; cyy+=(y-my)**2; });
-  return {r: cxx&&cyy ? cxy/Math.sqrt(cxx*cyy) : null, n};
-}
-function pctMap(m){ const out=new Map(); m.forEach((v,mo)=>{ const p=m.get(addMonths(mo,-1)); if(p!=null&&p!==0) out.set(mo,(v/p-1)*100); }); return out; }
-function cMonths(){ return P.vn.monthly.months.filter(mo=>P.vn.monthly.data[state.cVn][P.vn.monthly.months.indexOf(mo)]!=null); }
-function fillCorrRange(reset){
-  const ms=cMonths();
-  if(reset||!state.cFrom||!ms.includes(state.cFrom)) state.cFrom=ms[0];
-  if(reset||!state.cTo||!ms.includes(state.cTo)){
-    // mặc định dừng ở tháng có thay đổi giá cuối cùng của chuỗi VN (tránh giai đoạn đứng giá nghi ngờ)
-    const lc=P.vn.last_change.slice(0,7);
-    state.cTo = state.cVn.startsWith('vn_cb') && ms.includes(lc) ? lc : ms[ms.length-1];
-  }
-  $('#cFrom').innerHTML=ms.map(m=>`<option value="${m}">${fmtMon(m)}</option>`).join('');
-  $('#cTo').innerHTML=ms.map(m=>`<option value="${m}">${fmtMon(m)}</option>`).join('');
-  $('#cFrom').value=state.cFrom; $('#cTo').value=state.cTo;
-}
-function inWin(mo){ return mo>=state.cFrom && mo<=state.cTo; }
-function renderCorr(){
-  renderChips('#cChips','#cCnt','cSel', cSync, renderCorr);
-  const S=P.world.series, keys=state.cSel, vnKey=state.cVn, vnLab=$('#cVn').selectedOptions[0].textContent;
-  const vm=monthMap(P.vn, vnKey), vd=pctMap(vm);
-  const span=`${fmtMon(state.cFrom)} – ${fmtMon(state.cTo)}`;
-  // ---- biểu đồ chỉ số
-  const ch=getChart('chC');
-  const allKeys=[vnKey,...keys];
-  const maps={[vnKey]:vm}; keys.forEach(k=>maps[k]=monthMap(P.world,k));
-  const months=P.vn.monthly.months.filter(inWin);
-  const base = months.find(mo=>allKeys.every(k=>maps[k].get(mo)!=null));
-  const series=[];
-  if(base){
-    keys.forEach(k=> series.push(lineS(S[k].label, months.filter(mo=>mo>=base&&maps[k].get(mo)!=null).map(mo=>[mo+'-01', Math.round(maps[k].get(mo)/maps[k].get(base)*1000)/10]), W_COLOR[k], 1.6)));
-    series.push(lineS(vnLab+' (VN)', months.filter(mo=>mo>=base&&vm.get(mo)!=null).map(mo=>[mo+'-01', Math.round(vm.get(mo)/vm.get(base)*1000)/10]), INK, 3, {z:6,
-      markLine:{silent:true,symbol:'none',lineStyle:{color:'#B5A88F',type:'dashed'},label:{show:false},data:[{yAxis:100}]}}));
-    ch.setOption(timeOpt(series, [yAx('Chỉ số', v=>fmtNum(v))], 'm', p=>fmtNum(p.value[1],1)), true);
-  } else ch.clear();
-  $('#cSub').textContent = base ? `Chỉ số, ${fmtMon(base)} = 100 · bình quân tháng · ${span}` : 'Không có tháng chung để so sánh';
-  // ---- bảng
-  const LAGS=[0,1,2,3,4,5,6];
-  const rows = keys.map(k=>{
-    const wm=maps[k], wd=pctMap(wm);
-    const lv = corrOf(months.filter(mo=>vm.get(mo)!=null&&wm.get(mo)!=null).map(mo=>[vm.get(mo),wm.get(mo)]));
-    const byLag = LAGS.map(L=> corrOf(months.filter(mo=>vd.get(mo)!=null&&wd.get(addMonths(mo,-L))!=null).map(mo=>[vd.get(mo), wd.get(addMonths(mo,-L))])));
-    let best=0; byLag.forEach((x,i)=>{ if(x.r!=null && (byLag[best].r==null || x.r>byLag[best].r)) best=i; });
-    return {k, lv, d0:byLag[0], best:LAGS[best], rb:byLag[best]};
-  });
-  const heat=r=>{ if(r==null) return ''; const a=Math.min(Math.abs(r),1)*0.38; return `background:${r>=0?`rgba(79,111,82,${a})`:`rgba(140,59,59,${a})`}`; };
-  let html=`<thead><tr><th class="l">Chuỗi giá thế giới</th><th>Số tháng</th><th>r · theo mức giá</th><th>r · biến động tháng<br>(cùng kỳ)</th><th>Độ trễ khớp nhất<br>(tháng)</th><th>r · tại độ trễ đó</th></tr></thead><tbody>`;
-  P.world.groups.forEach(g=>{
-    const rs=rows.filter(x=>S[x.k].group===g); if(!rs.length) return;
-    html+=`<tr class="grp"><td colspan="6">${g}</td></tr>`;
-    rs.forEach(x=>{ html+=`<tr><td class="l"><span class="dot" style="background:${W_COLOR[x.k]}"></span>${S[x.k].label}</td><td>${x.lv.n}</td>
-      <td style="${heat(x.lv.r)}">${fmtR(x.lv.r)}</td><td style="${heat(x.d0.r)}">${fmtR(x.d0.r)}</td>
-      <td>${x.rb.r==null?'–':(x.best===0?'0 (cùng kỳ)':x.best)}</td><td style="${heat(x.rb.r)}">${fmtR(x.rb.r)}</td></tr>`; });
-  });
-  $('#cTable').innerHTML = keys.length ? html+'</tbody>' : '<tbody><tr><td class="l">Chưa chọn chuỗi giá thế giới nào</td></tr></tbody>';
-  $('#cTabSub').textContent = `${vnLab} so với từng chuỗi giá thế giới · ${span}`;
-  // ---- tương quan trượt
-  const chR=getChart('chR'), rs=[];
-  keys.forEach(k=>{
-    const wd=pctMap(maps[k]), pts=[];
-    months.forEach((mo,i)=>{ if(i<11) return; const win=months.slice(i-11,i+1).filter(m=>vd.get(m)!=null&&wd.get(m)!=null).map(m=>[vd.get(m),wd.get(m)]);
-      if(win.length>=10){ const c=corrOf(win); if(c.r!=null) pts.push([mo+'-01', Math.round(c.r*100)/100]); } });
-    rs.push(lineS(S[k].label, pts, W_COLOR[k], 1.6));
-  });
-  const optR=timeOpt(rs, [Object.assign(yAx('r', v=>v.toFixed(1)),{min:-1,max:1,scale:false})], 'm', p=>fmtR(p.value[1]));
-  if(rs.length) rs[0].markLine={silent:true,symbol:'none',lineStyle:{color:'#B5A88F',type:'dashed'},label:{show:false},data:[{yAxis:0}]};
-  optR.dataZoom=[{type:'inside'}]; optR.grid.bottom=44;
-  chR.setOption(optR,true);
-  // ---- cảnh báo
-  const stale = vnKey.startsWith('vn_cb') && state.cTo > P.vn.last_change.slice(0,7);
-  $('#cWarn').innerHTML = stale ? `<div class="warn">Giai đoạn đang chọn có các tháng sau ${fmtDay(P.vn.last_change)}, khi giá Việt Nam theo ngày đứng yên (nghi nguồn ngừng cập nhật). Nếu đúng là nguồn ngừng cập nhật thì số liệu các tháng này không phản ánh giá thật và có thể làm lệch kết quả. Mặc định giai đoạn dừng ở T7/2026.</div>` : '';
-}
-
-/* =====================================================================
-   PHẦN TÀI CHÍNH · ĐỊNH GIÁ · MÙA VỤ — port từ dashboard ngân hàng
-   (đổi "ngân hàng" -> "doanh nghiệp"; ô thiếu số liệu để trống, không tính bằng 0)
-   ===================================================================== */
-const UNIT_NAME={bn:'tỷ đồng',pct:'%',x:'lần',day:'ngày',vnd:'đồng'};
-const UNIT_SHORT={bn:'tỷ',pct:'%',x:'lần',day:'ngày',vnd:'đ'};
-const FIN_NOTE='Số liệu năm của <b>HSG</b> theo niên độ 1/10–30/9; năm tài chính 2026 của HSG (10/2025–9/2026) được xếp vào kỳ <b>TTM Q3/2026</b> vì trùng đúng khoảng thời gian. '
-  +'Số liệu quý của FiinPro: các chỉ số sinh lời, hiệu quả hoạt động tính trên 4 quý gần nhất; chỉ số tăng trưởng so với cùng quý năm trước. '
-  +'Các ô FiinPro ghi 0 nhưng thực chất là thiếu số liệu (nhóm định giá trước khi niêm yết, chu kỳ tiền mặt thiếu thành phần, nợ vay GDA 2010–2019) đã được để trống.';
-
+/* ---------- formatting ---------- */
 function fmtBn(v){
   if(v==null||isNaN(v)) return '–';
   const a=Math.abs(v);
@@ -894,135 +455,156 @@ function fmtAxisBn(v){
   if(a>=1e3) return (v/1e3).toLocaleString('vi-VN',{maximumFractionDigits:0})+'K';
   return v.toLocaleString('vi-VN',{maximumFractionDigits:0});
 }
-function fmtPctU(v){ return v==null||isNaN(v)?'–':v.toLocaleString('vi-VN',{maximumFractionDigits:2})+'%'; }
-function fmtVal(unit,v){
-  if(v==null||isNaN(v)) return '–';
-  if(unit==='pct') return fmtPctU(v);
-  if(unit==='x') return v.toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2})+'x';
-  if(unit==='day') return fmtNum(v,0)+' ngày';
-  if(unit==='vnd') return fmtNum(v,0)+' đ';
-  return fmtBn(v);
-}
-function fmtAxis(unit,v){
-  if(unit==='pct') return v.toLocaleString('vi-VN',{maximumFractionDigits:1})+'%';
-  if(unit==='x') return v.toLocaleString('vi-VN',{maximumFractionDigits:1});
-  return fmtAxisBn(v);
-}
-function fmtLabel(unit,v){
-  if(v==null) return '';
-  if(unit==='pct') return (Math.round(v*10)/10).toLocaleString('vi-VN')+'%';
-  if(unit==='x') return v.toFixed(2);
-  return fmtAxisBn(v);
-}
+function fmtPct(v){ return v==null||isNaN(v)?'–':v.toLocaleString('vi-VN',{maximumFractionDigits:2})+'%'; }
+function fmtVal(unit,v){ return unit==='pct'?fmtPct(v):(unit==='x'?(v==null?'–':v.toFixed(2)+'x'):fmtBn(v)); }
 
-/* ---------- truy xuất ---------- */
-function periodsAll(){ return state.gran==='y'?FDB.periods.years:FDB.periods.quarters; }
+/* ---------- data access ---------- */
+function periodsAll(){ return state.gran==='y'?DB.periods.years:DB.periods.quarters; }
 function rangeList(){ return periodsAll().slice(state.from, state.to+1); }
-function getVal(co, mid){ const d=FDB.data[co]&&FDB.data[co][mid]; if(!d)return null; return d[state.gran]||null; }
-function rawVal(co, mid, period){ const g=getVal(co,mid); if(!g) return null; const v=g[period]; return v==null?null:v; }
-function hasAny(mid){ return FDB.meta.cos.some(c=>{ const d=FDB.data[c][mid]; return d&&(d.y||d.q); }); }
-function industryAvg(mid, period){
-  let sum=0, n=0;
-  FDB.meta.cos.forEach(c=>{ const v=rawVal(c,mid,period); if(v!=null){ sum+=v; n++; } });
-  return n ? sum/n : null;
-}
-function metricGroups(){ const out=[]; FDB.metrics.forEach(m=>{ if(!out.includes(m.group)) out.push(m.group); }); return out; }
+function getVal(bank, mid){ const d=DB.data[bank]&&DB.data[bank][mid]; if(!d)return null; const g=d[state.gran]; return g?g:null; }
+function val(bank, mid, period){ const g=getVal(bank,mid); const v=g?g[period]:null; return v==null?0:v; }
+function hasAny(mid){ for(const b in DB.data){ const d=DB.data[b][mid]; if(d&&(d.y||d.q))return true; } return false; }
 
-/* ---------- bộ chọn ---------- */
-function buildCoPanel(){
-  let h='<div class="ptools"><a onclick="allCos(true)">Chọn tất cả</a><a onclick="allCos(false)">Bỏ chọn</a></div><div class="list">';
-  FDB.meta.cos.forEach(c=>{
-    h+=`<label class="opt" data-s="${c.toLowerCase()}"><input type="checkbox" value="${c}" onchange="toggleCo(this)">
-        <span class="dot" style="background:${CO_COLOR[c]}"></span><span class="nm">${c}</span></label>`;
+/* ---------- build pickers ---------- */
+function buildBankPanel(){
+  const p=$('#bankPanel');
+  let h='<div class="srch"><input placeholder="Tìm ngân hàng…" oninput="filterPanel(this,\'#bankPanel\')"></div>';
+  h+='<div class="ptools"><a onclick="allBanks(true)">Chọn tất cả</a><a onclick="allBanks(false)">Bỏ chọn</a></div><div class="list">';
+  DB.meta.banks.forEach(b=>{
+    h+=`<label class="opt" data-s="${b.toLowerCase()}"><input type="checkbox" value="${b}" onchange="toggleBank(this)">
+        <span class="dot" style="background:${BANK_COLOR[b]}"></span><span class="nm">${b}</span></label>`;
   });
-  $('#coPanel').innerHTML=h+'</div>';
+  p.innerHTML=h+'</div>';
 }
+const SEC_ORDER=['BS','IS','CF','NOTE','RATIO'];
 function buildMetricPanel(){
-  let h='<div class="srch"><input placeholder="Tìm chỉ tiêu… (vd: ROE, biên gộp, tồn kho)" oninput="filterPanel(this,\'#metPanel\')"></div>';
+  const p=$('#metPanel');
+  let h='<div class="srch"><input placeholder="Tìm chỉ tiêu… (vd: cho vay, NIM, lợi nhuận)" oninput="filterPanel(this,\'#metPanel\')"></div>';
   h+='<div class="ptools"><a onclick="collapseAll(true)">Thu gọn</a><a onclick="collapseAll(false)">Mở rộng</a></div><div class="list">';
-  metricGroups().forEach((g,gi)=>{
-    const ms=FDB.metrics.filter(m=>m.group===g && hasAny(m.id));
+  SEC_ORDER.forEach(sc=>{
+    const sec=DB.sections.find(s=>s.id===sc);
+    const ms=DB.metrics.filter(m=>m.section===sc && hasAny(m.id));
     if(!ms.length) return;
-    h+=`<div class="sec-h" onclick="toggleSec(${gi})"><span>${g}</span><span>${ms.length} ▾</span></div>`;
+    h+=`<div class="sec-h" data-sec="${sc}" onclick="toggleSec('${sc}')"><span>${sec.name}</span><span>${ms.length} ▾</span></div>`;
     ms.forEach(m=>{
-      h+=`<label class="opt sec-${gi}" data-s="${m.label.toLowerCase()}" style="padding-left:22px">
+      const pad=8+m.level*14;
+      const ud={bn:'tỷ',pct:'%',x:'lần'}[m.unit];
+      h+=`<label class="opt sec-${sc}" data-s="${m.label.toLowerCase()}" style="padding-left:${pad}px">
           <input type="checkbox" value="${m.id}" onchange="toggleMetric(this)">
-          <span class="nm">${m.label}</span><span class="u">${UNIT_SHORT[m.unit]}</span></label>`;
+          <span class="nm">${m.label}</span><span class="u">${ud}</span></label>`;
     });
   });
-  $('#metPanel').innerHTML=h+'</div>';
+  p.innerHTML=h+'</div>';
 }
 function filterPanel(inp,sel){
   const q=inp.value.trim().toLowerCase();
   $$(`${sel} .opt`).forEach(o=>{ o.style.display = !q||o.dataset.s.includes(q) ? '' : 'none'; });
   $$(`${sel} .sec-h`).forEach(s=>{ s.style.display = q?'none':''; });
 }
-function toggleSec(gi){ $$(`#metPanel .sec-${gi}`).forEach(o=>o.classList.toggle('hide')); }
+function toggleSec(sc){ $$(`#metPanel .sec-${sc}`).forEach(o=>o.classList.toggle('hide')); }
 function collapseAll(c){ $$('#metPanel .opt[class*="sec-"]').forEach(o=>o.classList.toggle('hide',c)); }
-function toggleCo(cb){
-  if(cb.checked){ if(!state.cos.includes(cb.value)) state.cos.push(cb.value); }
-  else state.cos=state.cos.filter(c=>c!==cb.value);
-  state.cos=FDB.meta.cos.filter(c=>state.cos.includes(c));
-  $('#coCnt').textContent=state.cos.length; syncChips(); render();
+
+/* ---------- selection handlers ---------- */
+function toggleBank(cb){
+  if(cb.checked){ if(!state.banks.includes(cb.value)) state.banks.push(cb.value); }
+  else state.banks=state.banks.filter(b=>b!==cb.value);
+  $('#bankCnt').textContent=state.banks.length; syncChips(); render();
 }
-function allCos(on){
-  state.cos = on ? [...FDB.meta.cos] : [];
-  $$('#coPanel input').forEach(i=>i.checked=on);
-  $('#coCnt').textContent=state.cos.length; syncChips(); render();
+function allBanks(on){
+  state.banks = on ? [...DB.meta.banks] : [];
+  $$('#bankPanel input').forEach(i=>i.checked=on);
+  $('#bankCnt').textContent=state.banks.length; syncChips(); render();
 }
 function toggleMetric(cb){
   if(cb.checked){ if(!state.metrics.includes(cb.value)) state.metrics.push(cb.value); }
   else state.metrics=state.metrics.filter(m=>m!==cb.value);
   $('#metCnt').textContent=state.metrics.length; syncChips(); render();
 }
-function removeChip(kind,v){
-  if(kind==='c'){ state.cos=state.cos.filter(c=>c!==v); $(`#coPanel input[value="${v}"]`).checked=false; $('#coCnt').textContent=state.cos.length; }
-  else { state.metrics=state.metrics.filter(m=>m!==v); const el=$(`#metPanel input[value="${CSS.escape(v)}"]`); if(el)el.checked=false; $('#metCnt').textContent=state.metrics.length; }
+function removeChip(kind,val){
+  if(kind==='b'){ state.banks=state.banks.filter(b=>b!==val); $(`#bankPanel input[value="${val}"]`).checked=false; $('#bankCnt').textContent=state.banks.length; }
+  else { state.metrics=state.metrics.filter(m=>m!==val); const el=$(`#metPanel input[value="${CSS.escape(val)}"]`); if(el)el.checked=false; $('#metCnt').textContent=state.metrics.length; }
   syncChips(); render();
 }
 function syncChips(){
-  if(!['ov','compare'].includes(state.mode)){ $('#chips').innerHTML=''; return; }
+  if(state.mode==='break'||state.mode==='val'){ $('#chips').innerHTML=''; return; }
   let h='';
-  state.cos.forEach(c=>{ h+=`<span class="chip"><span class="dot" style="background:${CO_COLOR[c]}"></span>${c}<button class="x" onclick="removeChip('c','${c}')">×</button></span>`; });
+  state.banks.forEach(b=>{ h+=`<span class="chip"><span class="dot" style="background:${BANK_COLOR[b]}"></span>${b}<button class="x" onclick="removeChip('b','${b}')">×</button></span>`; });
   if(state.mode==='compare')
     state.metrics.forEach(mid=>{ const m=M_BY_ID[mid]; h+=`<span class="chip">${m.label}<button class="x" onclick="removeChip('m','${mid.replace(/'/g,"\\'")}')">×</button></span>`; });
   $('#chips').innerHTML=h;
 }
+
+/* ---------- range selectors ---------- */
 function fillRange(){
   const ps=periodsAll();
   ['#rngFrom','#rngTo','#atSel'].forEach(id=>$(id).innerHTML=ps.map((p,i)=>`<option value="${i}">${p}</option>`).join(''));
-  const span=state.gran==='y'?9:12;
+  // default: last ~8 years or ~12 quarters
+  const span=state.gran==='y'?8:12;
   state.from=Math.max(0, ps.length-span); state.to=ps.length-1; state.at=ps.length-1;
   $('#rngFrom').value=state.from; $('#rngTo').value=state.to; $('#atSel').value=state.at;
   $('#rngLbl').textContent = state.gran==='y'?'Khoảng năm':'Khoảng quý';
 }
 
-/* ---------- TỔNG QUAN ---------- */
-const R=(g,l)=>`RATIO|${g} / ${l}`;
+/* ---------- breakdown setup ---------- */
+function breakdownGroups(){
+  const seen=new Set(), out=[];
+  DB.metrics.forEach(m=>{ if(m.breakdown&&m.group&&!seen.has(m.group)){ seen.add(m.group); out.push(m.group); } });
+  return out;
+}
+function buildBreakdownControls(){
+  $('#bkBank').innerHTML=DB.meta.banks.map(b=>`<option>${b}</option>`).join('');
+  $('#bkGroup').innerHTML=breakdownGroups().map(g=>`<option>${g}</option>`).join('');
+  state.bkBank=DB.meta.banks[0]; state.bkGroup=breakdownGroups()[0];
+}
+function groupComponents(group){
+  // direct children (level just below the group header) that carry data
+  const all=DB.metrics.filter(m=>m.group===group && m.level>=1);
+  const minLvl=Math.min(...all.map(m=>m.level));
+  return all.filter(m=>m.level===minLvl);
+}
+
+/* ---------- overview (preset charts) ---------- */
 const OV_CHARTS=[
-  {id:R('4. Khả năng sinh lợi','Tỷ suất lợi nhuận gộp'), t:'Biên lợi nhuận gộp', sub:'Lợi nhuận gộp / Doanh thu thuần'},
-  {id:R('4. Khả năng sinh lợi','Tỷ suất EBITDA'), t:'Biên EBITDA', sub:'EBITDA / Doanh thu thuần'},
-  {id:R('4. Khả năng sinh lợi','Tỷ suất lợi nhuận thuần'), t:'Biên lợi nhuận ròng', sub:'Lợi nhuận sau thuế / Doanh thu thuần'},
-  {id:R('4. Khả năng sinh lợi','ROE'), t:'ROE', sub:'Lợi nhuận trên vốn chủ sở hữu'},
-  {id:R('4. Khả năng sinh lợi','ROA'), t:'ROA', sub:'Lợi nhuận trên tổng tài sản'},
-  {id:R('4. Khả năng sinh lợi','ROIC'), t:'ROIC', sub:'Lợi nhuận trên vốn đầu tư'},
-  {id:R('6. Chỉ số tăng trưởng','Tăng trưởng doanh thu thuần YoY'), t:'Tăng trưởng doanh thu thuần', sub:'%YoY'},
-  {id:R('6. Chỉ số tăng trưởng','Tăng trưởng LN trước thuế'), t:'Tăng trưởng lợi nhuận trước thuế', sub:'%YoY'},
-  {id:R('1. Hiệu quả hoạt động','Thời gian trung bình xử lý HTK'), t:'Số ngày tồn kho', sub:'Thời gian trung bình xử lý hàng tồn kho'},
-  {id:R('1. Hiệu quả hoạt động','Chu kỳ chuyển đổi tiền mặt'), t:'Chu kỳ chuyển đổi tiền mặt', sub:'Ngày tồn kho + ngày thu tiền − ngày trả tiền'},
-  {id:R('3. Sức khỏe tài chính','Tỷ lệ nợ vay trên VCSH'), t:'Nợ vay / Vốn chủ sở hữu', sub:'Nợ vay ngắn và dài hạn'},
-  {id:R('3. Sức khỏe tài chính','EBIT/ Lãi vay'), t:'Khả năng trả lãi vay', sub:'EBIT / Lãi vay'},
-  {id:R('2. Chỉ số thanh toán','Hệ số thanh toán hiện thời'), t:'Thanh toán hiện thời', sub:'Tài sản ngắn hạn / Nợ ngắn hạn'},
-  {id:R('5. Chỉ số dòng tiền','Dòng tiền / doanh thu'), t:'Dòng tiền / Doanh thu', sub:'Theo định nghĩa FiinPro'},
-  {id:R('7. Chỉ số định giá','Vốn hóa (Tỷ VND)'), t:'Vốn hóa', sub:'Giá trị vốn hóa thị trường'},
+  {id:'RATIO|5. Khả năng sinh lợi / NIM', t:'NIM', sub:'Biên lãi ròng', u:'pct'},
+  {id:'RATIO|4. Tài sản & Thanh khoản / Nợ xấu (3-5)/Tổng dư nợ', t:'Tỷ lệ nợ xấu (NPL)', sub:'Nợ nhóm 3–5 / Tổng dư nợ', u:'pct'},
+  {id:'RATIO|2. Chất lượng tài sản / Dự phòng cho vay/ Nợ xấu', t:'Bao phủ nợ xấu (LLR)', sub:'Dự phòng cho vay / Nợ xấu', u:'pct'},
+  {id:'BS|Cho vay khách hàng / Cho vay khách hàng', t:'Dư nợ cho vay khách hàng', sub:'Cho vay gộp, trước dự phòng', u:'bn'},
+  {id:'RATIO|6. Tăng trưởng / Tăng trưởng tín dụng (%YoY)', t:'Tăng trưởng tín dụng', sub:'%YoY', u:'pct'},
+  {id:'RATIO|7. Tăng trưởng YTD / Tăng trưởng tín dụng (%YTD)', t:'Tăng trưởng tín dụng (YTD)', sub:'Quý: so đầu năm · Năm: tăng trưởng cả năm', u:'pct'},
+  {id:'RATIO|7. Tăng trưởng YTD / Tăng trưởng tiền gửi khách hàng (%YTD)', t:'Tăng trưởng tiền gửi (YTD)', sub:'Quý: so đầu năm · Năm: tăng trưởng cả năm', u:'pct'},
+  {id:'RATIO|7. Tăng trưởng YTD / Tăng trưởng nợ xấu (%YTD)', t:'Tăng trưởng nợ xấu (YTD)', sub:'Dư nợ nhóm 3–5 · Quý: so đầu năm · Năm: cả năm', u:'pct'},
+  {id:'BS|Tổng nợ phải trả / Tiền gửi của khách hàng', t:'Tiền gửi của khách hàng', sub:'Số dư cuối kỳ', u:'bn'},
+  {id:'RATIO|2. Chất lượng tài sản / Tỷ lệ CASA', t:'Tỷ lệ CASA', sub:'Tiền gửi không kỳ hạn / Tổng tiền gửi', u:'pct'},
+  {id:'RATIO|5. Khả năng sinh lợi / Tỷ lệ lợi nhuận sau thuế và trước các khoản bất thường so với trung bình VCSH', t:'ROE', sub:'LNST / VCSH bình quân', u:'pct'},
+  {id:'RATIO|5. Khả năng sinh lợi / Tỷ lệ lợi nhuận sau thuế và trước các khoản bất thường so với trung bình tổng tài sản', t:'ROA', sub:'LNST / Tổng tài sản bình quân', u:'pct'},
+  {id:'RATIO|3. Hiệu quả hoạt động / Tỷ lệ CIR', t:'CIR', sub:'Chi phí hoạt động / Tổng thu nhập hoạt động', u:'pct'},
+  {id:'IS|Tổng lợi nhuận trước thuế', t:'Lợi nhuận trước thuế', sub:'Lũy kế kỳ báo cáo', u:'bn'},
+  {id:'BS|TỔNG TÀI SẢN', t:'Tổng tài sản', sub:'Số dư cuối kỳ', u:'bn'},
+  {id:'RATIO|4. Tài sản & Thanh khoản / Dư nợ cho vay/ Tiền gửi (LDR)', t:'LDR', sub:'Dư nợ cho vay / Tiền gửi', u:'pct'},
+  {id:'RATIO|1. An toàn vốn / Tỷ lệ CAR', t:'CAR', sub:'An toàn vốn · chỉ có số liệu năm', u:'pct'},
 ];
 let OV_LIST=[], OV_INST=[];
+
+// giá trị thô: kỳ không có số liệu trả về null (đứt nét) thay vì 0,
+// vì với các tỷ lệ (NIM, NPL…) số 0 sẽ gây hiểu nhầm
+function rawVal(bank, mid, period){
+  const g=getVal(bank,mid); if(!g) return null;
+  const v=g[period]; return v==null?null:Math.round(v*100)/100;
+}
+// trung bình ngành cho 1 chỉ tiêu tại 1 kỳ, tính trên toàn bộ 26 ngân hàng (không phụ thuộc lựa chọn hiện tại)
+function industryAvg(mid, period){
+  let sum=0, n=0;
+  DB.meta.banks.forEach(b=>{ const v=rawVal(b,mid,period); if(v!=null){ sum+=v; n++; } });
+  return n ? sum/n : null;
+}
+
 function buildOverview(){
-  OV_LIST=OV_CHARTS.filter(c=>M_BY_ID[c.id]).map(c=>Object.assign({u:M_BY_ID[c.id].unit},c));
+  OV_LIST=OV_CHARTS.filter(c=>M_BY_ID[c.id]);
+  const ud={bn:'tỷ đồng',pct:'%'};
   $('#ovGrid').innerHTML=OV_LIST.map((c,i)=>`
     <div class="ovcard">
       <div class="ovhead">
-        <div><h3 class="ovtit">${c.t}</h3><div class="ovsub">${c.sub} · ${UNIT_NAME[c.u]}</div></div>
+        <div><h3 class="ovtit">${c.t}</h3><div class="ovsub">${c.sub} · ${ud[c.u]}</div></div>
         <div class="ovbtns">
           <button title="Mở trong chế độ So sánh" onclick="openInCompare(${i})">⤢</button>
           <button title="Xuất ảnh PNG" onclick="exportOv(${i})">↓</button>
@@ -1031,58 +613,67 @@ function buildOverview(){
       <div class="ovchart" id="ov${i}"></div>
     </div>`).join('');
   OV_INST=OV_LIST.map(()=>null);
-  $('#ovFoot').innerHTML='Đường bị ngắt quãng = kỳ không có số liệu trong nguồn. Đường nét đứt đen = trung bình cộng 7 doanh nghiệp (không phụ thuộc lựa chọn). '+FIN_NOTE+' Nguồn: FiinPro X.';
 }
+
 function renderOverview(){
-  const cos=state.cos, ps=rangeList();
-  $('#ovMeta').textContent = cos.length
-    ? `${cos.length} doanh nghiệp · ${state.gran==='y'?'theo năm':'theo quý'} · ${ps[0]} – ${ps[ps.length-1]}`
-    : 'Chọn ít nhất 1 doanh nghiệp để xem các chỉ số tổng quan.';
+  const banks=state.banks, ps=rangeList();
+  $('#ovMeta').textContent = banks.length
+    ? `${banks.length} ngân hàng · ${state.gran==='y'?'theo năm':'theo quý'} · ${ps[0]}–${ps[ps.length-1]}`
+    : 'Chọn ít nhất 1 ngân hàng để xem các chỉ số tổng quan.';
   OV_LIST.forEach((c,i)=>{
     const el=$('#ov'+i); if(!el) return;
     if(!OV_INST[i]) OV_INST[i]=echarts.init(el);
     const inst=OV_INST[i];
-    const series=cos.map(b=>({
-      name:b, type:'line', data:ps.map(p=>rawVal(b,c.id,p)),
-      itemStyle:{color:CO_COLOR[b]}, lineStyle:{color:CO_COLOR[b],width:1.8},
+    const series=banks.map(b=>({
+      name:b, type:'line',
+      data:ps.map(p=>rawVal(b,c.id,p)),
+      itemStyle:{color:BANK_COLOR[b]}, lineStyle:{color:BANK_COLOR[b],width:1.8},
       symbol:'circle', symbolSize:3.5, connectNulls:false, emphasis:{focus:'series'}
     }));
-    if(cos.length){
-      series.push({ name:'Trung bình ngành', type:'line',
+    if(banks.length){
+      series.push({
+        name:'Trung bình ngành', type:'line',
         data:ps.map(p=>{ const v=industryAvg(c.id,p); return v==null?null:Math.round(v*100)/100; }),
-        itemStyle:{color:INK}, lineStyle:{color:INK,width:2.2,type:'dashed'},
-        symbol:'diamond', symbolSize:5, connectNulls:false, emphasis:{focus:'series'}, z:5 });
+        itemStyle:{color:'#211C16'}, lineStyle:{color:'#211C16',width:2.2,type:'dashed'},
+        symbol:'diamond', symbolSize:5, connectNulls:false, emphasis:{focus:'series'}, z:5
+      });
     }
-    const empty=!cos.length || series.every(s=>s.data.every(v=>v==null));
+    const empty=!banks.length || series.every(s=>s.data.every(v=>v==null));
     inst.clear();
     if(empty){
       inst.setOption({graphic:{type:'text',left:'center',top:'middle',
-        style:{text:cos.length?`Không có số liệu ${state.gran==='y'?'năm':'quý'} cho chỉ số này`:'Chưa chọn doanh nghiệp',fill:'#8C8276',font:'12px IBM Plex Sans'}}});
+        style:{text:banks.length?`Không có số liệu ${state.gran==='y'?'năm':'quý'} cho chỉ số này`:'Chưa chọn ngân hàng',
+        fill:'#8C8276',font:'12px IBM Plex Sans'}}});
       return;
     }
     inst.setOption({
       textStyle:{fontFamily:'IBM Plex Sans'},
-      tooltip:{trigger:'axis',backgroundColor:INK,borderColor:INK,confine:true,
+      tooltip:{trigger:'axis',backgroundColor:'#211C16',borderColor:'#211C16',
         textStyle:{color:'#fff',fontFamily:'IBM Plex Mono',fontSize:11},
         formatter:params=>{
           let s=`<div style="font-weight:600;margin-bottom:3px">${params[0].axisValue}</div>`;
           [...params].filter(p=>p.value!=null).sort((a,b)=>b.value-a.value).forEach(p=>{
-            s+=`<div style="display:flex;justify-content:space-between;gap:12px"><span>${p.marker}${p.seriesName}</span><b>${fmtVal(c.u,p.value)}</b></div>`; });
-          return s; }},
-      grid:{left:c.u==='bn'?52:46, right:12, top:12, bottom:26},
+            s+=`<div style="display:flex;justify-content:space-between;gap:12px"><span>${p.marker}${p.seriesName}</span><b>${fmtVal(c.u,p.value)}</b></div>`;
+          });
+          return s;
+        }},
+      grid:{left:c.u==='bn'?52:44, right:12, top:12, bottom:26},
       xAxis:{type:'category',data:ps,
-        axisLabel:{fontFamily:'IBM Plex Mono',fontSize:10,rotate:(ps.length>9||ps.some(p=>p.length>7))?38:0,interval:ps.length>20?'auto':0},
+        axisLabel:{fontFamily:'IBM Plex Mono',fontSize:10,rotate:ps.length>9?38:0,interval:ps.length>20?'auto':0},
         axisTick:{show:false}, axisLine:{lineStyle:{color:'#D8CFBE'}}},
-      yAxis:{type:'value',scale:c.u!=='bn', splitLine:{lineStyle:{color:'#EFE9DD'}},
-        axisLabel:{fontFamily:'IBM Plex Mono',fontSize:10,formatter:v=>fmtAxis(c.u,v)}},
+      yAxis:{type:'value',scale:c.u==='pct',
+        splitLine:{lineStyle:{color:'#EFE9DD'}},
+        axisLabel:{fontFamily:'IBM Plex Mono',fontSize:10,formatter:v=>c.u==='pct'?v+'%':fmtAxisBn(v)}},
       series
     },true);
   });
 }
+
 function exportOv(i){
   if(!OV_INST[i]) return;
-  const a=document.createElement('a'); a.href=OV_INST[i].getDataURL({pixelRatio:2,backgroundColor:'#fff'});
-  a.download='vp-thep-'+(i+1)+'.png'; a.click();
+  const url=OV_INST[i].getDataURL({pixelRatio:2,backgroundColor:'#fff'});
+  const a=document.createElement('a'); a.href=url;
+  a.download='vp-'+OV_LIST[i].t.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png'; a.click();
 }
 function openInCompare(i){
   const c=OV_LIST[i];
@@ -1092,143 +683,252 @@ function openInCompare(i){
   setMode('compare');
 }
 
-/* ---------- SO SÁNH ---------- */
+/* ---------- main render ---------- */
+function render(){
+  if(state.mode==='ov') renderOverview();
+  else if(state.mode==='compare') renderCompare();
+  else if(state.mode==='val') renderVal();
+  else if(state.mode==='rank') renderRank();
+  else if(state.mode==='season') ensureSeason(renderSeason);
+  else if(state.mode==='ldr') renderLdr();
+  else renderBreak();
+}
+
 function seriesColor(i){ return PALETTE[i%PALETTE.length]; }
-function r2(v){ return v==null?null:Math.round(v*100)/100; }
+
+function renderCompare(){
+  const banks=state.banks, mets=state.metrics.map(id=>M_BY_ID[id]);
+  $('#atWrap').classList.toggle('hide', state.xaxis!=='bank');
+  if(!banks.length || !mets.length){
+    $('#ctit').textContent='Chọn ngân hàng và chỉ tiêu';
+    $('#csub').textContent='';
+    $('#stats').innerHTML=''; $('#foot').textContent='';
+    chart.clear();
+    chart.setOption({graphic:{type:'text',left:'center',top:'middle',style:{text:'Chọn ít nhất 1 ngân hàng và 1 chỉ tiêu',fill:'#8C8276',font:'14px IBM Plex Sans'}}});
+    return;
+  }
+  const units=new Set(mets.map(m=>m.unit));
+  const hasPct=units.has('pct'), hasAbs=units.has('bn')||units.has('x');
+  const dual=hasPct&&hasAbs;
+  const ps=rangeList();
+  const tlabel={group:'cột nhóm',stack:'cột chồng',line:'đường',area:'vùng',combo:'kết hợp'}[state.type];
+
+  let xData, series=[], sUnits=[];
+  const onRight=u=>dual&&u==='pct';
+  const stacked=(state.type==='stack'||state.type==='area');
+
+  if(state.xaxis==='time'){
+    xData=ps;
+    let ci=0;
+    banks.forEach(b=>{
+      mets.forEach(m=>{
+        if(!getVal(b,m.id)) return;   // bank has no series for this metric (e.g. VPB on bank-only LDR estimates): draw nothing rather than a zero line
+        const name = mets.length>1 ? `${b} · ${m.label}` : b;
+        const color = mets.length>1 ? seriesColor(ci) : BANK_COLOR[b];
+        series.push(makeSeries(name,color,m,ps.map(p=>round(val(b,m.id,p))),onRight(m.unit),stacked?b:null,state.type==='combo'?m.unit:null));
+        sUnits.push(m.unit); ci++;
+      });
+    });
+    // trung bình ngành: 1 đường tham chiếu riêng cho mỗi chỉ tiêu, luôn hiển thị dạng line nét đứt
+    mets.forEach(m=>{
+      const name = mets.length>1 ? `Trung bình ngành · ${m.label}` : 'Trung bình ngành';
+      const avgData = ps.map(p=>{ const v=industryAvg(m.id,p); return v==null?null:Math.round(v*100)/100; });
+      const s=makeSeries(name,'#211C16',m,avgData,onRight(m.unit),null,state.type==='combo'?m.unit:null);
+      s.type='line'; delete s.stack; delete s.areaStyle;
+      s.lineStyle={color:'#211C16',width:2.4,type:'dashed'};
+      s.itemStyle={color:'#211C16'}; s.symbol='diamond'; s.symbolSize=5; s.connectNulls=false; s.z=10;
+      series.push(s); sUnits.push(m.unit);
+    });
+  } else { // xaxis bank
+    const at=periodsAll()[state.at];
+    let bankList=[...banks];
+    if(state.cmpSort==='desc'){ const m0=mets[0]; bankList.sort((a,b)=>val(b,m0.id,at)-val(a,m0.id,at)); }
+    xData=bankList;
+    mets.forEach((m,i)=>{
+      const s=makeSeries(m.label, seriesColor(i), m, bankList.map(b=>getVal(b,m.id)?round(val(b,m.id,at)):null), onRight(m.unit), stacked?'g':null, state.type==='combo'?m.unit:null);
+      const avg=industryAvg(m.id,at);
+      if(avg!=null){
+        s.markLine={
+          symbol:'none', animation:false,
+          lineStyle:{color:'#211C16', type:'dashed', width:2},
+          label:{formatter:()=>`TB ngành ${fmtVal(m.unit,avg)}`, position:'insideEndTop',
+            fontFamily:'IBM Plex Mono', fontSize:10, color:'#211C16', backgroundColor:'#F4F0E9', padding:[2,4]},
+          data:[{ yAxis: Math.round(avg*100)/100 }]
+        };
+      }
+      series.push(s);
+      sUnits.push(m.unit);
+    });
+  }
+
+  // sort control only relevant on the bank axis
+  $('#cmpSortWrap').classList.toggle('hide', state.xaxis!=='bank');
+  // value labels on top of bars/points (ranking-style), skip stacked types
+  if(state.xaxis==='bank' && state.type!=='stack' && state.type!=='area'){
+    series.forEach((s,i)=>{ const u=sUnits[i];
+      s.label={show:true, position:'top', fontFamily:'IBM Plex Mono', fontSize:10, color:'#6B5D4A',
+        formatter:p=> p.value==null?'':(u==='pct'? (Math.round(p.value*10)/10)+'%' : u==='x'? p.value.toFixed(2) : fmtAxisBn(p.value))};
+    });
+  }
+
+  const opt=baseOpt(xData, series, dual, mets, sUnits);
+  chart.setOption(opt, true);
+
+  // titles
+  $('#ctit').textContent = mets.length===1 ? mets[0].label : `${mets.length} chỉ tiêu × ${banks.length} ngân hàng`;
+  const rangeTxt = state.xaxis==='bank' ? ('kỳ '+periodsAll()[state.at]) : (ps[0]+'–'+ps[ps.length-1]);
+  $('#csub').textContent = `${tlabel} · trục hoành: ${state.xaxis==='time'?'thời gian':'ngân hàng'} · ${rangeTxt}`;
+  $('#foot').innerHTML = `Đơn vị: ${[...units].map(u=>({bn:'tỷ đồng',pct:'%',x:'lần'}[u])).join(', ')}. `+
+    (dual?'Trục trái = giá trị tuyệt đối, trục phải = %. ':'')+
+    'Nét đứt đen = trung bình ngành (toàn bộ 26 ngân hàng). '+
+    'Ô trống trong nguồn được tính bằng 0. Nguồn: FiinPro.';
+  renderStatsCompare(banks, mets);
+}
+
 function makeSeries(name,color,m,data,right,stackId,comboUnit){
-  let type=state.type, stack=null, area=false;
+  let type=state.type, areaStyle=null, stack=null;
   if(state.type==='group'){ type='bar'; }
   else if(state.type==='stack'){ type='bar'; stack=stackId||'s'; }
   else if(state.type==='line'){ type='line'; }
-  else if(state.type==='area'){ type='line'; area=true; stack=stackId||'s'; }
+  else if(state.type==='area'){ type='line'; areaStyle={opacity:.18}; stack=stackId||'s'; }
   else if(state.type==='combo'){ type = comboUnit==='pct' ? 'line' : 'bar'; }
-  const s={ name, type, data, itemStyle:{color, borderRadius: type==='bar'?[3,3,0,0]:0},
-    lineStyle:{color,width:2}, symbol:'circle', symbolSize:6, yAxisIndex: right?1:0, barMaxWidth:34, connectNulls:false };
-  if(area) s.areaStyle={color,opacity:.16};
+  const s={ name, type, data,
+    itemStyle:{color, borderRadius: type==='bar'?[3,3,0,0]:0},
+    lineStyle:{color,width:2}, symbol:'circle', symbolSize:6,
+    yAxisIndex: right?1:0, barMaxWidth:34 };
+  if(areaStyle) s.areaStyle={color,opacity:.16};
   if(stack) s.stack=stack;
   if(type==='line'){ s.itemStyle={color}; }
   return s;
 }
+
 function baseOpt(xData, series, dual, mets, sUnits){
-  const absM = mets.find(m=>m.unit!=='pct'); const absU = absM?absM.unit:'pct';
-  const leftU = dual ? absU : mets[0].unit;
-  const yLeft={ type:'value', scale:leftU!=='bn', name: UNIT_NAME[leftU],
+  const absUnit = mets.find(m=>m.unit!=='pct'); const absU = absUnit?absUnit.unit:'bn';
+  const yLeft={ type:'value', name: dual?'giá trị':({bn:'tỷ đồng',pct:'%',x:'lần'}[mets[0].unit]),
     nameTextStyle:{fontFamily:'IBM Plex Mono',fontSize:10,color:'#8C8276'},
-    splitLine:{lineStyle:{color:'#EFE9DD'}}, axisLabel:{fontFamily:'IBM Plex Mono',fontSize:11, formatter:v=>fmtAxis(leftU,v)} };
-  const yRight={ type:'value', scale:true, name:'%', position:'right',
+    splitLine:{lineStyle:{color:'#EFE9DD'}},
+    axisLabel:{fontFamily:'IBM Plex Mono',fontSize:11, formatter: v=> (dual||absU!=='pct')?fmtAxisBn(v):v+'%'} };
+  const yRight={ type:'value', name:'%', position:'right',
     nameTextStyle:{fontFamily:'IBM Plex Mono',fontSize:10,color:'#8C8276'},
-    splitLine:{show:false}, axisLabel:{fontFamily:'IBM Plex Mono',fontSize:11,formatter:v=>fmtAxis('pct',v)} };
-  const manyX = xData.length>8 || xData.some(x=>String(x).length>7);
+    splitLine:{show:false}, axisLabel:{fontFamily:'IBM Plex Mono',fontSize:11,formatter:v=>v+'%'} };
+  const yAxis = dual ? [yLeft,yRight] : [yLeft];
+  const manyX = xData.length>8;
   return {
     textStyle:{fontFamily:'IBM Plex Sans'},
-    tooltip:{ trigger:'axis', backgroundColor:INK, borderColor:INK, confine:true,
+    tooltip:{ trigger:'axis', backgroundColor:'#211C16', borderColor:'#211C16',
       textStyle:{color:'#fff',fontFamily:'IBM Plex Mono',fontSize:12},
       formatter:params=>{
         let s=`<div style="font-weight:600;margin-bottom:4px">${params[0].axisValue}</div>`;
-        params.forEach(p=>{ if(p.value==null) return; const u=sUnits[p.seriesIndex]||'pct';
-          s+=`<div style="display:flex;justify-content:space-between;gap:14px"><span>${p.marker}${p.seriesName}</span><b>${fmtVal(u,p.value)}</b></div>`; });
-        return s; } },
-    legend:{ type:'scroll', data:series.map(s=>s.name), bottom:0, icon:'roundRect', textStyle:{fontFamily:'IBM Plex Mono',fontSize:11} },
-    grid:{ left:64, right: dual?60:24, top:26, bottom: series.length>1?52:34 },
+        params.forEach(p=>{
+          const u = sUnits[p.seriesIndex]||'bn';
+          s+=`<div style="display:flex;justify-content:space-between;gap:14px"><span>${p.marker}${p.seriesName}</span><b>${fmtVal(u,p.value)}</b></div>`;
+        });
+        return s;
+      } },
+    legend:{ type:'scroll', data:series.map(s=>s.name), bottom:0, icon:'roundRect',
+      textStyle:{fontFamily:'IBM Plex Mono',fontSize:11} },
+    grid:{ left:60, right: dual?56:24, top:22, bottom: series.length>1?52:34 },
     xAxis:{ type:'category', data:xData,
       axisLabel:{fontFamily:'IBM Plex Mono',fontSize:11, rotate: manyX?38:0, interval: xData.length>24?'auto':0},
       axisTick:{show:false}, axisLine:{lineStyle:{color:'#D8CFBE'}} },
-    yAxis: dual ? [yLeft,yRight] : [yLeft], series
+    yAxis, series
   };
 }
-function renderCompare(){
-  const cos=state.cos, mets=state.metrics.map(id=>M_BY_ID[id]).filter(Boolean);
-  $('#atWrap').classList.toggle('hide', state.xaxis!=='co');
-  $('#cmpSortWrap').classList.toggle('hide', state.xaxis!=='co');
-  if(!cos.length || !mets.length){
-    $('#ctit').textContent='Chọn doanh nghiệp và chỉ tiêu'; $('#csub').textContent='';
-    $('#stats').innerHTML=''; $('#foot').textContent='';
-    chart.clear();
-    chart.setOption({graphic:{type:'text',left:'center',top:'middle',style:{text:'Chọn ít nhất 1 doanh nghiệp và 1 chỉ tiêu',fill:'#8C8276',font:'14px IBM Plex Sans'}}});
-    return;
-  }
-  const units=new Set(mets.map(m=>m.unit));
-  const hasPct=units.has('pct'), hasAbs=[...units].some(u=>u!=='pct');
-  const dual=hasPct&&hasAbs;
-  const ps=rangeList();
-  const tlabel={group:'cột nhóm',stack:'cột chồng',line:'đường',area:'vùng',combo:'kết hợp'}[state.type];
-  let xData, series=[], sUnits=[];
-  const onRight=u=>dual&&u==='pct';
-  const stacked=(state.type==='stack'||state.type==='area');
-  if(state.xaxis==='time'){
-    xData=ps; let ci=0;
-    cos.forEach(b=>{ mets.forEach(m=>{
-      if(!getVal(b,m.id)) return;
-      const name = mets.length>1 ? `${b} · ${m.label}` : b;
-      const color = mets.length>1 ? seriesColor(ci) : CO_COLOR[b];
-      series.push(makeSeries(name,color,m,ps.map(p=>r2(rawVal(b,m.id,p))),onRight(m.unit),stacked?b:null,state.type==='combo'?m.unit:null));
-      sUnits.push(m.unit); ci++;
-    }); });
-    mets.forEach(m=>{
-      const name = mets.length>1 ? `Trung bình ngành · ${m.label}` : 'Trung bình ngành';
-      const s=makeSeries(name,INK,m,ps.map(p=>r2(industryAvg(m.id,p))),onRight(m.unit),null,state.type==='combo'?m.unit:null);
-      s.type='line'; delete s.stack; delete s.areaStyle;
-      s.lineStyle={color:INK,width:2.4,type:'dashed'}; s.itemStyle={color:INK}; s.symbol='diamond'; s.symbolSize=5; s.z=10;
-      series.push(s); sUnits.push(m.unit);
-    });
-  } else {
-    const at=periodsAll()[state.at];
-    let list=[...cos];
-    if(state.cmpSort==='desc'){ const m0=mets[0]; list.sort((a,b)=>(rawVal(b,m0.id,at)??-1e18)-(rawVal(a,m0.id,at)??-1e18)); }
-    xData=list;
-    mets.forEach((m,i)=>{
-      const s=makeSeries(m.label, seriesColor(i), m, list.map(b=>r2(rawVal(b,m.id,at))), onRight(m.unit), stacked?'g':null, state.type==='combo'?m.unit:null);
-      const avg=industryAvg(m.id,at);
-      if(avg!=null){
-        s.markLine={ symbol:'none', animation:false, lineStyle:{color:INK, type:'dashed', width:2},
-          label:{formatter:()=>`TB ngành ${fmtVal(m.unit,avg)}`, position:'insideEndTop', fontFamily:'IBM Plex Mono', fontSize:10, color:INK, backgroundColor:'#F4F0E9', padding:[2,4]},
-          data:[{ yAxis: Math.round(avg*100)/100 }] };
-      }
-      series.push(s); sUnits.push(m.unit);
-    });
-    if(state.type!=='stack' && state.type!=='area'){
-      series.forEach((s,i)=>{ const u=sUnits[i];
-        s.label={show:true, position:'top', fontFamily:'IBM Plex Mono', fontSize:10, color:'#6B5D4A', formatter:p=>fmtLabel(u,p.value)}; });
-    }
-  }
-  chart.setOption(baseOpt(xData, series, dual, mets, sUnits), true);
-  $('#ctit').textContent = mets.length===1 ? mets[0].label : `${mets.length} chỉ tiêu × ${cos.length} doanh nghiệp`;
-  const rangeTxt = state.xaxis==='co' ? ('kỳ '+periodsAll()[state.at]) : (ps[0]+' – '+ps[ps.length-1]);
-  $('#csub').textContent = `${tlabel} · trục hoành: ${state.xaxis==='time'?'thời gian':'doanh nghiệp'} · ${rangeTxt}`;
-  $('#foot').innerHTML = `Đơn vị: ${[...units].map(u=>UNIT_NAME[u]).join(', ')}. `+(dual?'Trục trái = giá trị không phải %, trục phải = %. ':'')+
-    'Nét đứt đen = trung bình cộng 7 doanh nghiệp. Kỳ không có số liệu để trống (không tính bằng 0). '+FIN_NOTE+' Nguồn: FiinPro X.';
-  renderStatsCompare(cos, mets);
-}
-function renderStatsCompare(cos, mets){
-  const m=mets[0]; const ps=rangeList(); const last=ps[ps.length-1], prevP=ps.length>1?ps[ps.length-2]:null;
+function round(v){ return v==null?0:Math.round(v*100)/100; }
+
+function renderStatsCompare(banks, mets){
+  // show latest value per bank for the first metric
+  const m=mets[0]; const ps=rangeList(); const last=ps[ps.length-1];
   let h='';
-  cos.forEach(b=>{
-    const v=rawVal(b,m.id,last); if(v==null) return;
-    const prev=prevP?rawVal(b,m.id,prevP):null;
+  banks.slice(0,8).forEach(b=>{
+    const v=val(b,m.id,last);
+    const prev=ps.length>1?val(b,m.id,ps[ps.length-2]):null;
     let d='';
-    if(prev!=null){ const ch=v-prev;
-      d = m.unit==='pct' ? `${ch>=0?'▲':'▼'} ${fmtNum(Math.abs(ch),2)} điểm % so ${prevP}`
-                         : (prev!==0? `${ch>=0?'▲':'▼'} ${fmtNum(Math.abs(ch/Math.abs(prev)*100),1)}% so ${prevP}` : ''); }
-    h+=`<div class="st"><div class="h"><span class="dot" style="width:9px;height:9px;border-radius:3px;background:${CO_COLOR[b]}"></span>${b}</div>
+    if(prev){ const ch=v-prev; const pc= prev!==0?(ch/Math.abs(prev)*100):null;
+      d = (ch>=0?'▲ ':'▼ ')+(pc!=null?Math.abs(pc).toFixed(1)+'% so kỳ trước':''); }
+    h+=`<div class="st"><div class="h"><span class="dot" style="width:9px;height:9px;border-radius:3px;background:${BANK_COLOR[b]}"></span>${b}</div>
         <div class="v">${fmtVal(m.unit,v)}</div><div class="d">${m.label} · ${last}<br>${d}</div></div>`;
   });
   $('#stats').innerHTML=h;
 }
 
-/* ---------- XẾP HẠNG ---------- */
+/* ---------- breakdown render ---------- */
+function renderBreak(){
+  $('#atWrap').classList.add('hide');
+  const bank=state.bkBank, group=state.bkGroup;
+  const comps=groupComponents(group).filter(m=>{ const d=DB.data[bank][m.id]; return d&&(d.y||d.q); });
+  const ps=rangeList();
+  if(!comps.length){
+    $('#ctit').textContent=group; $('#csub').textContent=bank;
+    $('#stats').innerHTML=''; $('#foot').textContent='Ngân hàng này không có dữ liệu phân rã cho nhóm đã chọn.';
+    chart.clear();
+    chart.setOption({graphic:{type:'text',left:'center',top:'middle',style:{text:`${bank} không có dữ liệu cho nhóm này`,fill:'#8C8276',font:'14px IBM Plex Sans'}}});
+    return;
+  }
+  // matrix comp x period
+  const totals=ps.map(p=>comps.reduce((s,m)=>s+val(bank,m.id,p),0));
+  const share=state.bkView==='share';
+  const stacked=(state.type!=='line');
+  const series=comps.map((m,i)=>{
+    const data=ps.map((p,pi)=> share ? (totals[pi]?round(val(bank,m.id,p)/totals[pi]*100):0) : round(val(bank,m.id,p)));
+    const color=seriesColor(i);
+    const s={ name:m.label, type: state.type==='line'?'line':'bar', data,
+      itemStyle:{color,borderRadius:state.type==='line'?0:[2,2,0,0]}, lineStyle:{color,width:2}, symbol:'circle',symbolSize:5,
+      stack: stacked?'g':null, barMaxWidth:46 };
+    if(state.type==='area'||state.type==='line'){ s.type='line'; s.areaStyle=state.type==='area'?{color,opacity:.85}:null; s.stack=state.type==='area'?'g':null; s.lineStyle={color,width:2}; }
+    return s;
+  });
+  chart.setOption({
+    textStyle:{fontFamily:'IBM Plex Sans'},
+    color:PALETTE,
+    tooltip:{ trigger:'axis', backgroundColor:'#211C16', borderColor:'#211C16',
+      textStyle:{color:'#fff',fontFamily:'IBM Plex Mono',fontSize:12},
+      formatter:params=>{
+        let s=`<div style="font-weight:600;margin-bottom:4px">${params[0].axisValue}</div>`;
+        const tot=params.reduce((a,p)=>a+(p.value||0),0);
+        [...params].reverse().forEach(p=>{ if(!p.value)return;
+          s+=`<div style="display:flex;justify-content:space-between;gap:14px"><span>${p.marker}${p.seriesName}</span><b>${share?p.value.toFixed(1)+'%':fmtBn(p.value)}</b></div>`; });
+        if(!share) s+=`<div style="border-top:1px solid #4A4237;margin-top:4px;padding-top:3px;display:flex;justify-content:space-between"><span>Tổng</span><b>${fmtBn(tot)}</b></div>`;
+        return s;
+      } },
+    legend:{ type:'scroll', data:comps.map(m=>m.label), bottom:0, icon:'roundRect', textStyle:{fontFamily:'IBM Plex Mono',fontSize:11} },
+    grid:{ left:60, right:24, top:22, bottom:54 },
+    xAxis:{ type:'category', data:ps, axisLabel:{fontFamily:'IBM Plex Mono',fontSize:11,rotate:ps.length>8?38:0},
+      axisTick:{show:false}, axisLine:{lineStyle:{color:'#D8CFBE'}} },
+    yAxis:{ type:'value', name: share?'% tỷ trọng':'tỷ đồng', max: share?100:null,
+      nameTextStyle:{fontFamily:'IBM Plex Mono',fontSize:10,color:'#8C8276'},
+      splitLine:{lineStyle:{color:'#EFE9DD'}}, axisLabel:{fontFamily:'IBM Plex Mono',fontSize:11,formatter:v=>share?v+'%':fmtAxisBn(v)} },
+    series
+  }, true);
+
+  $('#ctit').textContent=group;
+  $('#csub').textContent=`${bank} · ${comps.length} cấu phần · ${ps[0]}–${ps[ps.length-1]} · ${share?'tỷ trọng %':'giá trị tuyệt đối'}`;
+  $('#foot').innerHTML='Phân rã từ Thuyết minh BCTC. Cấu phần không có số liệu (rỗng) coi như 0. Nguồn: FiinPro.';
+  // stats: latest composition
+  const lastI=ps.length-1, tot=totals[lastI];
+  let rows=comps.map((m,i)=>({m,v:val(bank,m.id,ps[lastI]),c:seriesColor(i)})).filter(r=>r.v).sort((a,b)=>b.v-a.v).slice(0,8);
+  $('#stats').innerHTML=rows.map(r=>`<div class="st"><div class="h"><span class="dot" style="width:9px;height:9px;border-radius:3px;background:${r.c}"></span>${r.m.label}</div>
+    <div class="v">${tot?(r.v/tot*100).toFixed(1)+'%':'–'}</div><div class="d">${fmtBn(r.v)} · ${ps[lastI]}</div></div>`).join('');
+}
+
+/* ================= RANKING MODULE ================= */
 function buildRankControls(){
   let h='';
-  metricGroups().forEach(g=>{
-    const ms=FDB.metrics.filter(mm=>mm.group===g && hasAny(mm.id)); if(!ms.length) return;
-    h+=`<optgroup label="${g}">`+ms.map(mm=>`<option value="${mm.id.replace(/"/g,'&quot;')}">${mm.label}</option>`).join('')+'</optgroup>';
+  SEC_ORDER.forEach(sc=>{
+    const sec=DB.sections.find(s=>s.id===sc);
+    const ms=DB.metrics.filter(mm=>mm.section===sc && hasAny(mm.id));
+    if(!ms.length) return;
+    h+=`<optgroup label="${sec.name}">`+ms.map(mm=>
+      `<option value="${mm.id.replace(/"/g,'&quot;')}">${'\u00A0'.repeat(mm.level*2)}${mm.label}</option>`).join('')+'</optgroup>';
   });
   $('#rkMetric').innerHTML=h;
-  const def=M_BY_ID[R('4. Khả năng sinh lợi','ROE')]||FDB.metrics[0];
-  state.rkMetric=def.id; $('#rkMetric').value=def.id;
+  const def=DB.metrics.find(mm=>mm.id==='BS|TỔNG TÀI SẢN')||DB.metrics.find(mm=>hasAny(mm.id));
+  if(def){ state.rkMetric=def.id; $('#rkMetric').value=def.id; }
   $('#rkMetric').onchange=e=>{ state.rkMetric=e.target.value; render(); };
   $$('#rkN button').forEach(b=>b.onclick=()=>{ state.rkN=+b.dataset.n; $$('#rkN button').forEach(x=>x.classList.toggle('on',x===b)); render(); });
   $$('#cmpSort button').forEach(b=>b.onclick=()=>{ state.cmpSort=b.dataset.s; $$('#cmpSort button').forEach(x=>x.classList.toggle('on',x===b)); render(); });
 }
+
 function renderRank(){
   const m=M_BY_ID[state.rkMetric];
   if(!m){ $('#rankWrap').innerHTML='<div class="loading">Chọn chỉ tiêu để xếp hạng</div>'; return; }
@@ -1237,7 +937,7 @@ function renderRank(){
   const isBn=m.unit==='bn';
   let prevRank=null, cols='';
   ps.forEach(p=>{
-    const rows=FDB.meta.cos.map(b=>({b, v:rawVal(b,m.id,p)})).filter(r=>r.v!=null).sort((a,b)=>b.v-a.v);
+    const rows=DB.meta.banks.map(b=>({b, v:rawVal(b,m.id,p)})).filter(r=>r.v!=null).sort((a,b)=>b.v-a.v);
     const rk={}; rows.forEach((r,i)=>rk[r.b]=i+1);
     if(!rows.length){ cols+=`<div class="rkcol"><h4>${p}</h4><table><tr><td class="rk-r"></td><td style="color:var(--muted)">không có số liệu</td></tr></table></div>`; prevRank=rk; return; }
     const tot=rows.reduce((s,r)=>s+r.v,0);
@@ -1249,40 +949,63 @@ function renderRank(){
       let ch='<td class="rk-c eq">·</td>';
       if(prevRank){
         if(!(r.b in prevRank)) ch='<td class="rk-c eq">mới</td>';
-        else { const d=prevRank[r.b]-(i+1); ch = d>0?`<td class="rk-c up">▲${d}</td>` : d<0?`<td class="rk-c dn">▼${-d}</td>` : '<td class="rk-c eq">·</td>'; }
+        else { const d=prevRank[r.b]-(i+1);
+          ch = d>0?`<td class="rk-c up">▲${d}</td>` : d<0?`<td class="rk-c dn">▼${-d}</td>` : '<td class="rk-c eq">·</td>'; }
       }
-      body+=`<tr><td class="rk-r">${i+1}.</td><td class="rk-b"><span style="background:${CO_COLOR[r.b]}">${r.b}</span></td>`
-        +`<td class="rk-v" style="background:${bg}">${fmtVal(m.unit,r.v)}</td>`
-        +(isBn?`<td class="rk-s">${tot?(r.v/tot*100).toFixed(1)+'%':'–'}</td>`:'')+ch+'</tr>';
+      body+=`<tr><td class="rk-r">${i+1}.</td><td class="rk-b"><span style="background:${BANK_COLOR[r.b]}">${r.b}</span></td>`
+        +`<td class="rk-v" style="background:${bg}">${isBn?fmtBn(r.v):fmtVal(m.unit,r.v)}</td>`
+        +(isBn?`<td class="rk-s">${tot?(r.v/tot*100).toFixed(1)+'%':'–'}</td>`:'')
+        +ch+'</tr>';
     });
     if(isBn) body+=`<tr class="rktot"><td class="rk-r"></td><td class="rk-b">Tổng</td><td class="rk-v">${fmtBn(tot)}</td><td class="rk-s">100%</td><td></td></tr>`;
-    cols+=`<div class="rkcol"><h4><span>${p}</span><span>${rows.length} DN</span></h4><table>${body}</table></div>`;
+    cols+=`<div class="rkcol"><h4><span>${p}</span><span>${rows.length} NH</span></h4><table>${body}</table></div>`;
     prevRank=rk;
   });
   $('#rankWrap').innerHTML=`<div class="rkgrid">${cols}</div>`;
   $('#ctit').textContent='Xếp hạng · '+m.label;
-  $('#csub').textContent=`${ps.length} kỳ ${state.gran==='y'?'năm':'quý'} gần nhất đến ${ps[ps.length-1]} · đơn vị: ${UNIT_NAME[m.unit]}`;
-  $('#foot').innerHTML='Nền vàng đậm dần theo độ lớn trong kỳ (xếp từ cao xuống thấp). ▲▼ = thay đổi thứ hạng so với kỳ liền trước.'
-    +(isBn?' Cột % = tỷ trọng trên tổng các doanh nghiệp có số liệu trong kỳ.':'')
-    +' Doanh nghiệp thiếu số liệu kỳ nào sẽ không xuất hiện trong kỳ đó. '+FIN_NOTE+' Nguồn: FiinPro X.';
+  $('#csub').textContent=`${ps.length} kỳ ${state.gran==='y'?'năm':'quý'} gần nhất đến ${ps[ps.length-1]} · đơn vị: ${{bn:'tỷ đồng',pct:'%',x:'lần'}[m.unit]}`;
+  $('#foot').innerHTML='Nền vàng đậm dần theo độ lớn trong kỳ. ▲▼ = thay đổi thứ hạng so với kỳ liền trước.'
+    +(isBn?' Cột % = tỷ trọng trên tổng các ngân hàng có số liệu trong kỳ.':'')
+    +' Ngân hàng thiếu số liệu kỳ nào sẽ không xuất hiện trong kỳ đó. Nguồn: FiinPro.';
   $('#stats').innerHTML='';
 }
 
-/* ---------- MÙA VỤ ---------- */
+/* ================= SEASONALITY MODULE ================= */
+let SDB=null, seasonLoading=false;
 const MONTH_LBL=['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12'];
-function buildSeasonControls(){
-  const cos=SDB.meta.co_order;
-  state.seasonCo=cos[0];
-  $('#seasonCo').innerHTML=cos.map(c=>`<option>${c}</option>`).join('');
-  $$('#seasonView button').forEach(b=>b.onclick=()=>{
-    state.seasonView=b.dataset.sv; $$('#seasonView button').forEach(x=>x.classList.toggle('on',x===b));
-    $('#seasonCoWrap').classList.toggle('hide', state.seasonView!=='co');
-    state.seasonFrom=null; state.seasonTo=null; renderSeason(); });
-  $('#seasonCo').onchange=e=>{ state.seasonCo=e.target.value; state.seasonFrom=null; state.seasonTo=null; renderSeason(); };
-  $('#seasonFrom').onchange=e=>{ state.seasonFrom=+e.target.value; if(state.seasonFrom>state.seasonTo) state.seasonTo=state.seasonFrom; renderSeason(); };
-  $('#seasonTo').onchange=e=>{ state.seasonTo=+e.target.value; if(state.seasonTo<state.seasonFrom) state.seasonFrom=state.seasonTo; renderSeason(); };
+
+function ensureSeason(cb){
+  if(SDB){ cb&&cb(); return; }
+  if(seasonLoading) return;
+  seasonLoading=true;
+  $('#ctit').textContent='Đang tải dữ liệu mùa vụ…'; $('#csub').textContent=''; $('#foot').textContent=''; $('#stats').innerHTML=''; $('#seasonWrap').innerHTML='';
+  fetch('seasonality_data.json').then(r=>{ if(!r.ok)throw new Error(r.status); return r.json(); })
+    .then(d=>{ SDB=d; seasonLoading=false; buildSeasonBankList(); cb&&cb(); })
+    .catch(e=>{ seasonLoading=false;
+      $('#seasonWrap').innerHTML=`<div class="loading">Không tải được seasonality_data.json (${e.message}) · đặt file cùng thư mục với index.html</div>`; });
 }
-function seasonSeries(){ return state.seasonView==='ind' ? SDB.industry.monthly_returns : (SDB.cos[state.seasonCo]||{}).monthly_returns; }
+function buildSeasonBankList(){
+  if(!SDB) return;
+  const banks=SDB.meta.bank_order;
+  if(!state.seasonBank||!banks.includes(state.seasonBank)) state.seasonBank=banks[0];
+  $('#seasonBank').innerHTML=banks.map(b=>`<option${b===state.seasonBank?' selected':''}>${b}</option>`).join('');
+}
+function buildSeasonControls(){
+  $$('#seasonView button').forEach(b=>b.onclick=()=>{
+    state.seasonView=b.dataset.sv;
+    $$('#seasonView button').forEach(x=>x.classList.toggle('on',x===b));
+    $('#seasonBankWrap').classList.toggle('hide', state.seasonView!=='bank');
+    state.seasonFrom=null; state.seasonTo=null;
+    ensureSeason(renderSeason);
+  });
+  $('#seasonBank').onchange=e=>{ state.seasonBank=e.target.value; state.seasonFrom=null; state.seasonTo=null; renderSeason(); };
+  $('#seasonFrom').onchange=e=>{ state.seasonFrom=+e.target.value; if(state.seasonFrom>state.seasonTo){state.seasonTo=state.seasonFrom;} renderSeason(); };
+  $('#seasonTo').onchange=e=>{ state.seasonTo=+e.target.value; if(state.seasonTo<state.seasonFrom){state.seasonFrom=state.seasonTo;} renderSeason(); };
+}
+function seasonSeries(){
+  if(!SDB) return null;
+  return state.seasonView==='ind' ? SDB.industry.monthly_returns : (SDB.banks[state.seasonBank]||{}).monthly_returns;
+}
 function seasonColor(v,center,scale){
   if(v==null||isNaN(v)) return '';
   const d=v-center, a=Math.max(0,Math.min(1,Math.abs(d)/(scale||1)));
@@ -1290,147 +1013,231 @@ function seasonColor(v,center,scale){
   return d>=0 ? `background:rgba(79,111,82,${alpha})` : `background:rgba(140,59,59,${alpha})`;
 }
 function seasonPct(v,digits){ return v==null||isNaN(v) ? '–' : v.toFixed(digits)+'%'; }
+
 function renderSeason(){
   const series=seasonSeries();
   if(!series || !Object.keys(series).length){ $('#seasonWrap').innerHTML='<div class="loading">Không có dữ liệu</div>'; return; }
   const years=Object.keys(series).map(Number).sort((a,b)=>a-b);
+
   if(state.seasonFrom==null||!years.includes(state.seasonFrom)) state.seasonFrom=years[0];
   if(state.seasonTo==null||!years.includes(state.seasonTo)) state.seasonTo=years[years.length-1];
-  const yo=years.map(y=>`<option value="${y}">${y}</option>`).join('');
-  $('#seasonFrom').innerHTML=yo; $('#seasonFrom').value=state.seasonFrom;
-  $('#seasonTo').innerHTML=yo; $('#seasonTo').value=state.seasonTo;
-  let allVals=[]; years.forEach(y=>(series[y]||[]).forEach(v=>{ if(v!=null) allVals.push(v); }));
+  const yrOptHtml=years.map(y=>`<option value="${y}">${y}</option>`).join('');
+  $('#seasonFrom').innerHTML=yrOptHtml; $('#seasonFrom').value=state.seasonFrom;
+  $('#seasonTo').innerHTML=yrOptHtml; $('#seasonTo').value=state.seasonTo;
+
+  // ---- Phần A: TSSL theo tháng, từng năm ----
+  let allVals=[];
+  years.forEach(y=>{ (series[y]||[]).forEach(v=>{ if(v!=null) allVals.push(v); }); });
   const scaleA = allVals.length ? Math.max(...allVals.map(Math.abs)) : 10;
+
   let a='<table class="seasontable"><thead><tr><th>Năm</th>'+MONTH_LBL.map(m=>`<th>${m}</th>`).join('')+'<th>TB năm</th></tr></thead><tbody>';
   years.forEach(y=>{
-    const row=series[y]||Array(12).fill(null), valid=row.filter(v=>v!=null);
+    const row=series[y]||Array(12).fill(null);
+    const valid=row.filter(v=>v!=null);
     const avg = valid.length? valid.reduce((s,v)=>s+v,0)/valid.length : null;
-    a+=`<tr><td class="syr">${y}</td>`+row.map(v=>`<td style="${seasonColor(v,0,scaleA)}">${seasonPct(v,2)}</td>`).join('')
+    a+=`<tr><td class="syr">${y}</td>`
+      +row.map(v=>`<td style="${seasonColor(v,0,scaleA)}">${seasonPct(v,2)}</td>`).join('')
       +`<td class="savg" style="${seasonColor(avg,0,scaleA)}">${seasonPct(avg,2)}</td></tr>`;
   });
   a+='</tbody></table>';
+
+  // ---- selected range for Phần B / C ----
   const rngYears=years.filter(y=>y>=state.seasonFrom&&y<=state.seasonTo);
   const monthVals=mi=>rngYears.map(y=>(series[y]||[])[mi]).filter(v=>v!=null);
+
+  // ---- Phần B: xác suất TSSL dương theo tháng ----
   let b='<table class="seasontable"><thead><tr><th>Giai đoạn</th>'+MONTH_LBL.map(m=>`<th>${m}</th>`).join('')+'</tr></thead><tbody><tr class="sB">';
   b+=`<td class="syr">${state.seasonFrom}–${state.seasonTo}</td>`;
-  for(let mi=0; mi<12; mi++){ const vals=monthVals(mi); const p = vals.length? vals.filter(v=>v>0).length/vals.length*100 : null;
-    b+=`<td style="${seasonColor(p,50,50)}">${p==null?'–':Math.round(p)+'%'}</td>`; }
+  for(let mi=0; mi<12; mi++){
+    const vals=monthVals(mi);
+    const p = vals.length? vals.filter(v=>v>0).length/vals.length*100 : null;
+    b+=`<td style="${seasonColor(p,50,50)}">${p==null?'–':Math.round(p)+'%'}</td>`;
+  }
   b+='</tr></tbody></table>';
-  const monthAvgs=[]; for(let mi=0; mi<12; mi++){ const vals=monthVals(mi); monthAvgs.push(vals.length? vals.reduce((s,v)=>s+v,0)/vals.length : null); }
+
+  // ---- Phần C: TSSL trung bình theo tháng ----
+  const monthAvgs=[];
+  for(let mi=0; mi<12; mi++){
+    const vals=monthVals(mi);
+    monthAvgs.push(vals.length? vals.reduce((s,v)=>s+v,0)/vals.length : null);
+  }
   const scaleC = Math.max(1, ...monthAvgs.filter(v=>v!=null).map(Math.abs));
   let c='<table class="seasontable"><thead><tr><th>Giai đoạn</th>'+MONTH_LBL.map(m=>`<th>${m}</th>`).join('')+'</tr></thead><tbody><tr class="sC">';
   c+=`<td class="syr">${state.seasonFrom}–${state.seasonTo}</td>`;
-  monthAvgs.forEach(v=>{ c+=`<td style="${seasonColor(v,0,scaleC)}">${seasonPct(v,2)}</td>`; });
+  monthAvgs.forEach(avg=>{ c+=`<td style="${seasonColor(avg,0,scaleC)}">${seasonPct(avg,2)}</td>`; });
   c+='</tr></tbody></table>';
-  const label = state.seasonView==='ind' ? 'Toàn ngành (7 doanh nghiệp)' : state.seasonCo;
+
+  const label = state.seasonView==='ind' ? 'Toàn ngành (26 ngân hàng)' : state.seasonBank;
   $('#seasonWrap').innerHTML =
     `<div class="seasonsec">Phần A · TSSL theo tháng, từng năm</div><div class="seasonwrap-scroll">${a}</div>`
     +`<div class="seasonsec">Phần B · Xác suất TSSL dương theo tháng</div><div class="seasonwrap-scroll">${b}</div>`
     +`<div class="seasonsec">Phần C · TSSL trung bình theo tháng</div><div class="seasonwrap-scroll">${c}</div>`;
+
   $('#ctit').textContent='Mùa vụ · '+label;
   $('#csub').textContent=`${years[0]}–${years[years.length-1]} · Phần B/C tính theo giai đoạn ${state.seasonFrom}–${state.seasonTo}`;
-  $('#foot').innerHTML='TSSL tháng = giá đóng cửa điều chỉnh phiên cuối tháng / phiên cuối tháng trước − 1. Xanh = dương, đỏ = âm, đậm nhạt theo độ lớn.'
-    +` Tháng niêm yết đầu tiên và tháng đang diễn ra (${fmtMon(SDB.meta.excluded_month)}) hiển thị "–". Toàn ngành = trung bình cộng TSSL các mã có số liệu trong tháng.`
-    +' GDA chỉ có giá từ 9/2023, TVN từ 1/2016. Nguồn: FiinPro X.';
+  $('#foot').innerHTML='TSSL tháng = giá đóng cửa điều chỉnh cuối tháng / cuối tháng trước − 1. Xanh = dương, đỏ = âm, đậm nhạt theo độ lớn.'
+    +' Tháng niêm yết đầu tiên của mã và tháng đang diễn ra (chưa đủ dữ liệu cả tháng) hiển thị "–". Nguồn: FiinPro.';
   $('#stats').innerHTML='';
 }
 
-/* ---------- ĐỊNH GIÁ ---------- */
+/* ================= VALUATION MODULE ================= */
+let VDB=null, valLoading=false;
 const VAL_BAND={ mean:'#9B7B47', median:'#9A9182', upper:'#C6A34E', lower:'#6E9BB3' };
 const VAL_LINE='#3C5A6E';
+
 function fmtX(v){ return v==null||isNaN(v)?'–':(Math.round(v*100)/100).toFixed(2)+'x'; }
-function valMetricLabel(k){ const m=VDB.meta.metrics.find(x=>x.key===k); return m?m.label:k; }
-function stCardB(h,v,d,c){ return `<div class="st"><div class="h">${c?`<span class="dot" style="width:9px;height:9px;border-radius:3px;background:${c}"></span>`:''}${h}</div><div class="v">${v}</div><div class="d">${d||''}</div></div>`; }
-function valSeriesData(co,mk){
-  const e=VDB.cos[co]; if(!e) return [];
+function valMetricLabel(k){ const m=(VDB?VDB.meta.metrics:[]).find(x=>x.key===k); return m?m.label:k; }
+function valUnitOf(k){ return k==='PB'?'P/B':'P/E'; }
+
+function ensureVal(cb){
+  if(VDB){ cb&&cb(); return; }
+  if(valLoading) return;
+  valLoading=true;
+  $('#ctit').textContent='Đang tải dữ liệu định giá…'; $('#csub').textContent=''; $('#foot').textContent=''; $('#stats').innerHTML='';
+  chart.clear();
+  fetch('valuation_data.json').then(r=>{ if(!r.ok)throw new Error(r.status); return r.json(); })
+    .then(d=>{ VDB=d; valLoading=false; buildValBankLists();
+      const cv=$('#cover');
+      if(cv && !cv.dataset.valNote){ cv.dataset.valNote='1'; cv.textContent+=` · định giá theo ngày đến ${VDB.meta.date_end}`; }
+      cb&&cb(); })
+    .catch(e=>{ valLoading=false; chart.clear();
+      chart.setOption({graphic:{type:'text',left:'center',top:'middle',
+        style:{text:'Không tải được valuation_data.json ('+e.message+') · đặt file cùng thư mục với index.html',fill:'#8C8276',font:'13px IBM Plex Sans'}}}); });
+}
+
+function buildValBankLists(){
+  if(!VDB) return;
+  const banks=VDB.meta.bank_order;
+  if(!state.valBank||!banks.includes(state.valBank)) state.valBank=banks[0];
+  $('#valBank').value=state.valBank;
+}
+
+function valSeriesData(bank,mk){
+  const e=VDB.banks[bank]; if(!e) return [];
   const st=e.start, vals=e.metrics[mk].values, dts=VDB.dates, out=[];
   for(let i=0;i<vals.length;i++){ if(vals[i]!=null) out.push([dts[st+i], vals[i]]); }
   return out;
 }
+
 function valBaseOpt(series){
   return {
     textStyle:{fontFamily:'IBM Plex Sans'},
-    tooltip:{trigger:'axis', backgroundColor:INK, borderColor:INK, confine:true,
+    tooltip:{trigger:'axis', backgroundColor:'#211C16', borderColor:'#211C16', confine:true,
       textStyle:{color:'#fff',fontFamily:'IBM Plex Mono',fontSize:12},
       formatter:params=>{
-        const ps=params.filter(p=>p.value&&p.value[1]!=null); if(!ps.length) return '';
+        const ps=params.filter(p=>p.value&&p.value[1]!=null);
+        if(!ps.length) return '';
         let s=`<div style="font-weight:600;margin-bottom:4px">${ps[0].axisValueLabel}</div>`;
         ps.sort((a,b)=>b.value[1]-a.value[1]);
-        ps.forEach(p=>{ s+=`<div style="display:flex;justify-content:space-between;gap:14px"><span>${p.marker}${p.seriesName}</span><b>${fmtX(p.value[1])}</b></div>`; });
-        return s; }},
-    grid:{left:52, right:26, top:32, bottom:78},
-    xAxis:{type:'time', axisLabel:{fontFamily:'IBM Plex Mono',fontSize:11,color:'#8C8276'}, axisLine:{lineStyle:{color:'#D8CFBE'}}, axisTick:{show:false}},
-    yAxis:{type:'value', scale:true, name:'Lần', nameTextStyle:{fontFamily:'IBM Plex Mono',fontSize:10,color:'#8C8276'},
-      splitLine:{lineStyle:{color:'#EFE9DD'}}, axisLabel:{fontFamily:'IBM Plex Mono',fontSize:11,formatter:v=>v.toFixed(1)}},
-    dataZoom: zoomCfg(),
-    legend:{type:'scroll', bottom:2, icon:'roundRect', textStyle:{fontFamily:'IBM Plex Mono',fontSize:11}, pageIconColor:'#9B7B47', data:series.map(s=>s.name)},
+        ps.slice(0,14).forEach(p=>{ s+=`<div style="display:flex;justify-content:space-between;gap:14px"><span>${p.marker}${p.seriesName}</span><b>${fmtX(p.value[1])}</b></div>`; });
+        if(ps.length>14) s+=`<div style="color:#B89A66;margin-top:2px">… +${ps.length-14} nữa</div>`;
+        return s;
+      }},
+    grid:{left:52, right:26, top:20, bottom:78},
+    xAxis:{type:'time', axisLabel:{fontFamily:'IBM Plex Mono',fontSize:11,color:'#8C8276'},
+      axisLine:{lineStyle:{color:'#D8CFBE'}}, axisTick:{show:false}},
+    yAxis:{type:'value', scale:true, name:'Lần',
+      nameTextStyle:{fontFamily:'IBM Plex Mono',fontSize:10,color:'#8C8276'},
+      splitLine:{lineStyle:{color:'#EFE9DD'}},
+      axisLabel:{fontFamily:'IBM Plex Mono',fontSize:11,formatter:v=>v.toFixed(1)}},
+    dataZoom:[{type:'inside'},{type:'slider',height:20,bottom:36,borderColor:'#D8CFBE',
+      fillerColor:'rgba(155,123,71,.12)', handleStyle:{color:'#9B7B47'}, moveHandleStyle:{color:'#9B7B47'},
+      textStyle:{fontFamily:'IBM Plex Mono',fontSize:10,color:'#8C8276'},
+      dataBackground:{lineStyle:{color:'#D8CFBE'},areaStyle:{color:'#EFE9DD'}},
+      selectedDataBackground:{lineStyle:{color:'#B89A66'},areaStyle:{color:'#E6D9BF'}}}],
+    legend:{type:'scroll', bottom:2, icon:'roundRect', textStyle:{fontFamily:'IBM Plex Mono',fontSize:11},
+      pageIconColor:'#9B7B47', data:series.map(s=>s.name)},
     series
   };
 }
+
 function renderVal(){
-  const isCo=state.valView==='co';
-  $('#valCoWrap').classList.toggle('hide',!isCo);
-  $('#valBandsWrap').classList.toggle('hide',!isCo);
-  $('#valIndWrap').classList.toggle('hide',isCo);
-  $('#valHiWrap').classList.toggle('hide',isCo);
-  isCo?renderValCo():renderValInd();
+  const isBank=state.valView==='bank';
+  $('#valBankWrap').classList.toggle('hide',!isBank);
+  $('#valBandsWrap').classList.toggle('hide',!isBank);
+  $('#valIndWrap').classList.toggle('hide',isBank);
+  $('#valHiWrap').classList.toggle('hide',isBank);
+  ensureVal(()=> isBank?renderValBank():renderValInd());
 }
-function valRuleNote(mk){ return mk==='PB' ? '' : `${valMetricLabel(mk)} ≤ 0 hoặc > 100 (không ý nghĩa) đã được loại khỏi cả đường và thống kê. `; }
-function renderValCo(){
-  const co=state.valCo, mk=state.valMetric, e=VDB.cos[co];
+
+function renderValBank(){
+  const bank=state.valBank, mk=state.valMetric, e=VDB.banks[bank];
   if(!e){ chart.clear(); return; }
-  const data=valSeriesData(co,mk), stats=e.metrics[mk].stats;
-  const series=[{ name:co+' · '+valMetricLabel(mk), type:'line', showSymbol:false, data,
-    lineStyle:{color:VAL_LINE,width:1.6}, itemStyle:{color:VAL_LINE}, connectNulls:false, z:3 }];
+  const data=valSeriesData(bank,mk), stats=e.metrics[mk].stats;
+  const series=[{ name:bank+' · '+valUnitOf(mk), type:'line', showSymbol:false, data,
+    lineStyle:{color:VAL_LINE,width:1.6}, itemStyle:{color:VAL_LINE}, connectNulls:true, z:3 }];
   if(state.valBands && stats){
     const ml=(n,c,v,dash)=>({yAxis:v, lineStyle:{color:c,width:1.4,type:dash?'dashed':'solid'},
-      label:{formatter:n+' '+(Math.round(v*100)/100).toFixed(2), color:c, fontFamily:'IBM Plex Mono', fontSize:10, position:'end', backgroundColor:'rgba(255,255,255,.7)', padding:[1,2]}});
+      label:{formatter:n+' '+(Math.round(v*100)/100).toFixed(2), color:c, fontFamily:'IBM Plex Mono',
+        fontSize:10, position:'end', backgroundColor:'rgba(255,255,255,.7)', padding:[1,2]}});
     series[0].markLine={ symbol:'none', silent:true, animation:false, precision:2, data:[
-      ml('Mean',VAL_BAND.mean,stats.mean,false), ml('Median',VAL_BAND.median,stats.median,true),
-      ml('Mean +1σ',VAL_BAND.upper,stats.upper,false), ml('Mean −1σ',VAL_BAND.lower,stats.lower,false) ]};
+      ml('Mean',VAL_BAND.mean,stats.mean,false),
+      ml('Median',VAL_BAND.median,stats.median,true),
+      ml('Mean +1σ',VAL_BAND.upper,stats.upper,false),
+      ml('Mean −1σ',VAL_BAND.lower,stats.lower,false) ]};
   }
-  const opt=valBaseOpt(series); opt.grid.right=96;
-  chart.setOption(opt, true);
-  $('#ctit').textContent=`${co} · ${valMetricLabel(mk)}`;
+  chart.setOption(valBaseOpt(series), true);
+  $('#ctit').textContent=`${bank} · ${valMetricLabel(mk)}`;
   const last=data.length?data[data.length-1]:null;
-  $('#csub').textContent=`Từ ${fmtDay(e.listing_date)} · ${data.length.toLocaleString('vi-VN')} phiên có số liệu · đơn vị: lần`;
-  $('#foot').innerHTML='Bốn đường ngang = Mean / Median / Mean ±1σ trên toàn bộ lịch sử từ khi có giá giao dịch. '+valRuleNote(mk)
-    +'Số 0 trong nguồn (giai đoạn chưa niêm yết) được coi là thiếu. Nguồn: FiinPro X.';
-  renderValCoStats(mk,last,stats);
+  $('#csub').textContent=`Từ ${e.listing_date} · ${data.length} phiên · đơn vị: Lần`;
+  $('#foot').innerHTML='Bốn đường ngang = Mean / Median / Mean ±1σ trên toàn bộ lịch sử niêm yết. '
+    +(mk!=='PB'?'P/E ≤ 0 hoặc > 100 (không ý nghĩa) đã được loại khỏi cả đường giá và thống kê. ':'')+'Nguồn: FiinPro.';
+  renderValBankStats(mk,last,stats);
 }
-function renderValCoStats(mk,last,stats){
+
+function stCard(h,v,d,c){ return `<div class="st"><div class="h">${c?`<span class="dot" style="width:9px;height:9px;border-radius:3px;background:${c}"></span>`:''}${h}</div><div class="v">${v}</div><div class="d">${d||''}</div></div>`; }
+
+function renderValBankStats(mk,last,stats){
   if(!stats){ $('#stats').innerHTML=''; return; }
   const cur=last?last[1]:null;
   const z=(cur!=null&&stats.std)?(cur-stats.mean)/stats.std:null;
   let pos='—';
-  if(cur!=null){ pos = cur>stats.upper?'Trên +1σ (đắt)' : cur<stats.lower?'Dưới −1σ (rẻ)' : cur>=stats.mean?'Trên trung bình':'Dưới trung bình'; }
+  if(cur!=null){
+    if(cur>stats.upper) pos='Trên +1σ (đắt)';
+    else if(cur<stats.lower) pos='Dưới −1σ (rẻ)';
+    else if(cur>=stats.mean) pos='Trên trung bình';
+    else pos='Dưới trung bình';
+  }
   $('#stats').innerHTML=[
-    stCardB('Hiện tại', fmtX(cur), (last?fmtDay(last[0]):'')+(z!=null?` · z=${z.toFixed(2)}`:''), VAL_LINE),
-    stCardB('Mean', fmtX(stats.mean), `n=${stats.n.toLocaleString('vi-VN')} phiên`, VAL_BAND.mean),
-    stCardB('Median', fmtX(stats.median), 'trung vị lịch sử', VAL_BAND.median),
-    stCardB('Mean +1σ', fmtX(stats.upper), `σ=${(Math.round(stats.std*100)/100).toFixed(2)}`, VAL_BAND.upper),
-    stCardB('Mean −1σ', fmtX(stats.lower), '', VAL_BAND.lower),
-    stCardB('Vị thế', pos, 'so với lịch sử', INK)
+    stCard('Hiện tại', fmtX(cur), (last?last[0]:'')+(z!=null?` · z=${z.toFixed(2)}`:''), VAL_LINE),
+    stCard('Mean', fmtX(stats.mean), `n=${stats.n} phiên`, VAL_BAND.mean),
+    stCard('Median', fmtX(stats.median), 'trung vị lịch sử', VAL_BAND.median),
+    stCard('Mean +1σ', fmtX(stats.upper), `σ=${(Math.round(stats.std*100)/100).toFixed(2)}`, VAL_BAND.upper),
+    stCard('Mean −1σ', fmtX(stats.lower), '', VAL_BAND.lower),
+    stCard('Vị thế', pos, 'so với lịch sử', '#211C16')
   ].join('');
 }
+
 function renderValInd(){
-  const mk=state.valMetric, stat=state.valIndStat, hi=state.valHi, cos=VDB.meta.co_order;
-  const series=cos.map(b=>{
+  const mk=state.valMetric, stat=state.valIndStat, hi=state.valHi;
+  const banks=VDB.meta.bank_order;
+  const series=banks.map(b=>{
     const isHi=hi&&b===hi;
-    const s={ name:b, type:'line', showSymbol:false, data:valSeriesData(b,mk), connectNulls:false, z:isHi?8:2, emphasis:{focus:'series'} };
-    if(!hi){ s.lineStyle={color:CO_COLOR[b], width:1.2, opacity:.75}; s.itemStyle={color:CO_COLOR[b]}; }
-    else if(isHi){
-      s.lineStyle={color:CO_COLOR[b], width:3}; s.itemStyle={color:CO_COLOR[b]};
-      s.endLabel={show:true, formatter:p=>`${b}  ${fmtX(p.value[1])}`, color:CO_COLOR[b], fontFamily:'IBM Plex Mono', fontSize:11, fontWeight:600, backgroundColor:'rgba(255,255,255,.75)', padding:[2,4], distance:6};
+    const s={ name:b, type:'line', showSymbol:false, data:valSeriesData(b,mk),
+      connectNulls:true, z:isHi?8:2, emphasis:{focus:'series'} };
+    if(!hi){ // no highlight: soft multi-color view
+      s.lineStyle={color:BANK_COLOR[b], width:1, opacity:.62};
+      s.itemStyle={color:BANK_COLOR[b]};
+    } else if(isHi){ // highlighted bank: bold, own color, end label
+      s.lineStyle={color:BANK_COLOR[b], width:3};
+      s.itemStyle={color:BANK_COLOR[b]};
+      s.endLabel={show:true, formatter:p=>`${b}  ${fmtX(p.value[1])}`,
+        color:BANK_COLOR[b], fontFamily:'IBM Plex Mono', fontSize:11, fontWeight:600,
+        backgroundColor:'rgba(255,255,255,.75)', padding:[2,4], distance:6};
       s.labelLayout={moveOverlap:'shiftY'};
-    } else { s.lineStyle={color:'#C9C0B0', width:.9, opacity:.55}; s.itemStyle={color:'#C9C0B0'}; }
+    } else { // context banks: one neutral tone so the highlight pops
+      s.lineStyle={color:'#C9C0B0', width:.9, opacity:.5};
+      s.itemStyle={color:'#C9C0B0'};
+    }
     return s;
   });
   const dts=VDB.dates, ind=VDB.industry[mk][stat], indData=[];
   for(let i=0;i<dts.length;i++){ if(ind[i]!=null) indData.push([dts[i],ind[i]]); }
   series.push({ name:'BÌNH QUÂN NGÀNH', type:'line', showSymbol:false, data:indData,
-    lineStyle:{color:INK,width:3,type:hi?'dashed':'solid'}, itemStyle:{color:INK}, connectNulls:false, z:12,
-    endLabel: hi?{show:true, formatter:p=>`Ngành  ${fmtX(p.value[1])}`, color:INK, fontFamily:'IBM Plex Mono', fontSize:11, fontWeight:600, backgroundColor:'rgba(255,255,255,.75)', padding:[2,4], distance:6}:undefined,
+    lineStyle:{color:'#211C16',width:3,type:hi?'dashed':'solid'}, itemStyle:{color:'#211C16'}, connectNulls:true, z:12,
+    endLabel: hi?{show:true, formatter:p=>`Ngành  ${fmtX(p.value[1])}`, color:'#211C16',
+      fontFamily:'IBM Plex Mono', fontSize:11, fontWeight:600,
+      backgroundColor:'rgba(255,255,255,.75)', padding:[2,4], distance:6}:undefined,
     labelLayout: hi?{moveOverlap:'shiftY'}:undefined });
   const opt=valBaseOpt(series);
   if(hi){
@@ -1444,251 +1251,270 @@ function renderValInd(){
       if(pInd) s+=`<div style="display:flex;justify-content:space-between;gap:14px"><span>${pInd.marker}Bình quân ngành</span><b>${fmtX(pInd.value[1])}</b></div>`;
       if(pHi&&pInd){ const d=pHi.value[1]-pInd.value[1];
         s+=`<div style="border-top:1px solid #4A4237;margin-top:4px;padding-top:3px;display:flex;justify-content:space-between;gap:14px"><span>Chênh lệch</span><b>${(d>=0?'+':'')+(Math.round(d*100)/100).toFixed(2)} (${d>=0?'cao hơn':'thấp hơn'} ngành)</b></div>`; }
-      return s; };
+      return s;
+    };
   }
   chart.setOption(opt, true);
-  $('#ctit').textContent = hi ? `${hi} so với toàn ngành · ${valMetricLabel(mk)}` : `Định giá toàn ngành · ${valMetricLabel(mk)}`;
-  $('#csub').textContent=`${cos.length} doanh nghiệp · đường đậm = bình quân ngành (${stat==='mean'?'trung bình':'trung vị'}) · đơn vị: lần`;
-  $('#foot').innerHTML=(hi?`<b>${hi}</b> được tô đậm; các doanh nghiệp khác chuyển màu xám làm nền so sánh. `:'')
-    +'Cổ phiếu nằm <b>trên</b> đường bình quân ngành = định giá cao hơn mặt bằng ngành; nằm <b>dưới</b> = thấp hơn. '
-    +'Bình quân ngành chỉ tính khi có ít nhất 3 doanh nghiệp có số liệu trong phiên. '+valRuleNote(mk)+'Nguồn: FiinPro X.';
+  $('#ctit').textContent = hi
+    ? `${hi} so với toàn ngành · ${valMetricLabel(mk)}`
+    : `Định giá toàn ngành · ${valMetricLabel(mk)}`;
+  $('#csub').textContent=`${banks.length} ngân hàng · đường đậm = bình quân ngành (${stat==='mean'?'trung bình':'trung vị'}) · đơn vị: Lần`;
+  $('#foot').innerHTML=(hi?`<b>${hi}</b> được tô đậm; các ngân hàng khác chuyển màu xám làm nền so sánh. `:'')
+    +'Cổ phiếu nằm <b>trên</b> đường bình quân ngành = định giá cao hơn mặt bằng ngành (overvalued tương đối); nằm <b>dưới</b> = undervalued tương đối. '
+    +(mk!=='PB'?'P/E ≤ 0 hoặc > 100 đã loại. ':'')+'Nguồn: FiinPro.';
   renderValIndStats(mk,stat,hi);
 }
+
 function renderValIndStats(mk,stat,hi){
   const ind=VDB.industry[mk][stat];
   let ci=ind.length-1; while(ci>=0&&ind[ci]==null) ci--;
   const indCur=ci>=0?ind[ci]:null;
   const rows=[];
-  VDB.meta.co_order.forEach(b=>{
-    const vals=VDB.cos[b].metrics[mk].values;
+  VDB.meta.bank_order.forEach(b=>{
+    const vals=VDB.banks[b].metrics[mk].values;
     let j=vals.length-1; while(j>=0&&vals[j]==null) j--;
     if(j<0) return;
-    // chỉ so sánh nếu số liệu còn "sống" (phiên cuối cùng có số liệu trong 30 phiên gần nhất)
-    if(vals.length-1-j>30) return;
     rows.push({b, cur:vals[j], rel: indCur!=null? vals[j]-indCur : null});
   });
   rows.sort((a,b)=>(b.rel==null?-1e9:b.rel)-(a.rel==null?-1e9:a.rel));
-  const rel=r=>(r.rel>=0?'▲ +':'▼ ')+(Math.round(Math.abs(r.rel)*100)/100).toFixed(2)+' so với ngành';
-  let h=stCardB('Bình quân ngành', fmtX(indCur), (stat==='mean'?'trung bình':'trung vị')+' hiện tại', INK);
-  rows.forEach(r=> h+=stCardB(r.b+(r.b===hi?' · đang chọn':''), fmtX(r.cur), r.rel!=null?rel(r):'', CO_COLOR[r.b]));
+  const rel=r=>(r.rel>=0?'▲ +':'▼ ')+(Math.round(Math.abs(r.rel)*100)/100).toFixed(2)+' vs ngành';
+  let h=stCard('Bình quân ngành', fmtX(indCur), (stat==='mean'?'trung bình':'trung vị')+' hiện tại', '#211C16');
+  if(hi){ const r=rows.find(x=>x.b===hi); if(r) h+=stCard(hi, fmtX(r.cur), r.rel!=null?rel(r):'', BANK_COLOR[hi]); }
+  rows.slice(0,3).forEach(r=> h+=stCard(r.b+' · cao nhất', fmtX(r.cur), rel(r), BANK_COLOR[r.b]));
+  rows.slice(-3).reverse().forEach(r=> h+=stCard(r.b+' · thấp nhất', fmtX(r.cur), rel(r), BANK_COLOR[r.b]));
   $('#stats').innerHTML=h;
 }
+
 function buildValControls(){
-  const cos=VDB.meta.co_order;
-  state.valCo=cos[0];
-  $('#valCo').innerHTML=cos.map(c=>`<option>${c}</option>`).join('');
-  $('#valHi').innerHTML='<option value="">— không —</option>'+cos.map(c=>`<option>${c}</option>`).join('');
+  const banks=DB.meta.banks;
+  $('#valBank').innerHTML=banks.map(b=>`<option>${b}</option>`).join('');
+  $('#valHi').innerHTML='<option value="">— không —</option>'+banks.map(b=>`<option>${b}</option>`).join('');
   $$('#valView button').forEach(b=>b.onclick=()=>{ state.valView=b.dataset.vv; $$('#valView button').forEach(x=>x.classList.toggle('on',x===b)); renderVal(); });
   $$('#valMetric button').forEach(b=>b.onclick=()=>{ state.valMetric=b.dataset.vm; $$('#valMetric button').forEach(x=>x.classList.toggle('on',x===b)); renderVal(); });
   $$('#valBands button').forEach(b=>b.onclick=()=>{ state.valBands=b.dataset.vb==='1'; $$('#valBands button').forEach(x=>x.classList.toggle('on',x===b)); renderVal(); });
   $$('#valInd button').forEach(b=>b.onclick=()=>{ state.valIndStat=b.dataset.vi; $$('#valInd button').forEach(x=>x.classList.toggle('on',x===b)); renderVal(); });
-  $('#valCo').onchange=e=>{ state.valCo=e.target.value; renderVal(); };
+  $('#valBank').onchange=e=>{ state.valBank=e.target.value; renderVal(); };
   $('#valHi').onchange=e=>{ state.valHi=e.target.value; renderVal(); };
 }
 
-/* ================= CHUỖI GIÁ TRỊ ================= */
-let CH=null;
-const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-function initChain(){
-  CH=DB.chain;
-  const btn=$('#modeSeg button[data-mode="chain"]');
-  if(!CH){ if(btn){ btn.disabled=true; btn.title='Chưa có dữ liệu chuỗi giá trị'; } return; }
-  state.chainView=state.chainView||'all';
-  const seg=$('#chainSeg');
-  seg.innerHTML=['all',...CH.order].map(k=>`<button data-v="${k}" class="${k===state.chainView?'on':''}">`
-    +(k==='all'?'Toàn ngành':`<i class="cdot" style="background:${CO_COLOR[k]||GOLD}"></i>${k}`)+'</button>').join('');
-  seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-    state.chainView=b.dataset.v; seg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); renderChain(); });
-  $('#chainWrap').addEventListener('click',e=>{ const b=e.target.closest('[data-svg]'); if(b) svgPng(b.dataset.svg); });
+/* ================= LDR TT50 MODULE ================= */
+const LDR_ID = {
+  tt22: 'RATIO|8. LDR theo quy định / LDR theo TT22 (ước tính)',
+  all:  'RATIO|8. LDR theo quy định / LDR theo TT50 (ước tính)',
+  t2:   'RATIO|8. LDR theo quy định / LDR theo TT50 – kịch bản CCTG không tính là tiền gửi (ước tính)',
+  lev:  'RATIO|1. An toàn vốn / Tỷ lệ VCSH/ Tổng Tài sản'
+};
+const LDR_CAP22 = 85, LDR_CAP50 = 95;          // regulatory ceilings (%)
+// published view: TCBS groups (2028 milestones). estimate view: no LCR/NSFR, so group on LDR TT50 alone with the same LDR cut-offs.
+const LDR_GROUPS = {
+  pub: [
+    {k:'g1', name:'Hưởng lợi',   desc:'LCR ≥ 60%, NSFR ≥ 100%, LDR TT50 ≤ 90%'},
+    {k:'g2', name:'Trung tính',  desc:'LCR 50–60% hoặc LDR TT50 90–95%'},
+    {k:'g3', name:'Chịu áp lực', desc:'LCR < 50% hoặc LDR TT50 > 95%'}
+  ],
+  est: [
+    {k:'g1', name:'Dư địa an toàn', desc:'LDR TT50 ≤ 90%'},
+    {k:'g2', name:'Sát trần',       desc:'LDR TT50 90–95%'},
+    {k:'g3', name:'Vượt trần',      desc:'LDR TT50 > 95%'}
+  ]
+};
+const LDR_PUB_KEY = {'Hưởng lợi':'g1','Trung tính':'g2','Chịu áp lực':'g3'};
+function ldrQ(b, id, p){ const d=DB.data[b]&&DB.data[b][id]; const v=d&&d.q?d.q[p]:null; return v==null?null:v; }
+function ldrPeriods(){ return DB.periods.quarters.filter(p=>DB.meta.banks.some(b=>ldrQ(b,LDR_ID.tt22,p)!=null)); }
+function ldrRoom(cap, ldr){ return ldr==null||ldr<=0 ? null : (cap/ldr-1)*100; }   // extra lending possible, % of current loans
+function ldrSyncControls(){
+  const est=state.ldrSrc==='est';
+  $$('#ldrSrc button').forEach(x=>x.classList.toggle('on',x.dataset.s===state.ldrSrc));
+  if(state.mode==='ldr'){ $('#ldrPeriodWrap').classList.toggle('hide',!est); $('#ldrGtcgWrap').classList.toggle('hide',!est); }
 }
-
-function svgCard(id,title,sub,svg,badge){
-  return `<div class="card vccard"><div class="cardhead"><div><h2 class="ctit">${escH(title)}</h2><div class="csub">${escH(sub)}</div></div>`
-    +`<div class="cardact">${badge||''}<button class="minibtn" data-svg="${id}" title="Tải sơ đồ dạng ảnh PNG">↓ PNG</button></div></div>`
-    +`<div class="vcsvg" id="vc_${id}">${svg}</div></div>`;
+function buildLdrControls(){
+  const ps=ldrPeriods();
+  if(!ps.length && !DB.ldr_published){ $$('.mode-ldr').forEach(e=>e.remove()); $('#modeSeg button[data-mode="ldr"]')?.remove(); return; }
+  if(!DB.ldr_published){ state.ldrSrc='est'; $('#ldrSrcWrap').remove(); }
+  if(!ps.length){ state.ldrSrc='pub'; $('#ldrSrcWrap')?.remove(); }
+  state.ldrPeriod=ps.length?ps[ps.length-1]:null;
+  $('#ldrPeriod').innerHTML=ps.slice().reverse().map(p=>`<option>${p}</option>`).join('');
+  if(state.ldrPeriod) $('#ldrPeriod').value=state.ldrPeriod;
+  $('#ldrPeriod').onchange=e=>{ state.ldrPeriod=e.target.value; renderLdr(); };
+  $$('#ldrSrc button').forEach(b=>b.onclick=()=>{ state.ldrSrc=b.dataset.s; ldrSyncControls(); renderLdr(); });
+  $$('#ldrGtcg button').forEach(b=>b.onclick=()=>{ state.ldrGtcg=b.dataset.g; $$('#ldrGtcg button').forEach(x=>x.classList.toggle('on',x===b)); renderLdr(); });
+  $$('#ldrSort button').forEach(b=>b.onclick=()=>{ state.ldrSort=b.dataset.s; $$('#ldrSort button').forEach(x=>x.classList.toggle('on',x===b)); renderLdr(); });
 }
-
-function catalogCard(t,c){
-  const col=CO_COLOR[t]||GOLD, cat=c.catalog;
-  const n=cat.groups.reduce((a,g)=>a+g.items.length,0);
-  let h=`<div class="card vccard" style="--co:${col}"><div class="cardhead"><div><h2 class="ctit">Danh mục sản phẩm ${t}</h2>`
-    +`<div class="csub">Theo website ${escH(cat.src)} · ${n} sản phẩm/mảng · bấm vào thẻ để mở trang gốc</div></div>`
-    +`<div class="cardact"><a class="minibtn" href="${escH(cat.site)}" target="_blank" rel="noopener">Website ↗</a></div></div>`;
-  cat.groups.forEach(g=>{
-    h+=`<h3 class="pgh">${escH(g.name)}<span>${g.items.length}</span></h3><div class="pgrid">`;
-    g.items.forEach(it=>{
-      const img=it.img?`<img src="${escH(it.img)}" alt="${escH(it.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('noimg')">`:'';
-      h+=`<a class="pcard" href="${escH(it.url)}" target="_blank" rel="noopener">`
-        +`<div class="pimg ${it.fit}${it.img?'':' noimg'}">${img}<div class="ph">${escH(t)}<small>${it.img?'Ảnh chưa tải được – bấm để xem trên web':'Website không có ảnh minh họa'}</small></div></div>`
-        +`<div class="pname">${escH(it.n)}</div></a>`;
-    });
-    h+='</div>';
-  });
-  if(cat.brands&&cat.brands.length)
-    h+=`<h3 class="pgh">Thương hiệu trong hệ thống<span>${cat.brands.length}</span></h3><div class="chips brandchips">`
-      +cat.brands.map(b=>`<span class="chip">${escH(b)}</span>`).join('')+'</div>';
-  h+=`<div class="foot">Ảnh minh họa tải trực tiếp từ website ${escH(cat.src)}; nếu website đổi đường dẫn, thẻ sẽ hiện khung trống nhưng liên kết vẫn mở được trang sản phẩm.</div></div>`;
-  return h;
-}
-
-function renderChain(){
-  if(!CH) return;
-  const v=state.chainView, w=$('#chainWrap');
-  if(v==='all'){
-    w.innerHTML=CH.industry.map(d=>svgCard(d.id,d.title,d.sub,d.svg)).join('')
-      +`<div class="vcnote">${escH(CH.note)}</div>`;
-  }else{
-    const c=CH.cos[v];
-    const badge=c.basis==='FPTS'?'<span class="vbadge">Vẽ lại theo FPTS</span>':'<span class="vbadge alt">Tự tổng hợp</span>';
-    w.innerHTML=svgCard(v,c.title,'Đầu vào → Sản xuất → Đầu ra',c.svg,badge)+catalogCard(v,c);
+function ldrFinish(r){ r.room22=ldrRoom(LDR_CAP22,r.l22); r.room50=ldrRoom(LDR_CAP50,r.l50); r.dRoom=r.room50-r.room22; return r; }
+function ldrRows(){
+  if(state.ldrSrc==='pub'){
+    return DB.ldr_published.rows.map(([b,g,l22,l50,lcr,nsfr,lev])=>ldrFinish({b,g:LDR_PUB_KEY[g]||'g2',l22,l50,lcr,nsfr,lev}));
   }
+  const p=state.ldrPeriod, id50=LDR_ID[state.ldrGtcg];
+  return DB.meta.banks.map(b=>{
+    const l22=ldrQ(b,LDR_ID.tt22,p), l50=ldrQ(b,id50,p);
+    if(l22==null||l50==null) return null;
+    return ldrFinish({b, l22, l50, lev:ldrQ(b,LDR_ID.lev,p), g: l50>LDR_CAP50?'g3': l50>90?'g2':'g1'});
+  }).filter(Boolean);
+}
+function ldrNum(v,d=1){ return v==null||isNaN(v)?'–':(v<0?'−':'')+Math.abs(v).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+function ldrSigned(v,d=1){ return v==null||isNaN(v)?'–':(v>0?'+':v<0?'−':'')+ldrNum(Math.abs(v),d); }
+function ldrBar(r){
+  const lo=40, hi=115, x=v=>Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100));
+  const col={g1:'#4F6F52',g2:'#9C8F78',g3:'#8C3B3B'}[r.g];
+  const a=x(r.l22), c=x(r.l50);
+  return `<div class="ldrbar" title="TT22 ${ldrNum(r.l22)}% → TT50 ${ldrNum(r.l50)}%"><div class="trk"></div>`
+    +`<div class="cap" style="left:${x(LDR_CAP22)}%"></div><div class="cap c95" style="left:${x(LDR_CAP50)}%"></div>`
+    +`<div class="ln" style="left:${Math.min(a,c)}%;width:${Math.abs(c-a)}%;background:${col};opacity:.45"></div>`
+    +`<div class="m o" style="left:${a}%"></div><div class="m" style="left:${c}%;background:${col}"></div></div>`;
+}
+// estimate view: banks left out of the consolidated estimate + LDR the banks themselves reported for this quarter
+function ldrEstNotes(){
+  const P=DB.ldr_published||{}, ex=P.excluded||{}, disc=((P.disclosed||{}).rows||[]).filter(r=>r.p===state.ldrPeriod);
+  let h='';
+  Object.keys(ex).forEach(b=>{
+    const d=disc.find(r=>r.b===b);
+    h+=`<div><b>${b} không có trong bảng ước tính.</b> ${ex[b]}`
+      +(d?` ${b} tự công bố LDR theo quy định ${state.ldrPeriod}: <b>${ldrNum(d.v)}%</b> (<a href="${d.url}" target="_blank" rel="noopener" style="color:inherit">${d.src}</a>).`:'')+`</div>`;
+  });
+  const others=disc.filter(r=>!ex[r.b]);
+  if(others.length) h+=`<div>Số ngân hàng tự công bố (TT22, riêng lẻ) để đối chiếu, ${state.ldrPeriod}: `
+    +others.map(r=>`${r.b} <b>${ldrNum(r.v)}%</b> (<a href="${r.url}" target="_blank" rel="noopener" style="color:inherit">${r.src}</a>)`).join(' · ')+'.</div>';
+  return h?`<div class="ldrnote">${h}</div>`:'';
+}
+function renderLdr(){
+  ldrSyncControls();
+  const pub=state.ldrSrc==='pub', G=LDR_GROUPS[state.ldrSrc], rows=ldrRows();
+  if(!rows.length){ $('#ldrWrap').innerHTML='<div class="loading">Không có số liệu cho kỳ này</div>'; return; }
+  const gi={g1:0,g2:1,g3:2};
+  const sorters={ group:(a,b)=>gi[a.g]-gi[b.g] || a.l50-b.l50, ldr50:(a,b)=>b.l50-a.l50, room:(a,b)=>b.dRoom-a.dRoom };
+  rows.sort(sorters[state.ldrSort]);
+  const mean=k=>{ const v=rows.map(r=>r[k]).filter(x=>x!=null); return v.length?v.reduce((s,x)=>s+x,0)/v.length:null; };
+  const up=rows.filter(r=>r.dRoom>0).length;
+  const ncol=pub?10:9;
+
+  const tiles=G.map(g=>`<div class="t"><div class="k"><span class="ldrdot ${g.k}"></span>${g.name}</div>`
+      +`<div class="n">${rows.filter(r=>r.g===g.k).length}<span style="font-size:12px;color:var(--muted);font-weight:400"> / ${rows.length} NH</span></div>`
+      +`<div class="s">${rows.filter(r=>r.g===g.k).map(r=>r.b).join(' · ')||'—'}</div></div>`).join('')
+    +`<div class="t"><div class="k">LDR trung bình</div><div class="n">${ldrNum(mean('l22'))}% → ${ldrNum(mean('l50'))}%</div>`
+    +`<div class="s">trần ${LDR_CAP22}% → ${LDR_CAP50}% · dư địa cho vay tăng ở ${up} NH, giảm ở ${rows.length-up} NH</div></div>`;
+
+  const sub=t=>`<br><span style="font-weight:400;letter-spacing:0;text-transform:none">${t}</span>`;
+  const head=`<tr><th class="l">Ngân hàng</th><th class="l">Nhóm</th><th>LDR TT22<br>(%)</th><th>LDR TT50<br>(%)</th><th>Thay đổi<br>(điểm %)</th>`
+    +`<th class="c">TT22 → TT50${sub('vạch: trần 85% · 95%')}</th><th>Dư địa cho vay<br>so với TT22${sub('điểm % dư nợ')}</th>`
+    +(pub? `<th>LCR<br>(%)</th><th>NSFR<br>(%)</th><th>LEV<br>(%)</th>`
+         : `<th>Dư địa cho vay<br>TT50 (% dư nợ)</th><th>VCSH/<br>Tổng TS (%)</th>`)+`</tr>`;
+  const cls=(c)=>c?` class="${c}"`:'';
+  const line=r=>`<tr><td class="l bk"><span style="background:${BANK_COLOR[r.b]||'#8C8276'}">${r.b}</span></td>`
+    +`<td class="l"><span class="ldrtag ${r.g}">${G[gi[r.g]].name}</span></td>`
+    +`<td${cls(r.l22>LDR_CAP22&&'over')}>${ldrNum(r.l22)}</td><td${cls(r.l50>LDR_CAP50&&'over')}>${ldrNum(r.l50)}</td>`
+    +`<td>${ldrSigned(r.l50-r.l22)}</td><td class="c">${ldrBar(r)}</td>`
+    +`<td${cls(r.dRoom>0?'up':r.dRoom<0?'dn':'')}>${ldrSigned(r.dRoom)}</td>`
+    +(pub? `<td${cls(r.lcr<50?'over':r.lcr<60?'warn':'')}>${ldrNum(r.lcr)}</td><td${cls(r.nsfr<100?'over':'')}>${ldrNum(r.nsfr)}</td><td>${ldrNum(r.lev)}</td>`
+         : `<td>${ldrNum(r.room50)}</td><td>${ldrNum(r.lev)}</td>`)+`</tr>`;
+  let body='';
+  if(state.ldrSort==='group'){
+    G.forEach(g=>{ const rs=rows.filter(r=>r.g===g.k); if(!rs.length) return;
+      body+=`<tr class="gsep"><td colspan="${ncol}"><span class="ldrdot ${g.k}" style="margin-right:7px"></span>${g.name} · ${rs.length} ngân hàng <span style="font-family:var(--mono);font-weight:400;color:var(--muted);font-size:10.5px;margin-left:6px">${g.desc}</span></td></tr>`;
+      body+=rs.map(line).join(''); });
+  } else body=rows.map(line).join('');
+  body+=`<tr class="avg"><td class="l" colspan="2">Trung bình ${rows.length} NH</td><td>${ldrNum(mean('l22'))}</td><td>${ldrNum(mean('l50'))}</td>`
+    +`<td>${ldrSigned(mean('l50')-mean('l22'))}</td><td></td><td>${ldrSigned(mean('dRoom'))}</td>`
+    +(pub? `<td>${ldrNum(mean('lcr'))}</td><td>${ldrNum(mean('nsfr'))}</td><td>${ldrNum(mean('lev'))}</td>` : `<td>${ldrNum(mean('room50'))}</td><td>${ldrNum(mean('lev'))}</td>`)+`</tr>`;
+
+  $('#ldrWrap').innerHTML=`<div class="ldrsum">${tiles}</div><div class="ldrscroll"><table class="ldrtable"><thead>${head}</thead><tbody>${body}</tbody></table></div>`
+    +`<div class="ldrleg"><span><i class="ldrdot" style="background:#fff;border:1.5px solid var(--muted);box-sizing:border-box"></i>LDR theo TT22</span>`
+    +`<span><i class="ldrdot g1"></i>LDR theo TT50 (màu theo nhóm)</span><span><i style="width:0;height:11px;border-left:1px dashed var(--muted)"></i>trần TT22 85%</span>`
+    +`<span><i style="width:0;height:11px;border-left:1.5px solid var(--gold)"></i>trần TT50 95%</span><span style="color:#8C3B3B;font-weight:600">đỏ đậm = vượt trần / dưới ngưỡng 2028</span></div>`;
+  if(!pub) $('#ldrWrap').innerHTML+=ldrEstNotes();
+
+  $('#ctit').textContent='LDR theo TT50 · ai hưởng lợi, ai không';
+  const room='Dư địa cho vay so với TT22 = 95 ÷ LDR TT50 − 85 ÷ LDR TT22: dương nghĩa là với cùng nguồn vốn, ngân hàng được cho vay thêm nhiều hơn theo TT50. ';
+  if(pub){
+    const P=DB.ldr_published;
+    $('#csub').textContent=`TCBS Research · số liệu ${P.date} · BCTC riêng lẻ · ${rows.length} ngân hàng`;
+    $('#foot').innerHTML=`<b>Nguồn: <a href="${P.url}" target="_blank" rel="noopener" style="color:inherit">${P.source}</a>.</b> `
+      +`${P.basis}. Phân nhóm theo mốc 1/10/2028 của TCBS: ${P.criteria} `
+      +'TCBS tính tiền gửi KBNN có kỳ hạn ở 20% cho cả hai công thức, coi chứng chỉ tiền gửi là tiền gửi trong lúc chờ NHNN hướng dẫn, và lưu ý sai số từng ngân hàng có thể 10–20 điểm %, nên đọc như thứ hạng. '
+      +room+'NVB đang tái cơ cấu, chỉ để tham khảo. SGB không có trong dữ liệu dashboard; VBB không có trong báo cáo TCBS. '
+      +'Lộ trình: TT50 hiệu lực 1/12/2026, các ngân hàng vẫn dùng LDR TT22 (trần 85%) đến khi áp dụng LCR/NSFR, chậm nhất 1/10/2028; ngân hàng đạt 100% cả LCR và NSFR được miễn trần LDR.';
+  } else {
+    $('#csub').textContent=`${state.ldrPeriod} · ước tính từ BCTC hợp nhất · chứng chỉ tiền gửi ${state.ldrGtcg==='all'?'tính':'không tính'} là tiền gửi`;
+    $('#foot').innerHTML='<b>Cách tính (ước tính từ BCTC hợp nhất FiinPro, theo quy tắc trong bảng so sánh của MBS và phương pháp TCBS).</b> '
+      +'TT22: cho vay KH / (tiền gửi KH + tiền gửi của TCTD khác + toàn bộ GTCG). '
+      +'TT50: cho vay KH / (tiền gửi KH + liên ngân hàng ròng nếu dương + GTCG + vốn tài trợ, ủy thác nhận + VCSH điều chỉnh − trái phiếu doanh nghiệp nắm giữ). '
+      +'VCSH điều chỉnh = VCSH − nguyên giá TSCĐ − góp vốn, đầu tư dài hạn − (lãi, phí phải thu − phải trả) nếu dương. '
+      +'Kịch bản "không tính CCTG": chỉ giữ trái phiếu tối đa bằng Vốn cấp 2. '+room
+      +'Đối chiếu với TCBS tại 30/6/2026 (24 NH): LDR TT50 lệch trung bình khoảng 2,6 điểm % (18/24 NH lệch ≤ 3 điểm), LDR TT22 lệch khoảng 2,7 điểm và thường cao hơn, vì TT22 trừ phần cho vay bằng vốn vay nước ngoài mà BCTC không tách được. Lệch lớn ở OCB, NVB, BAB, TPB, TCB, VIB, MBB. '
+      +'BCTC không tách được tiền gửi KBNN (20% đến 31/7/2026, 50% theo TT22 từ 1/8/2026), vay nước ngoài, ủy thác cho vay và loại GTCG. '
+      +'Nhóm ở chế độ này chỉ dựa vào LDR TT50 vì không có LCR, NSFR. Nguồn: FiinPro, NHNN, MBS Research, TCBS Research.';
+  }
+  $('#stats').innerHTML='';
 }
 
-function svgPng(id){
-  const el=$('#vc_'+id+' svg'); if(!el) return;
-  const vb=el.viewBox.baseVal, W=vb.width, H=vb.height, k=2;
-  const cl=el.cloneNode(true);
-  cl.setAttribute('width',W); cl.setAttribute('height',H);
-  cl.setAttribute('style',"font-family:Arial,'Helvetica Neue',Helvetica,sans-serif");
-  const xml=new XMLSerializer().serializeToString(cl);
-  const img=new Image();
-  img.onload=()=>{ const cv=document.createElement('canvas'); cv.width=W*k; cv.height=H*k;
-    const g=cv.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,cv.width,cv.height); g.drawImage(img,0,0,cv.width,cv.height);
-    const a=document.createElement('a'); a.href=cv.toDataURL('image/png'); a.download=`thep_chuoi_gia_tri_${id}.png`; a.click(); };
-  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);
-}
-
-/* ================= ĐIỀU HƯỚNG ================= */
-function render(){
-  const m=state.mode;
-  if(m==='price') return renderPrice();
-  if(m==='chain') return renderChain();
-  if(m==='ov') renderOverview();
-  else if(m==='compare') renderCompare();
-  else if(m==='rank') renderRank();
-  else if(m==='val') renderVal();
-  else if(m==='season') renderSeason();
-}
+/* ---------- wiring ---------- */
 function setMode(m){
   state.mode=m;
-  const isPrice=m==='price', isChain=m==='chain', other=isPrice||isChain;
   $$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
   $$('.mctl').forEach(e=>e.classList.toggle('hide', !e.classList.contains('mode-'+m)));
-  $('#finRow').classList.toggle('hide', other);
-  $('#chips').classList.toggle('hide', other);
-  $('#priceWrap').classList.toggle('hide', !isPrice);
-  $('#chainWrap').classList.toggle('hide', !isChain);
   $('#ovWrap').classList.toggle('hide', m!=='ov');
-  $('#mainCard').classList.toggle('hide', m==='ov'||other);
-  $('#stats').classList.toggle('hide', m==='ov'||other);
-  $('#exportBtn').classList.toggle('hide', m==='ov'||m==='rank'||m==='season'||isChain);
-  $('#chart').classList.toggle('hide', m==='rank'||m==='season');
+  $('#mainCard').classList.toggle('hide', m==='ov');
+  $('#stats').classList.toggle('hide', m==='ov');
+  $('#exportBtn').classList.toggle('hide', m==='ov'||m==='rank'||m==='season'||m==='ldr');
+  // rank, season & ldr modes swap the chart for an HTML table
+  $('#chart').classList.toggle('hide', m==='rank'||m==='season'||m==='ldr');
   $('#rankWrap').classList.toggle('hide', m!=='rank');
   $('#seasonWrap').classList.toggle('hide', m!=='season');
-  $('#granWrap').classList.toggle('hide', m==='val'||m==='season');
-  $('#rngWrap').classList.toggle('hide', m==='val'||m==='season');
-  syncChips();
-  if(isPrice){ setPview(state.pview); return; }
-  if(isChain){ renderChain(); return; }
-  render();
-  if(m==='ov') OV_INST.forEach(c=>c&&c.resize()); else if(chart) chart.resize();
+  $('#ldrWrap').classList.toggle('hide', m!=='ldr');
+  $('#chips').classList.toggle('hide', m==='ldr');   // bank/metric chips don't drive the LDR table
+  // year/quarter range controls don't apply to the daily valuation series, the monthly seasonality series or the LDR snapshot
+  $('#granWrap').classList.toggle('hide', m==='val'||m==='season'||m==='ldr');
+  $('#rngWrap').classList.toggle('hide', m==='val'||m==='season'||m==='ldr');
+  if(m==='break'){ // limit chart types
+    $$('#typeSeg button').forEach(b=>b.classList.toggle('hide',!['stack','area','line'].includes(b.dataset.t)));
+    if(!['stack','area','line'].includes(state.type)) setType('stack');
+  } else $$('#typeSeg button').forEach(b=>b.classList.remove('hide'));
+  syncChips(); render();
+  if(m==='ov') OV_INST.forEach(c=>c&&c.resize());
+  else if(chart) chart.resize();
 }
 function setType(t){ state.type=t; $$('#typeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t)); render(); }
 
-/* --- tab giá --- */
-function setPview(v){
-  state.pview=v;
-  $$('#pviewSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  $$('.pctl').forEach(el=>el.classList.toggle('hide', !el.classList.contains('pv-'+v)));
-  $$('.pv').forEach(el=>el.classList.toggle('hide', !el.classList.contains('pv-'+v)));
-  renderPrice();
-}
-function renderPrice(){
-  if(state.pview==='vn') renderVN();
-  else if(state.pview==='world') renderWorld();
-  else renderCorr();
-}
-function segBind(sel, key, after){
-  $$(sel+' button').forEach(b=>b.addEventListener('click',()=>{ if(b.disabled) return; state[key]=b.dataset.v;
-    $$(sel+' button').forEach(x=>x.classList.toggle('on',x===b)); if(after) after(); renderPrice(); }));
-}
-function exportPng(){
-  let c, name;
-  if(state.mode==='price'){ const id={vn:'chVN', world:'chW', corr:'chC'}[state.pview]; c=charts[id]; name=`thep_gia_${state.pview}`; }
-  else { c=chart; name=`thep_${state.mode}`; }
-  if(!c) return;
-  const a=document.createElement('a'); a.href=c.getDataURL({type:'png',pixelRatio:2,backgroundColor:'#fff'});
-  a.download=name+'.png'; a.click();
-}
-
-function initPrice(){
-  P=DB.price;
-  const WC={w_rebar_cn:'#9B7B47', w_hrc_cn:'#3C5A6E', w_crc_cn:'#7C4B5C', w_hdg_cn:'#2F6F73', w_rebar_lme:'#6B4F3A',
-            w_ore_cn:'#8C3B3B', w_coke_cn:'#4F6F52', w_ccoal_cn:'#5A4A6A', w_scrap_lme:'#C0703A', w_zinc_cn:'#4A5468', w_alu_cn:'#8A9BA8'};
-  Object.keys(P.world.series).forEach((k,i)=> W_COLOR[k]=WC[k]||PALETTE[i%PALETTE.length]);
-  fillVnProd();
-  $('#vnProd').addEventListener('change',e=>{ if(state.vnSrc==='daily') state.vnProd=e.target.value; else state.fpProd=e.target.value; renderPrice(); });
-  segBind('#vnSrcSeg','vnSrc', fillVnProd);
-  segBind('#vnShowSeg','vnShow'); segBind('#vnFreqSeg','vnFreq');
-  segBind('#wViewSeg','wView'); segBind('#wFreqSeg','wFreq');
-  wSync = buildPicker('#wPick','wSel', renderWorld);
-  cSync = buildPicker('#cPick','cSel', renderCorr);
-  $('#cVn').innerHTML = P.vn.products.map(p=>`<option value="${p.avg}">${p.label}${p.producers.length?' – bình quân':''}</option>`).join('');
-  $('#cVn').value=state.cVn;
-  $('#cVn').addEventListener('change',e=>{ state.cVn=e.target.value; fillCorrRange(true); renderCorr(); });
-  fillCorrRange(true);
-  $('#cFrom').addEventListener('change',e=>{ state.cFrom=e.target.value; if(state.cFrom>state.cTo){ state.cTo=state.cFrom; $('#cTo').value=state.cTo; } renderCorr(); });
-  $('#cTo').addEventListener('change',e=>{ state.cTo=e.target.value; if(state.cTo<state.cFrom){ state.cFrom=state.cTo; $('#cFrom').value=state.cFrom; } renderCorr(); });
-  $$('#pviewSeg button').forEach(b=>b.addEventListener('click',()=>setPview(b.dataset.v)));
-}
-
-function initFin(){
-  FDB=DB.fin; VDB=DB.valuation; SDB=DB.season;
-  const CC={HPG:'#9B7B47', NKG:'#3C5A6E', HSG:'#8C3B3B', TLH:'#4F6F52', TVN:'#C0703A', VGS:'#5A4A6A', GDA:'#2F8F96'};
-  FDB.meta.cos.forEach((c,i)=>CO_COLOR[c]=CC[c]||PALETTE[i%PALETTE.length]);
-  FDB.metrics.forEach(m=>M_BY_ID[m.id]=m);
+function init(){
+  DB.meta.banks.forEach((b,i)=>BANK_COLOR[b]=PALETTE[i%PALETTE.length]);
+  DB.metrics.forEach(m=>M_BY_ID[m.id]=m);
+  $('#cover').innerHTML=`${DB.meta.banks.length} ngân hàng · ${DB.metrics.length} chỉ tiêu · năm ${DB.periods.years[0]}–${DB.periods.years.at(-1)} · quý ${DB.periods.quarters[0]}–${DB.periods.quarters.at(-1)}`;
+  $('#boot').classList.add('hide'); $('#app').classList.remove('hide');
   chart=echarts.init($('#chart'));
-  buildCoPanel(); buildMetricPanel(); buildRankControls(); buildValControls(); buildSeasonControls(); buildOverview(); fillRange();
-  state.cos=[...FDB.meta.cos];
-  $$('#coPanel input').forEach(i=>i.checked=true);
-  const gm=R('4. Khả năng sinh lợi','Tỷ suất lợi nhuận gộp');
-  if(M_BY_ID[gm]){ state.metrics=[gm]; const cb=$(`#metPanel input[value="${CSS.escape(gm)}"]`); if(cb) cb.checked=true; }
-  $('#coCnt').textContent=state.cos.length; $('#metCnt').textContent=state.metrics.length;
-  // bộ chọn doanh nghiệp / chỉ tiêu (bộ chọn của tab giá tự gắn sự kiện riêng)
-  ['#coPick','#metPick'].forEach(sel=>{ const t=$(sel+' .trig'), pn=$(sel+' .panel');
-    t.onclick=e=>{ e.stopPropagation(); $$('.panel').forEach(p=>{ if(p!==pn) p.classList.remove('open'); }); pn.classList.toggle('open'); };
-    pn.onclick=e=>e.stopPropagation(); });
+  buildBankPanel(); buildMetricPanel(); buildBreakdownControls(); buildValControls(); buildRankControls(); buildSeasonControls(); buildLdrControls(); buildOverview(); fillRange();
+
+  // default selection for a useful first view
+  ['VCB','BID','CTG','TCB','MBB','VPB','ACB'].forEach(b=>{ if(DB.meta.banks.includes(b)){ state.banks.push(b); const cb=$(`#bankPanel input[value="${b}"]`); if(cb)cb.checked=true; } });
+  const ta=DB.metrics.find(m=>m.id==='BS|TỔNG TÀI SẢN'); if(ta){ state.metrics.push(ta.id); const cb=$(`#metPanel input[value="${CSS.escape(ta.id)}"]`); if(cb)cb.checked=true; }
+  $('#bankCnt').textContent=state.banks.length; $('#metCnt').textContent=state.metrics.length;
+  syncChips();
+
+  // pickers open/close
+  $$('.pick .trig').forEach(t=>t.onclick=e=>{ e.stopPropagation(); const pn=t.nextElementSibling; $$('.panel').forEach(p=>{if(p!==pn)p.classList.remove('open')}); pn.classList.toggle('open'); });
+  document.addEventListener('click',()=>$$('.panel').forEach(p=>p.classList.remove('open')));
+  $$('.panel').forEach(p=>p.onclick=e=>e.stopPropagation());
+
+  // segmented controls
+  $$('#modeSeg button').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
   $$('#typeSeg button').forEach(b=>b.onclick=()=>setType(b.dataset.t));
   $$('#xSeg button').forEach(b=>b.onclick=()=>{ state.xaxis=b.dataset.x; $$('#xSeg button').forEach(x=>x.classList.toggle('on',x===b)); render(); });
   $$('#granSeg button').forEach(b=>b.onclick=()=>{ state.gran=b.dataset.g; $$('#granSeg button').forEach(x=>x.classList.toggle('on',x===b)); fillRange(); render(); });
+  $$('#bkView button').forEach(b=>b.onclick=()=>{ state.bkView=b.dataset.v; $$('#bkView button').forEach(x=>x.classList.toggle('on',x===b)); render(); });
+
   $('#rngFrom').onchange=e=>{ state.from=+e.target.value; if(state.from>state.to){state.to=state.from;$('#rngTo').value=state.to;} render(); };
   $('#rngTo').onchange=e=>{ state.to=+e.target.value; if(state.to<state.from){state.from=state.to;$('#rngFrom').value=state.from;} render(); };
   $('#atSel').onchange=e=>{ state.at=+e.target.value; render(); };
-}
+  $('#bkBank').onchange=e=>{ state.bkBank=e.target.value; render(); };
+  $('#bkGroup').onchange=e=>{ state.bkGroup=e.target.value; render(); };
 
-function init(){
-  initFin(); initPrice(); initChain();
-  const fm=P.fiin.monthly.periods;
-  $('#cover').innerHTML = `${FDB.meta.cos.length} doanh nghiệp (${FDB.meta.cos.join(', ')}) · ${FDB.metrics.length} chỉ số tài chính · năm ${FDB.periods.years[0]}–${FDB.periods.years.at(-1)} · quý ${FDB.periods.quarters[0]}–${FDB.periods.quarters.at(-1)}`
-    + `<br>Định giá theo ngày đến ${fmtDay(VDB.meta.date_end)} · Giá thép trong nước ${fmtMon(P.vn.monthly.months[0])}–${fmtMon(P.vn.monthly.months.at(-1))}, thế giới ${fmtMon(P.world.monthly.months[0])}–${fmtMon(P.world.monthly.months.at(-1))}, FiinPro tháng ${fmtMon(fm[0])}–${fmtMon(fm.at(-1))}`;
-  $$('#modeSeg button').forEach(b=>b.onclick=()=>{ if(!b.disabled) setMode(b.dataset.mode); });
-  document.addEventListener('click',()=>$$('.panel.open').forEach(p=>p.classList.remove('open')));
-  $('#exportBtn').addEventListener('click',exportPng);
-  window.addEventListener('resize',()=>{ chart.resize(); OV_INST.forEach(c=>c&&c.resize()); Object.values(charts).forEach(c=>c.resize()); });
-  $('#boot').classList.add('hide'); $('#app').classList.remove('hide');
+  $('#exportBtn').onclick=()=>{ const url=chart.getDataURL({pixelRatio:2,backgroundColor:'#fff'}); const a=document.createElement('a'); a.href=url; a.download='bank-chart.png'; a.click(); };
+  window.addEventListener('resize',()=>{ chart.resize(); OV_INST.forEach(c=>c&&c.resize()); });
   setMode('ov');
 }
-async function boot(){
-  try{
-    DB = window.__THEP_DATA__ || await (await fetch('thep_data.json',{cache:'no-cache'})).json();
-  }catch(e){
-    $('#boot').innerHTML='Không tải được <b>thep_data.json</b>. Hãy đặt file này cùng thư mục với index.html và mở qua GitHub Pages hoặc một local server.';
-    return;
-  }
-  init();
-}
-boot();
+
+fetch('bank_data.json').then(r=>{ if(!r.ok)throw new Error(r.status); return r.json(); })
+  .then(d=>{ DB=d; init(); })
+  .catch(e=>{ $('#boot').innerHTML=`Không tải được <b>bank_data.json</b> (${e.message}).<br><span style="font-size:12px">Đảm bảo file nằm cùng thư mục với index.html và đang chạy qua web server (GitHub Pages) chứ không mở bằng file://.</span>`; });
 </script>
 </body>
 </html>
